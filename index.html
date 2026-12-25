@@ -1399,9 +1399,52 @@ const CRESTS_SMALL={
 "1860 Munich":["#5b9bd5","#f7f3e8","round","1860","1860"],"AEL Limassol":["#004b9b","#ffcc00","round","monogram","AEL"],"AZ Alkmaar":["#e2001a","#f7f3e8","shield","monogram","AZ"],"Aberdeen":["#d21034","#f7f3e8","shield","goalpost","AFC"],"Auxerre":["#f7f3e8","#0055a4","shield","cross","AJA"],"Birmingham":["#0047bb","#f7f3e8","round","globe","BCFC"],"Blackpool":["#f68712","#f7f3e8","shield","tower","BFC"],"Boavista":["#111111","#f7f3e8","shield","checker","BFC"],"Bologna":["#a6192e","#002d62","shield","cross","BOL"],"Bolton":["#f7f3e8","#263c7e","round","monogram","BWFC"],"Casa Pia":["#111111","#e30613","shield","cross","CPAC"],"Catania":["#d21034","#6cabdd","shield","elephant","CAT"],"Charlton":["#d21034","#f7f3e8","round","sword","CAFC"],"Cologne":["#f7f3e8","#ed1c24","shield","cathedral","1FC"],"Como":["#0057a8","#f7f3e8","shield","wave","COMO"],"Deportivo":["#0057a8","#f7f3e8","shield","crown","RCD"],"Dynamo Moscow":["#f7f3e8","#0066cc","diamond","monogram","D"],"Espanyol":["#007fc8","#f7f3e8","shield","crown","RCDE"],"Freiburg":["#e30613","#f7f3e8","shield","griffin","SCF"],"Genoa":["#c8102e","#002d62","shield","griffin","CFC"],"Girona":["#cd2534","#f7f3e8","shield","crown","GFC"],"Hannover":["#009444","#111111","shield","96","H96"],"Hibernian":["#007749","#f7f3e8","shield","harp","HFC"],"Ipswich":["#0057b8","#f7f3e8","shield","horse","ITFC"],"Kaiserslautern":["#e30613","#f7f3e8","round","monogram","FCK"],"Kilmarnock":["#0057a8","#f7f3e8","shield","hand","KFC"],"Krasnodar":["#00703c","#111111","shield","bull","KRA"],"Lechia Gdansk":["#009444","#f7f3e8","shield","cross","LGD"],"Levante":["#0057a8","#a6192e","shield","bat","LUD"],"Lille":["#e01e13","#001c58","shield","dog","LOSC"],"Mallorca":["#e30613","#111111","shield","castle","RCDM"],"Malmo":["#6cabdd","#f7f3e8","shield","star","MFF"],"Mansfield":["#faac28","#004b9b","shield","stag","MFC"],"Millwall":["#001d5a","#f7f3e8","round","lion","MFC"],"Monchengladbach":["#f7f3e8","#009444","diamond","monogram","BMG"],"Motherwell":["#f5a800","#6f1226","shield","tree","MFC"],"Nantes":["#f7d117","#007749","shield","ship","FCN"],"Norwich":["#fff200","#00a650","shield","canary","NCFC"],"Osasuna":["#d21034","#0a1e46","shield","crown","CAO"],"Oxford":["#f7d117","#001c58","round","ox","OUFC"],"PAOK":["#111111","#f7f3e8","shield","eagle","PAOK"],"Padova":["#f7f3e8","#d21034","shield","cross","PAD"],"Perugia":["#d21034","#f7f3e8","shield","griffin","PER"],"Peterborough":["#0057a8","#f7f3e8","shield","lion","PUFC"],"Port Vale":["#111111","#c9a227","shield","knot","PVFC"],"Portsmouth":["#001489","#f7f3e8","shield","star","PFC"],"Preston":["#f7f3e8","#001c58","shield","lamb","PNE"],"Real Betis":["#00954c","#f7f3e8","shield","crown","BET"],"Reims":["#e30613","#f7f3e8","shield","crown","SDR"],"Rizespor":["#009444","#0057a8","shield","leaf","RIZ"],"Saint-Etienne":["#009444","#f7f3e8","shield","star","ASSE"],"Salernitana":["#6f1226","#f7f3e8","shield","seahorse","SAL"],"Sampdoria":["#0057a8","#f7f3e8","shield","sailor","SAMP"],"Sheffield United":["#ee2737","#111111","shield","swords","SUFC"],"Silkeborg":["#d21034","#6cabdd","round","castle","SIF"],"Spartak Moscow":["#e30613","#f7f3e8","diamond","ball","SPM"],"St Pauli":["#6b4423","#f7f3e8","round","skull","FCSP"],"Stoke":["#e03a3e","#f7f3e8","shield","knot","SCFC"],"Strasbourg":["#0057a8","#f7f3e8","shield","stork","RCSA"],"TSC Backa Topola":["#0057a8","#f7f3e8","shield","lion","TSC"],"Tours":["#6cabdd","#001c58","shield","salamander","TFC"],"Trabzonspor":["#6f1226","#6cabdd","shield","ball","TS"],"Tranmere":["#f7f3e8","#0057a8","shield","ship","TRFC"],"Twente":["#d21034","#f7f3e8","shield","horse","FCT"],"Udinese":["#111111","#f7f3e8","shield","eagle","UDI"],"Union SG":["#f7d117","#004b9b","round","crown","RUSG"],"Valladolid":["#6a2a91","#f7f3e8","shield","crown","RVCF"],"Viking":["#7a1220","#c9a227","flag","tree","VFK"],"Vitoria Setubal":["#007749","#f7f3e8","shield","stripes","VFC"],"Watford":["#fbee23","#111111","shield","stag","WFC"],"Werder Bremen":["#1d9053","#f7f3e8","diamond","monogram","SVW"],"West Brom":["#122f67","#f7f3e8","shield","bird","WBA"]
 };
 for(const [k,v] of Object.entries(CRESTS_SMALL))CRESTS[k]=[v[0],v[1],v[1],v[2],"plain",v[3],v[4]];
+const CREST_EXTRA={
+ // club:[year, stars, topBand]  topBand: "" | "crown" | "stars" | colour hex
+ "Silkeborg":[1917,0,""], "Viking":[1899,0,""], "TSC Backa Topola":[1913,0,""],
+ "Union SG":[1897,1,"crown"], "Boca Juniors":["",6,""], "Celtic":[1888,1,""],
+ "Everton":[1878,0,""], "FC Tokyo":[1999,0,""], "Sanfrecce":[1992,0,"crown"],
+ "Casa Pia":[1920,0,""], "Catania":[1946,0,""], "Kaizer Chiefs":[1970,0,""],
+ "Real Madrid":[1902,0,"crown"], "Arsenal":[1886,0,""], "Ajax":[1900,3,""],
+ "PSV":[1913,2,""], "Feyenoord":[1908,1,""], "Porto":[1893,2,""],
+ "Benfica":[1904,3,""], "Sporting CP":[1906,0,""], "Galatasaray":[1905,5,""],
+ "Fenerbahce":[1907,5,""], "Besiktas":[1903,3,""], "Olympiacos":[1925,4,""],
+ "Club Brugge":[1891,3,""], "Anderlecht":[1908,3,""], "Dinamo Zagreb":[1911,2,""],
+ "Rangers":[1872,5,""], "Hearts":[1874,0,""], "Aberdeen":[1903,2,""],
+ "St Pauli":[1910,0,""], "Hamburg":[1887,3,""], "Schalke":[1904,0,""],
+ "Dortmund":[1909,2,""], "Bayern":[1900,5,""], "Marseille":[1899,1,""],
+ "PSG":[1970,0,""], "Monaco":[1924,0,"crown"], "Lyon":[1950,0,""],
+ "Sevilla":[1890,0,""], "Valencia":[1919,0,""], "Villarreal":[1923,0,"crown"],
+ "Atletico Madrid":[1903,0,"stars"], "Barcelona":[1899,0,""],
+ "Man United":[1878,0,""], "Liverpool":[1892,0,""], "Chelsea":[1905,0,""],
+ "Tottenham":[1882,0,""], "Man City":[1894,0,""], "Newcastle":[1892,0,""],
+ "West Ham":[1895,0,""], "Leeds":[1919,0,""], "Wolves":[1877,0,""],
+ "Inter":[1908,2,""], "AC Milan":[1899,1,""], "Juventus":[1897,3,""],
+ "Roma":[1927,0,""], "Napoli":[1926,4,""], "Lazio":[1900,2,""],
+ "Fiorentina":[1926,0,""], "Torino":[1906,0,""], "Parma":[1913,0,""],
+ "Atalanta":[1907,0,""], "Gamba Osaka":[1980,0,""], "Genoa":[1893,1,""],
+ "Sampdoria":[1946,1,""], "Udinese":[1896,0,""], "Bologna":[1909,7,""],
+ "Real Sociedad":[1909,0,"crown"], "Real Betis":[1907,0,"crown"],
+ "Espanyol":[1900,0,"crown"], "Deportivo":[1906,0,"crown"],
+ "Girona":[1930,0,"crown"], "Osasuna":[1920,0,"crown"],
+ "Valladolid":[1928,0,"crown"], "Levante":[1909,0,""],
+ "Mallorca":[1916,0,""], "Al-Ahly":["",4,""], "Esperance":["",4,""],
+ "Mamelodi Sundowns":["",1,""],
+ "River Plate":[1901,0,""],
+ "Flamengo":[1895,0,""], "Palmeiras":[1914,0,""], "Corinthians":[1910,0,""],
+ "Santos":[1912,2,""], "Sao Paulo":[1930,3,""], "Penarol":[1891,5,""],
+ "Nacional":[1899,3,""], "Colo-Colo":[1925,1,""], "Olimpia":[1902,3,""],
+ "Cerro Porteno":[1912,0,""], "America":[1916,0,""], "Guadalajara":[1906,0,""],
+ "Pumas":[1954,0,""], "LA Galaxy":[1996,6,""], "DC United":[1996,4,""],
+ "Toronto FC":[2007,0,""], "Al-Hilal":[1957,0,""], "Al-Nassr":[1955,0,""],
+ "Al-Ittihad":[1927,0,""], "Persepolis":[1963,0,""], "Ulsan":[1983,0,""],
+ "Suwon":[1995,0,""]
+};
+/* Badge audit corrections: 168 clubs, exact tuples from badge-detail-spec. */
+Object.assign(CRESTS,{"Sanfrecce": ["#583f99", "#ffffff", "#e8b921", "shield", "stripes-wide", "arrows", "SANF"], "FC Tokyo": ["#000a6e", "#e60012", "#ffffff", "shield", "stripes-3", "monogram", "FCT"], "Gamba Osaka": ["#003287", "#111111", "#ffffff", "shield", "stripes-3", "gamba", "GAM"], "Casa Pia": ["#111111", "#ffffff", "#e23123", "shield", "plain", "christ-cross", "CPAC"], "Catania": ["#d21034", "#6cabdd", "#ffffff", "shield", "stripes-thin", "elephant", "CAT"], "Silkeborg": ["#0e97d4", "#ffffff", "#d21034", "round", "ring", "castle", "SIF"], "TSC Backa Topola": ["#7fb3d5", "#ffffff", "#5a6b7a", "oval", "stripes", "lion", "TSC"], "Viking": ["#72121c", "#dbc067", "#dbc067", "flag", "plain", "stump", "VFK"], "Union SG": ["#f7d117", "#004b9b", "#004b9b", "round", "plain", "rings", "RUSG"], "Kaizer Chiefs": ["#f2a900", "#111111", "#111111", "round", "plain", "chief", "KC"], "Real Madrid": ["#ffffff", "#5e2590", "#c9a227", "round", "sash-rev", "monogram", "MCF"], "Barcelona": ["#a50044", "#004d98", "#edbb00", "shield", "barca", "ball", "FCB"], "Atletico Madrid": ["#cb3524", "#ffffff", "#272e61", "shield", "stripes", "bear-tree", "ATM"], "Athletic Club": ["#ee2523", "#ffffff", "#111111", "shield", "stripes", "oak", "ATH"], "Sevilla": ["#ffffff", "#f43333", "#c9a227", "shield", "halves", "tower", "SFC"], "Valencia": ["#f7c500", "#d22630", "#111111", "shield", "stripes", "bat", "VCF"], "Villarreal": ["#ffe667", "#005187", "#005187", "shield", "plain", "crown", "VIL"], "Man United": ["#da291c", "#fbe122", "#111111", "shield", "band-top", "devil", "MUFC"], "Liverpool": ["#c8102e", "#f6eb61", "#f6eb61", "shield", "plain", "liverbird", "LFC"], "Arsenal": ["#ef0107", "#ffffff", "#c9a227", "shield-flat", "plain", "cannon", "AFC"], "Chelsea": ["#034694", "#ffffff", "#da291c", "round", "ring", "lion", "CFC"], "Tottenham": ["#132257", "#ffffff", "#132257", "none", "plain", "cockerel", "THFC"], "Man City": ["#6cabdd", "#ffffff", "#1c2c5b", "round", "ring", "ship", "MCFC"], "Newcastle": ["#ffffff", "#241f20", "#c9a227", "shield", "stripes-thin", "castle", "NUFC"], "Aston Villa": ["#670e36", "#95bfe5", "#ffe600", "shield", "plain", "lion", "AVFC"], "Everton": ["#003399", "#ffffff", "#ffffff", "shield", "plain", "tower", "EFC"], "Fulham": ["#ffffff", "#111111", "#e4002b", "shield", "stripes-wide", "monogram", "FFC"], "West Ham": ["#7a263a", "#1bb1e7", "#f7c500", "shield-flat", "plain", "hammers", "WHU"], "Crystal Palace": ["#0055a5", "#c4122e", "#ffffff", "shield", "halves", "eagle", "CPFC"], "Leeds": ["#ffffff", "#1d428a", "#ffcd00", "shield", "band-bottom", "rose", "LUFC"], "Nottingham Forest": ["#dd0000", "#ffffff", "#dd0000", "none", "plain", "oak", "NFFC"], "Wolves": ["#fdb913", "#231f20", "#231f20", "hexagon", "plain", "wolf", "WWFC"], "Southampton": ["#d71920", "#ffffff", "#111111", "shield", "stripes", "oak", "SFC"], "Leicester": ["#003090", "#ffffff", "#fdbb11", "round", "ring", "fox", "LCFC"], "Blackburn": ["#009ee0", "#ffffff", "#e4002b", "shield", "halves", "rose", "BRFC"], "Bournemouth": ["#da291c", "#111111", "#ffffff", "shield", "stripes-3", "head", "AFCB"], "Brentford": ["#e30613", "#ffffff", "#f7c500", "round", "ring", "bee", "BFC"], "Brighton": ["#0057b8", "#ffffff", "#ffffff", "round", "ring", "seagull", "BHA"], "Coventry": ["#59b7e8", "#ffffff", "#1d428a", "shield", "plain", "elephant", "CCFC"], "Swansea": ["#ffffff", "#111111", "#b87333", "shield", "plain", "swan", "SCFC"], "Inter": ["#0068a8", "#111111", "#ffffff", "round", "stripes-3", "monogram", "IM"], "AC Milan": ["#fb090b", "#111111", "#ffffff", "oval", "milan", "monogram", "ACM"], "Juventus": ["#ffffff", "#111111", "#111111", "j", "plain", "monogram", "J"], "Roma": ["#8e1f2f", "#f0bc42", "#f0bc42", "shield", "band-top", "wolf", "ASR"], "Napoli": ["#12a0d7", "#ffffff", "#003c82", "round", "ring", "monogram", "N"], "Lazio": ["#87d8f7", "#ffffff", "#b9975b", "shield-flat", "plain", "eagle", "SSL"], "Atalanta": ["#1e71b8", "#111111", "#ffffff", "oval", "halves", "head", "ATA"], "Parma": ["#ffffff", "#111111", "#0057a8", "shield", "cross", "ball", "PAR"], "Bayern": ["#dc052d", "#ffffff", "#0066b2", "round", "diamonds", "monogram", "FCB"], "Dortmund": ["#fde100", "#111111", "#111111", "round", "ring", "monogram", "BVB"], "Leverkusen": ["#e32221", "#111111", "#fdb913", "round", "ring", "lion", "B04"], "Frankfurt": ["#e2001a", "#ffffff", "#111111", "round", "ring", "eagle", "SGE"], "PSG": ["#004170", "#da291c", "#ffffff", "round", "band-bottom", "eiffel", "PSG"], "Marseille": ["#2faee0", "#ffffff", "#2faee0", "none", "plain", "monogram", "OM"], "Monaco": ["#e4002b", "#ffffff", "#c9a227", "shield", "diagonal", "crown", "ASM"], "Lyon": ["#da0012", "#1b2a6b", "#c9a227", "shield", "halves-h", "lion", "OL"], "Ajax": ["#d2122e", "#ffffff", "#111111", "round", "stripes-wide", "head", "AJA"], "PSV": ["#e4002b", "#ffffff", "#111111", "shield", "stripes", "monogram", "PSV"], "Feyenoord": ["#e4002b", "#ffffff", "#111111", "shield", "halves", "monogram", "F"], "Porto": ["#003da5", "#ffffff", "#c9a227", "shield", "stripes", "dragon", "FCP"], "Benfica": ["#e30613", "#ffffff", "#c9a227", "shield", "halves", "eagle", "SLB"], "Sporting CP": ["#008057", "#ffffff", "#c9a227", "shield", "band", "lion", "SCP"], "Celtic": ["#018749", "#ffffff", "#c9a227", "round", "ring", "clover", "CEL"], "Rangers": ["#1b458f", "#ffffff", "#c8102e", "none", "plain", "monogram", "RFC"], "Galatasaray": ["#e4002b", "#f7a800", "#ffffff", "none", "plain", "monogram", "GS"], "Fenerbahce": ["#ffed00", "#163962", "#009444", "shield", "halves-h", "leaf", "FB"], "Besiktas": ["#111111", "#ffffff", "#e4002b", "shield", "stripes-thin", "flag", "BJK"], "Olympiacos": ["#e4002b", "#ffffff", "#c9a227", "round", "stripes", "laurel", "OLY"], "1860 Munich": ["#5b9bd5", "#ffffff", "#ffffff", "round", "ring", "1860", "1860"], "Aberdeen": ["#d21034", "#ffffff", "#ffffff", "shield", "plain", "goalpost", "AFC"], "AZ Alkmaar": ["#e2001a", "#ffffff", "#ffffff", "shield", "plain", "monogram", "AZ"], "Birmingham": ["#0047bb", "#ffffff", "#ffffff", "round", "ring", "globe", "BCFC"], "Blackpool": ["#f68712", "#ffffff", "#ffffff", "shield", "plain", "tower", "BFC"], "Boavista": ["#111111", "#ffffff", "#e30613", "shield", "checker", "ball", "BFC"], "Bologna": ["#a6192e", "#002d62", "#ffffff", "shield", "halves", "cross", "BOL"], "Charlton": ["#d21034", "#ffffff", "#ffffff", "round", "ring", "sword", "CAFC"], "Cologne": ["#ffffff", "#ed1c24", "#ed1c24", "shield", "plain", "cathedral", "1FC"], "Como": ["#0057a8", "#ffffff", "#ffffff", "shield", "wave", "wave", "COMO"], "Deportivo": ["#0057a8", "#ffffff", "#e8b921", "shield", "stripes", "crown", "RCD"], "Dinamo Zagreb": ["#0a4ea3", "#ffffff", "#e30613", "round", "checker-sm", "monogram", "d"], "Dynamo Moscow": ["#ffffff", "#0066cc", "#0066cc", "diamond", "plain", "monogram", "D"], "Espanyol": ["#007fc8", "#ffffff", "#e8b921", "shield", "stripes", "crown", "RCDE"], "Freiburg": ["#e30613", "#ffffff", "#ffffff", "shield", "plain", "griffin", "SCF"], "Genoa": ["#c8102e", "#002d62", "#ffffff", "shield", "halves", "griffin", "CFC"], "Girona": ["#cd2534", "#ffffff", "#e8b921", "shield", "stripes", "crown", "GFC"], "Hamburg": ["#ffffff", "#0a2a6b", "#111111", "diamond", "plain", "monogram", "HSV"], "Hannover": ["#009444", "#111111", "#ffffff", "shield", "plain", "96", "96"], "Hibernian": ["#007749", "#ffffff", "#ffffff", "shield", "plain", "harp", "HFC"], "Ipswich": ["#0057b8", "#ffffff", "#ffffff", "shield", "plain", "horse", "ITFC"], "Kaiserslautern": ["#e30613", "#ffffff", "#ffffff", "round", "ring", "monogram", "FCK"], "Kilmarnock": ["#0057a8", "#ffffff", "#e30613", "shield", "plain", "hand", "KFC"], "Krasnodar": ["#00703c", "#111111", "#ffffff", "shield", "plain", "bull", "KRA"], "Levante": ["#0057a8", "#a6192e", "#ffffff", "shield", "halves", "bat", "LUD"], "Lille": ["#e01e13", "#001c58", "#ffffff", "shield", "halves-h", "dog", "LOSC"], "Mallorca": ["#e30613", "#111111", "#e8b921", "shield", "stripes", "castle", "RCDM"], "Malmo": ["#6cabdd", "#ffffff", "#ffffff", "shield", "plain", "star", "MFF"], "Mansfield": ["#faac28", "#004b9b", "#004b9b", "shield", "plain", "stag", "MFC"], "Millwall": ["#001d5a", "#ffffff", "#ffffff", "round", "ring", "lion", "MFC"], "Monchengladbach": ["#ffffff", "#009444", "#111111", "diamond", "plain", "monogram", "BMG"], "Motherwell": ["#f5a800", "#6f1226", "#6f1226", "shield", "plain", "oak", "MFC"], "Nantes": ["#f7d117", "#007749", "#007749", "shield", "plain", "ship", "FCN"], "Norwich": ["#fff200", "#00a650", "#00a650", "shield", "plain", "canary", "NCFC"], "Osasuna": ["#d21034", "#0a1e46", "#e8b921", "shield", "plain", "crown", "CAO"], "Oxford": ["#f7d117", "#001c58", "#001c58", "round", "ring", "ox", "OUFC"], "PAOK": ["#111111", "#ffffff", "#ffffff", "shield", "stripes", "eagle", "PAOK"], "Padova": ["#ffffff", "#d21034", "#d21034", "shield", "cross", "ball", "PAD"], "Perugia": ["#d21034", "#ffffff", "#ffffff", "shield", "plain", "griffin", "PER"], "Peterborough": ["#0057a8", "#ffffff", "#ffffff", "shield", "plain", "lion", "PUFC"], "Port Vale": ["#111111", "#c9a227", "#c9a227", "shield", "plain", "knot", "PVFC"], "Portsmouth": ["#001489", "#ffffff", "#e8b921", "shield", "plain", "crescent", "PFC"], "Preston": ["#ffffff", "#001c58", "#001c58", "shield", "plain", "lamb", "PNE"], "Real Betis": ["#00954c", "#ffffff", "#e8b921", "shield", "stripes", "crown", "BET"], "Reims": ["#e30613", "#ffffff", "#e8b921", "shield", "stripes", "crown", "SDR"], "Rizespor": ["#009444", "#0057a8", "#ffffff", "shield", "halves", "leaf", "RIZ"], "Saint-Etienne": ["#009444", "#ffffff", "#ffffff", "shield", "plain", "star", "ASSE"], "Salernitana": ["#6f1226", "#ffffff", "#ffffff", "shield", "plain", "seahorse", "SAL"], "Sampdoria": ["#0057a8", "#ffffff", "#e30613", "shield", "band", "sailor", "SAMP"], "Sheffield United": ["#ee2737", "#111111", "#ffffff", "shield", "stripes", "swords", "SUFC"], "St Pauli": ["#6b4423", "#ffffff", "#ffffff", "round", "ring", "skull", "FCSP"], "Stoke": ["#e03a3e", "#ffffff", "#ffffff", "shield", "stripes", "knot", "SCFC"], "Strasbourg": ["#0057a8", "#ffffff", "#ffffff", "shield", "plain", "stork", "RCSA"], "Tours": ["#6cabdd", "#001c58", "#001c58", "shield", "plain", "salamander", "TFC"], "Trabzonspor": ["#6f1226", "#6cabdd", "#ffffff", "shield", "halves", "ball", "TS"], "Tranmere": ["#ffffff", "#0057a8", "#0057a8", "shield", "plain", "ship", "TRFC"], "Twente": ["#d21034", "#ffffff", "#ffffff", "shield", "plain", "horse", "FCT"], "Udinese": ["#111111", "#ffffff", "#ffffff", "shield", "stripes", "eagle", "UDI"], "Valladolid": ["#6a2a91", "#ffffff", "#e8b921", "shield", "stripes", "crown", "RVCF"], "Vitoria Setubal": ["#007749", "#ffffff", "#ffffff", "shield", "stripes", "ball", "VFC"], "Watford": ["#fbee23", "#111111", "#111111", "shield", "plain", "stag", "WFC"], "Werder Bremen": ["#1d9053", "#ffffff", "#ffffff", "diamond", "plain", "monogram", "W"], "West Brom": ["#122f67", "#ffffff", "#ffffff", "shield", "stripes", "throstle", "WBA"], "Al-Ahly": ["#e30613", "#ffffff", "#c9a227", "shield", "plain", "eagle", "AHLY"], "Al-Hilal": ["#0047bb", "#ffffff", "#ffffff", "shield", "plain", "crescent", "HIL"], "Al-Ittihad": ["#ffcc00", "#111111", "#111111", "shield", "stripes", "tiger", "ITT"], "America": ["#ffd200", "#002d62", "#e30613", "round", "ring", "map", "AME"], "Atlanta United": ["#a6192e", "#111111", "#c5a253", "round", "stripes-3", "monogram", "ATL"], "Boca Juniors": ["#003da5", "#ffb81c", "#ffffff", "shield", "band", "star", "CABJ"], "Botafogo": ["#111111", "#ffffff", "#ffffff", "shield", "plain", "star", "BOT"], "Central Coast": ["#ffca35", "#002e5c", "#002e5c", "round", "wave", "wave", "CCM"], "Colo-Colo": ["#ffffff", "#111111", "#e30613", "shield", "band", "head", "COLO"], "Corinthians": ["#ffffff", "#111111", "#e30613", "shield", "stripes-thin", "anchor", "COR"], "Cruzeiro": ["#003da5", "#ffffff", "#ffffff", "shield", "plain", "star", "CRU"], "DC United": ["#111111", "#e30613", "#ffffff", "shield", "stripes-3", "eagle", "DCU"], "Flamengo": ["#e30613", "#111111", "#ffffff", "shield", "hoops-thin", "monogram", "CRF"], "Guadalajara": ["#e30613", "#ffffff", "#003da5", "shield", "stripes", "shield", "CHV"], "Huracan": ["#ffffff", "#e30613", "#e30613", "round", "ring", "balloon", "HUR"], "Inter Miami": ["#f5b6cd", "#111111", "#111111", "round", "ring", "heron", "MIA"], "LA Galaxy": ["#00245d", "#ffb81c", "#ffffff", "shield", "sash-rev", "star", "LAG"], "LAFC": ["#111111", "#c39a5b", "#c39a5b", "shield", "plain", "wing", "LAFC"], "Mamelodi Sundowns": ["#ffd200", "#007a3d", "#007a3d", "shield", "rays", "sun", "SUN"], "Necaxa": ["#e30613", "#ffffff", "#ffffff", "shield", "stripes", "lightning", "NEC"], "New York City": ["#6cabdd", "#0a2240", "#f26b21", "round", "ring", "monogram", "NYC"], "Orlando City": ["#61259e", "#ffb81c", "#ffb81c", "shield", "plain", "lion", "ORL"], "Palmeiras": ["#006437", "#ffffff", "#ffffff", "round", "ring", "monogram", "PAL"], "Penarol": ["#ffd200", "#111111", "#111111", "shield", "stripes", "monogram", "PEN"], "Persepolis": ["#e30613", "#ffffff", "#ffffff", "shield", "plain", "wing", "PER"], "Philadelphia Union": ["#0a2240", "#ffb81c", "#ffb81c", "shield", "stripes", "snake", "PHI"], "Pumas / UNAM": ["#0a2240", "#c9a227", "#c9a227", "shield", "plain", "puma", "UNAM"], "River Plate": ["#ffffff", "#e30613", "#111111", "shield", "sash", "monogram", "CARP"], "Santos": ["#ffffff", "#111111", "#c9a227", "shield", "stripes-thin", "globe", "SFC"], "Sao Paulo": ["#e30613", "#ffffff", "#111111", "shield", "band-top", "monogram", "SPFC"], "Suwon": ["#0047bb", "#e30613", "#ffffff", "shield", "halves-h", "wing", "SUW"], "Toluca": ["#e30613", "#ffffff", "#ffffff", "shield", "plain", "devil", "TOL"], "Toronto FC": ["#e30613", "#6b7280", "#ffffff", "shield", "plain", "leaf", "TFC"], "Ulsan": ["#0047bb", "#ffffff", "#ffffff", "shield", "plain", "tiger", "ULS"], "Universidad de Chile": ["#003da5", "#e30613", "#ffffff", "shield", "plain", "owl", "UCH"], "Vancouver Whitecaps": ["#0a2240", "#6cabdd", "#ffffff", "diamond", "chevron", "mountain", "VAN"], "Velez": ["#ffffff", "#0a2240", "#6cabdd", "shield", "chevron", "monogram", "VEL"]});
 
 Object.assign(CRESTS,{"Real Sociedad":["#0067b1","#ffffff","#c9a227","shield","stripes","crown","RSO"],"Torino":["#881f2d","#ffffff","#c9a227","shield","plain","bull","TOR"],"Dinamo Zagreb":["#0a4ea3","#ffffff","#e30613","shield","plain","monogram","DIN"],"Hamburg":["#ffffff","#0a2a6b","#111111","diamond","plain","monogram","HSV"],"Anderlecht":["#5a2d81","#ffffff","#c9a227","shield","plain","monogram","AND"],"Fiorentina":["#582c83","#ffffff","#e30613","shield","plain","fleur","FIO"],"Schalke":["#004d9d","#ffffff","#ffffff","round","ring","monogram","S04"],"Club Brugge":["#0a2a6b","#111111","#c9a227","shield","stripes","monogram","CLU"],"Athletic Bilbao":["#ee2523","#ffffff","#009444","shield","stripes","tree","ATH"]});
-function motifSVG(m,c){
+function motifSVG(m,c,abbr=""){
  const star=`<polygon points="20,7 22.5,13 29,13.5 24,17.5 25.5,24 20,20 14.5,24 16,17.5 11,13.5 17.5,13" fill="${c}"/>`;
  const ball=`<circle cx="20" cy="15" r="8" fill="#fff" stroke="${c}" stroke-width="1.6"/><polygon points="20,11 23.5,13.5 22.2,17.5 17.8,17.5 16.5,13.5" fill="${c}"/>`;
  const crown=`<polygon points="9,22 11,10 17,16 20,8 23,16 29,10 31,22" fill="${c}"/><rect x="9" y="22" width="22" height="3" fill="${c}"/>`;
@@ -1418,32 +1461,240 @@ function motifSVG(m,c){
  const cannon=`<path d="M7 24 L27 12 L30 17 L12 28Z" fill="${c}"/><circle cx="14" cy="27" r="5" fill="none" stroke="${c}" stroke-width="2.6"/>`;
  const hammers=`<path d="M12 8 L28 25 M28 8 L12 25" stroke="${c}" stroke-width="3"/><rect x="7" y="5" width="10" height="5" transform="rotate(35 12 8)" fill="${c}"/><rect x="23" y="5" width="10" height="5" transform="rotate(-35 28 8)" fill="${c}"/>`;
  const bee=`<ellipse cx="20" cy="18" rx="8" ry="10" fill="${c}"/><path d="M13 15h14M13 21h14" stroke="rgba(0,0,0,.55)" stroke-width="3"/><ellipse cx="12" cy="10" rx="7" ry="4" fill="rgba(255,255,255,.8)"/><ellipse cx="28" cy="10" rx="7" ry="4" fill="rgba(255,255,255,.8)"/>`;
- const map={star,ball,crown,cross,tree,tower,castle:tower,fort:tower,cathedral:tower,lion:animal,wolf:animal,fox:animal,tiger:animal,cheetah:animal,bull:animal,horse:animal,stag:animal,ox:animal,dog:animal,elephant:animal,puma:animal,devil:animal,owl:bird,eagle:bird,bird,heron:bird,cockerel:bird,seagull:bird,canary:bird,stork:bird,ship,flame,dragon:flame,leaf,clover:leaf,palm:tree,anchor,arrows,cannon,hammers,bee,bat:bird,swan:bird,griffin:animal,skull:ball,sun:star,crescent:star,lightning:flame,wave:ship,mountain:tree,globe:ball,rose:star,laurel:leaf,harp:leaf,snake:flame,wing:bird,herons:bird};
+ const monogram=`<text x="20" y="${abbr.length>3?23:24.5}" text-anchor="middle" font-size="${abbr.length===1?21:abbr.length===2?16.5:abbr.length===3?13:10.5}" font-weight="900" letter-spacing="-.5" fill="${c}">${abbr}</text>`
+  + (abbr.length<=2?`<rect x="10" y="26.5" width="20" height="2.2" fill="${c}"/>`:"");
+// Inter IM, Napoli N, Dortmund BVB, Marseille OM, Rangers RFC, Galatasaray GS,
+// Dinamo d (pass abbr "d"), Hamburg HSV in diamond, Schalke S04 in ring.
+const headProfile=`<path d="M25 5 Q15 5 13 14 L11 20 L14 21 L13 26 Q18 30 24 28 L24 24 Q29 22 28 15 Q28 7 25 5Z" fill="${c}"/><circle cx="21" cy="14" r="1.6" fill="rgba(0,0,0,.4)"/>`;
+// Ajax / Atalanta / Colo-Colo profile. Bournemouth: add ball at (29,24) r4.
+const chief=`<path d="M8 26 L14 8 L17 24 L20 6 L22 24 L27 9 L26 25 Q31 24 32 19 L35 21 L32 24 Q33 28 29 29 L14 29Z" fill="${c}"/><circle cx="28" cy="20" r="1.4" fill="rgba(0,0,0,.45)"/>`;
+// Kaizer Chiefs: abstract feather-fan profile facing right on gold roundel.
+// Keep abstract/geometric, do not add facial caricature detail.
+const hand=`<path d="M14 28 V13 Q14 10 16.5 10 Q19 10 19 13 V8 Q19 5.5 21.5 5.5 Q24 5.5 24 8 V13 Q26.5 10 28.5 12 Q30 14 28 19 Q26 28 20 28Z" fill="${c}"/>`;
+// Burnley / Kilmarnock red hand, simplified upright palm.
+const flag=`<path d="M13 29 V6" stroke="${c}" stroke-width="2.6"/><path d="M13 7 Q21 4 29 8 V17 Q21 13 13 16Z" fill="${c}"/>`;
+// Besiktas red flag corner charge, New England flag simplified.
+const mapPin=`<path d="M20 29 Q9 18 9 13 Q9 5 20 5 Q31 5 31 13 Q31 18 20 29Z" fill="${c}"/><circle cx="20" cy="13" r="4.6" fill="rgba(255,255,255,.85)"/>`;
+// America / Al-Nassr map charge simplified to pin; better than star.
+const shieldMini=`<path d="M20 6 L30 9 V18 Q30 26 20 29 Q10 26 10 18 V9Z" fill="none" stroke="${c}" stroke-width="3"/><path d="M20 11 L25 13 V18 Q25 22 20 24 Q15 22 15 18 V13Z" fill="${c}"/>`;
+// Guadalajara inner shield.
+const balloon=`<circle cx="20" cy="14" r="9" fill="${c}"/><path d="M14 21 L18 27 H22 L26 21 M12 12 Q20 16 28 12" stroke="rgba(255,255,255,.75)" stroke-width="1.8" fill="none"/><rect x="17" y="27" width="6" height="3.4" fill="${c}"/>`;
+// Huracan balloon.
+const knot=`<path d="M13 10 Q20 4 27 10 Q33 16 27 22 Q20 28 13 22 Q7 16 13 10Z M13 22 Q20 16 27 10 M13 10 Q20 16 27 22" fill="none" stroke="${c}" stroke-width="2.8"/>`;
+// Port Vale / Stoke Stafford knot simplified interlace.
+const goalpost=`<path d="M9 28 V10 H31 V28 M9 15 H31 M14 10 V15 M20 10 V15 M26 10 V15" stroke="${c}" stroke-width="2.6" fill="none"/><circle cx="20" cy="23" r="3.6" fill="${c}"/>`;
+// Aberdeen goalpost + ball.
+const sword=`<path d="M20 4 L23 9 V21 H17 V9Z" fill="${c}"/><rect x="12" y="21" width="16" height="3" fill="${c}"/><rect x="18.4" y="24" width="3.2" height="5" fill="${c}"/>`;
+// Charlton sword upright.
+const swords=`<path d="M11 6 L27 24 M29 6 L13 24" stroke="${c}" stroke-width="3.2"/><path d="M8 5 h7 M25 5 h7" stroke="${c}" stroke-width="3.2"/><circle cx="20" cy="26" r="3.4" fill="${c}"/>`;
+// Sheffield United crossed scimitars simplified + ball dot. Blades curve in
+// reality; straight crossed blades read better at 25px.
+const cathedral=`<path d="M11 29 V15 L14 6 L17 15 V29 M23 29 V15 L26 6 L29 15 V29 M17 29 V19 H23 V29" fill="${c}"/><rect x="18.6" y="22" width="2.8" height="7" fill="rgba(0,0,0,.35)"/>`;
+// Cologne twin spires.
+const harp=`<path d="M13 6 Q28 8 27 20 Q26 28 15 29 L13 29Z" fill="none" stroke="${c}" stroke-width="3"/><path d="M17 9 V27 M21 10 V26 M24.5 12 V23" stroke="${c}" stroke-width="1.7"/>`;
+// Hibernian harp.
+const lamb=`<ellipse cx="19" cy="19" rx="10" ry="6.5" fill="${c}"/><circle cx="29" cy="14" r="4" fill="${c}"/><path d="M13 24 V29 M24 24 V29" stroke="${c}" stroke-width="2.6"/><path d="M29 10 V6 M25 6 H33" stroke="${c}" stroke-width="2.2"/>`;
+// Preston lamb and flag simplified (paschal lamb, cross staff).
+const seahorse=`<path d="M24 5 Q30 8 28 14 L33 17 L27 19 Q29 26 22 28 Q15 29 15 23 Q15 18 20 19 Q17 24 21 25 Q25 25 24 20 L19 12 Q19 6 24 5Z" fill="${c}"/>`;
+// Salernitana seahorse. Newcastle seahorses are supporters, too fine; skip.
+const sailor=`<circle cx="20" cy="12" r="6" fill="${c}"/><path d="M11 10 Q20 3 29 10 L27 13 Q20 9 13 13Z" fill="${c}"/><path d="M9 29 Q11 20 20 20 Q29 20 31 29Z" fill="${c}"/>`;
+// Sampdoria sailor head/shoulders simplified. Pipe detail omitted at size.
+const skull=`<path d="M20 5 Q31 5 31 16 Q31 22 26 24 V28 H14 V24 Q9 22 9 16 Q9 5 20 5Z" fill="${c}"/><circle cx="15" cy="16" r="3" fill="rgba(0,0,0,.55)"/><circle cx="25" cy="16" r="3" fill="rgba(0,0,0,.55)"/><path d="M17 28 V24 M20 28 V24 M23 28 V24" stroke="rgba(0,0,0,.55)" stroke-width="1.6"/>`;
+// St Pauli skull and crossbones simplified to skull; bones muddy at 25px.
+const salamander=`<path d="M8 24 Q14 12 24 11 L32 7 L30 14 Q34 20 28 24 Q18 29 8 24Z" fill="${c}"/><circle cx="27" cy="13" r="1.5" fill="rgba(0,0,0,.45)"/><path d="M14 25 L11 29 M24 25 L26 29" stroke="${c}" stroke-width="2.4"/>`;
+// Tours salamander.
+const fleur=`<path d="M20 4 Q24 10 20 16 Q16 10 20 4Z M11 11 Q17 12 18 18 Q12 19 11 11Z M29 11 Q23 12 22 18 Q28 19 29 11Z" fill="${c}"/><rect x="13" y="19" width="14" height="3" fill="${c}"/><path d="M20 22 L24 29 H16Z" fill="${c}"/>`;
+// Fiorentina fleur-de-lis; PSG secondary charge.
+const eiffel=`<path d="M20 4 L23 14 H26 L29 29 H24 L21.5 20 H18.5 L16 29 H11 L14 14 H17Z" fill="${c}"/><rect x="15" y="16.5" width="10" height="2.2" fill="rgba(255,255,255,.7)"/>`;
+// PSG tower. Replace generic tower for PSG.
+const elephant=`<path d="M9 24 Q7 13 16 10 Q24 7 29 12 L33 10 L32 17 Q30 22 26 22 L26 28 H21 L20 22 H15 L14 28 H10Z" fill="${c}"/><path d="M29 14 Q33 18 31 24" stroke="${c}" stroke-width="3" fill="none"/><circle cx="25" cy="14" r="1.5" fill="rgba(0,0,0,.5)"/>`;
+// Catania Liotru / Coventry elephant. Trunk curve is the recogniser.
+const lion=`<path d="M13 28 V14 Q13 8 19 8 L17 4 L22 7 Q28 8 28 14 L31 12 L29 18 Q30 24 25 25 L25 28 H20 L20 21 H16 L16 28Z" fill="${c}"/><circle cx="23" cy="13" r="1.5" fill="rgba(0,0,0,.5)"/>`;
+// Rampant-ish lion: mane block, raised foreleg implied by notch.
+const wolf=`<path d="M8 22 L14 12 L19 6 L21 11 L28 10 L33 15 L27 18 L28 28 H23 L21 20 H14 L12 28 H9Z" fill="${c}"/><circle cx="24" cy="14" r="1.4" fill="rgba(0,0,0,.5)"/>`;
+// Roma wolf in profile, pointed muzzle + ears separate it from lion.
+const fox=`<path d="M12 8 L17 13 H24 L29 8 L28 18 Q27 26 20 29 Q13 26 12 18Z" fill="${c}"/><path d="M15 19 Q20 23 25 19 L20 27Z" fill="rgba(255,255,255,.8)"/><circle cx="16.5" cy="16" r="1.3" fill="rgba(0,0,0,.55)"/><circle cx="23.5" cy="16" r="1.3" fill="rgba(0,0,0,.55)"/>`;
+// Leicester fox face, front-on: instantly different from profile animals.
+const tiger=`<circle cx="20" cy="17" r="11" fill="${c}"/><path d="M12 10 L15 15 M20 7 V13 M28 10 L25 15 M10 18 H15 M30 18 H25" stroke="rgba(0,0,0,.5)" stroke-width="2.2"/><circle cx="15.5" cy="17" r="1.4" fill="rgba(0,0,0,.6)"/><circle cx="24.5" cy="17" r="1.4" fill="rgba(0,0,0,.6)"/>`;
+// Ulsan / Al-Ittihad / Guangzhou tiger face with stripe cuts.
+const bull=`<path d="M8 9 Q13 15 20 15 Q27 15 32 9 L30 17 Q28 27 20 28 Q12 27 10 17Z" fill="${c}"/><circle cx="15" cy="20" r="1.4" fill="rgba(0,0,0,.5)"/><circle cx="25" cy="20" r="1.4" fill="rgba(0,0,0,.5)"/><ellipse cx="20" cy="25" rx="4" ry="2.2" fill="rgba(0,0,0,.3)"/>`;
+// Torino / Krasnodar / NY Red Bulls bull head front-on, horns as top curve.
+const horse=`<path d="M14 29 L16 16 L11 10 L18 5 L24 8 L31 12 L27 17 L22 15 L21 29Z" fill="${c}"/><circle cx="21" cy="11" r="1.4" fill="rgba(0,0,0,.5)"/>`;
+// Ipswich Suffolk punch / Twente horse head profile.
+const stag=`<path d="M15 12 L10 5 M15 12 L13 4 M15 12 L19 5 M25 12 L30 5 M25 12 L27 4 M25 12 L21 5" stroke="${c}" stroke-width="2.2" fill="none"/><path d="M14 11 H26 L24 22 Q22 28 20 29 Q18 28 16 22Z" fill="${c}"/>`;
+// Watford hart / Mansfield stag: antlers are the whole recogniser.
+const ox=`<path d="M7 12 Q14 7 20 12 Q26 7 33 12 L29 18 Q27 27 20 28 Q13 27 11 18Z" fill="${c}"/><circle cx="20" cy="22" r="2.4" fill="rgba(0,0,0,.35)"/>`;
+// Oxford ox head, wider horns than bull, ring cut.
+const dog=`<path d="M11 9 L17 13 H25 L30 9 L29 20 Q28 28 20 28 Q12 28 11 20Z" fill="${c}"/><path d="M16 22 Q20 25 24 22" stroke="rgba(0,0,0,.45)" stroke-width="2" fill="none"/><circle cx="16" cy="17" r="1.4" fill="rgba(0,0,0,.55)"/><circle cx="24" cy="17" r="1.4" fill="rgba(0,0,0,.55)"/>`;
+// Lille mastiff face, floppy-ear silhouette vs fox pointed ears.
+const puma=`<path d="M9 25 Q8 14 17 11 L22 5 L25 11 Q32 13 31 20 L26 26 H21 L20 19 H15 L14 26Z" fill="${c}"/><path d="M9 25 Q5 20 8 14" stroke="${c}" stroke-width="2.8" fill="none"/>`;
+// Pumas/UNAM puma head; long tail curve separates from lion.
+const devil=`<path d="M12 12 L10 5 L16 10 H24 L30 5 L28 12 Q30 22 20 28 Q10 22 12 12Z" fill="${c}"/><circle cx="16" cy="17" r="1.4" fill="rgba(255,255,255,.85)"/><circle cx="24" cy="17" r="1.4" fill="rgba(255,255,255,.85)"/>`;
+// Man United / Toluca devil head. Trident omitted, horns carry it.
+const eagle=`<path d="M20 12 L24 6 L27 11 Q34 9 35 16 Q29 16 26 19 L27 28 L20 23 L13 28 L14 19 Q11 16 5 16 Q6 9 13 11 L16 6Z" fill="${c}"/><circle cx="22.5" cy="11" r="1.3" fill="rgba(0,0,0,.5)"/>`;
+// Spread-wing eagle: Lazio, Benfica, Frankfurt, DC United, PAOK, Udinese,
+// Al-Ahly, Crystal Palace (palace tower behind via band-top is enough).
+const cockerel=`<path d="M15 28 L17 18 Q10 14 12 7 Q16 12 19 13 Q18 7 23 5 Q24 9 27 9 L32 12 L27 15 Q29 22 24 25 L25 28Z" fill="${c}"/><circle cx="24" cy="12" r="1.3" fill="rgba(255,255,255,.85)"/>`;
+// Tottenham cockerel on ball: add ball circle cx20 cy28 r3 in call variant.
+const seagull=`<path d="M4 16 Q13 7 20 14 Q27 7 36 16 Q28 15 23 19 L20 26 L17 19 Q12 15 4 16Z" fill="${c}"/>`;
+// Brighton gull in flight, pure wing arc.
+const canary=`<path d="M13 24 Q11 15 19 12 L27 8 L25 14 Q30 18 26 24 Q19 28 13 24Z" fill="${c}"/><circle cx="22" cy="13" r="1.3" fill="rgba(0,0,0,.55)"/><path d="M12 26 H28" stroke="${c}" stroke-width="2.4"/>`;
+// Norwich canary on perch/ball line.
+const stork=`<path d="M14 26 L18 15 Q17 8 23 6 L31 8 L24 11 Q27 17 22 20 L24 26 M17 26 L15 29 M23 26 L25 29" stroke="${c}" stroke-width="2.8" fill="none"/>`;
+// Strasbourg stork, line-drawn long neck/legs.
+const swan=`<path d="M10 26 Q9 18 17 17 Q15 9 21 6 L27 8 L22 11 Q25 15 22 18 Q29 18 31 23 Q30 28 20 28 Q12 28 10 26Z" fill="${c}"/>`;
+// Swansea swan S-neck.
+const bat=`<path d="M20 13 L23 7 L24 12 Q31 8 35 13 Q31 15 32 20 Q27 17 24 21 L20 27 L16 21 Q13 17 8 20 Q9 15 5 13 Q9 8 16 12 L17 7Z" fill="${c}"/>`;
+// Valencia / Levante bat, scalloped wings + ears.
+const heron=`<path d="M15 28 L18 17 Q16 9 22 6 L30 8 L23 11 Q27 16 23 20 L25 28 M18 28 L16 29 M24 28 L27 29" stroke="${c}" stroke-width="2.7" fill="none"/><path d="M18 17 Q10 15 8 9 Q15 10 19 14Z" fill="${c}"/>`;
+// Inter Miami heron simplified to one bird + wing.
+const owl=`<path d="M11 8 L16 12 H24 L29 8 L29 20 Q28 28 20 28 Q12 28 11 20Z" fill="${c}"/><circle cx="16" cy="17" r="3.2" fill="rgba(255,255,255,.85)"/><circle cx="24" cy="17" r="3.2" fill="rgba(255,255,255,.85)"/><circle cx="16" cy="17" r="1.4" fill="rgba(0,0,0,.6)"/><circle cx="24" cy="17" r="1.4" fill="rgba(0,0,0,.6)"/>`;
+// Universidad de Chile owl face discs.
+const liverbird=`<path d="M17 28 L18 17 Q12 13 14 7 L19 11 Q20 5 25 5 L24 10 L30 12 L24 15 Q27 21 23 24 L24 28Z" fill="${c}"/><path d="M13 28 Q17 25 20 28 Q23 25 27 28" stroke="${c}" stroke-width="2.2" fill="none"/>`;
+// Liverpool cormorant-like bird + seaweed wave foot.
+const throstle=`<path d="M12 25 Q11 16 18 13 L26 9 L24 15 Q29 19 25 24 L28 28 L18 27Z" fill="${c}"/><circle cx="21" cy="14" r="1.3" fill="rgba(255,255,255,.85)"/><path d="M25 9 Q29 5 32 7" stroke="${c}" stroke-width="2" fill="none"/>`;
+// West Brom throstle on hawthorn branch simplified.
+const dragon=`<path d="M9 26 Q13 16 22 15 L19 7 L26 11 L32 8 L29 15 Q34 20 28 25 L30 29 L22 26 H13Z" fill="${c}"/><circle cx="26" cy="14" r="1.3" fill="rgba(0,0,0,.5)"/>`;
+// Porto / Wrexham winged dragon profile.
+const griffin=`<path d="M14 28 L15 17 Q8 13 11 6 L17 11 L22 5 L24 11 L31 13 L25 16 Q29 22 25 25 L26 28 H20 L19 21 H16Z" fill="${c}"/>`;
+// Genoa / Freiburg / Perugia griffin: beak + wing + lion legs.
+const crescent=`<path d="M26 5 Q15 8 15 17 Q15 26 26 29 Q12 28 10 17 Q12 6 26 5Z" fill="${c}"/><polygon points="27,12 28.6,15.8 32.6,16 29.4,18.4 30.4,22.4 27,20 23.6,22.4 24.6,18.4 21.4,16 25.4,15.8" fill="${c}"/>`;
+// Al-Hilal crescent; Portsmouth star-and-crescent uses this + banner PFC.
+const sun=`<circle cx="20" cy="17" r="7" fill="${c}"/>`+[0,45,90,135,180,225,270,315].map(a=>`<polygon points="20,4 22,11 18,11" fill="${c}" transform="rotate(${a} 20 17)"/>`).join("");
+// Mamelodi Sundowns sun. Pair with rays pattern at low opacity, not both loud.
+const lightning=`<polygon points="23,4 12,19 18,19 15,29 28,13 21,13" fill="${c}"/>`;
+// Necaxa lightning bolt.
+const waveMotif=`<path d="M6 22 Q12 14 18 22 T30 22 M6 27 Q12 19 18 27 T30 27" stroke="${c}" stroke-width="3" fill="none"/><circle cx="27" cy="11" r="4.5" fill="${c}"/>`;
+// Central Coast / Como wave + ball/sun dot. Como is lake wave + cross town.
+const mountain=`<polygon points="6,28 16,12 21,19 25,13 34,28" fill="${c}"/><polygon points="16,12 18.5,16 13.5,16" fill="rgba(255,255,255,.85)"/>`;
+// Colorado / Vancouver mountains with snow cap cut.
+const globe=`<circle cx="20" cy="17" r="11" fill="none" stroke="${c}" stroke-width="2.8"/><ellipse cx="20" cy="17" rx="5" ry="11" fill="none" stroke="${c}" stroke-width="1.8"/><path d="M9.5 13 H30.5 M9.5 21 H30.5" stroke="${c}" stroke-width="1.8"/>`;
+// Birmingham globe / Santos globe simplified meridians.
+const rose=`<circle cx="20" cy="17" r="4" fill="${c}"/>`+[0,72,144,216,288].map(a=>`<ellipse cx="20" cy="9.5" rx="4.2" ry="5.5" fill="${c}" transform="rotate(${a} 20 17)"/>`).join("");
+// Leeds white rose / Blackburn Lancashire rose (charge colour sets which).
+const laurel=`<path d="M13 28 Q7 18 12 7 M27 28 Q33 18 28 7" stroke="${c}" stroke-width="2.6" fill="none"/>`+[9,14,19,24].map(y=>`<ellipse cx="10.5" cy="${y}" rx="3.4" ry="2" fill="${c}" transform="rotate(-35 10.5 ${y})"/><ellipse cx="29.5" cy="${y}" rx="3.4" ry="2" fill="${c}" transform="rotate(35 29.5 ${y})"/>`).join("");
+// Olympiacos / Everton laurel wreath simplified.
+const snake=`<path d="M11 25 Q11 16 20 16 Q29 16 29 11 Q29 6 23 7 L29 4 L28 11" fill="none" stroke="${c}" stroke-width="3.4"/><circle cx="27" cy="8" r="1.3" fill="rgba(0,0,0,.5)"/>`;
+// Philadelphia Union snake simplified S-curve.
+const wing=`<path d="M8 26 Q10 12 26 6 L32 5 Q28 18 16 24Z" fill="${c}"/><path d="M12 23 Q19 15 27 10" stroke="rgba(255,255,255,.65)" stroke-width="1.8" fill="none"/>`;
+// LAFC / Persepolis / Suwon wing. Persepolis is a winged disc: add circle
+// cx20 cy12 r4 above wing in a persepolis variant if parent wants it.
+const arrows3=`<path d="M13 28 V13 M20 28 V9 M27 28 V13" stroke="${c}" stroke-width="3"/><polygon points="13,6 16.5,13 9.5,13" fill="${c}"/><polygon points="20,2.5 23.5,9.5 16.5,9.5" fill="${c}"/><polygon points="27,6 30.5,13 23.5,13" fill="${c}"/><rect x="10" y="22" width="20" height="3.4" fill="${c}"/>`;
+// Sanfrecce three bound arrows, centre longest, binding band at foot.
+const gamba=`<path d="M20 29 Q11 24 13 14 Q14 8 20 5 Q26 8 27 14 Q29 24 20 29Z" fill="${c}"/><path d="M20 24 Q16 19 18 13 Q20 17 22 13 Q24 19 20 24Z" fill="rgba(255,255,255,.8)"/>`;
+// Gamba Osaka flame/bird-head mark abstracted to a teardrop flame with cut.
+const stump=`<path d="M15 29 L16 20 H24 L25 29Z" fill="${c}"/><path d="M20 20 Q20 12 14 9 M20 20 Q21 11 27 8 M20 20 V10" stroke="${c}" stroke-width="2.6" fill="none"/><ellipse cx="13" cy="8" rx="4" ry="2.6" fill="${c}"/><ellipse cx="28" cy="7" rx="4" ry="2.6" fill="${c}"/><ellipse cx="20" cy="8" rx="3.4" ry="4.4" fill="${c}"/>`;
+// Viking oak stump sprouting leaves. Split year 18 / 99 flanks it.
+const castle2=`<path d="M10 29 V13 h4 V9 h4 v4 h4 V9 h4 v4 h4 v16Z" fill="${c}"/><path d="M17 29 V22 Q20 19 23 22 V29Z" fill="rgba(0,0,0,.38)"/>`;
+// Twin-turret castle: Newcastle, Hearts, Silkeborg, Mallorca.
+const tower1=`<path d="M15 29 V11 h3 V7 h4 v4 h3 v18Z" fill="${c}"/><rect x="18.4" y="18" width="3.2" height="11" fill="rgba(0,0,0,.38)"/>`;
+// Everton Prince Rupert tower / Blackpool tower simplified.
+const oak=`<circle cx="20" cy="13" r="8" fill="${c}"/><circle cx="13" cy="17" r="5.5" fill="${c}"/><circle cx="27" cy="17" r="5.5" fill="${c}"/><path d="M18 20 H22 L23 29 H17Z" fill="${c}"/>`;
+// Forest / Southampton / Motherwell / Athletic oak canopy, not a pine.
+const bearTree=`<path d="M11 26 Q10 17 17 15 L22 11 L24 15 Q30 16 29 22 L26 26 H21 L20 20 H15 L14 26Z" fill="${c}"/><circle cx="29" cy="10" r="5" fill="${c}"/><rect x="27.8" y="14" width="2.6" height="8" fill="${c}"/>`;
+// Atletico bear-and-tree abstracted: bear block left, tree right, blue band above.
+const christCross=`<path d="M17.5 6 h5 v5.5 H28 v5 h-5.5 V28 h-5 V16.5 H12 v-5 h5.5Z" fill="${c}"/><path d="M19 8.5 h2 v4.5 h4.5 v2 H21 V25.5 h-2 V15 H14.5 v-2 H19Z" fill="#ffffff"/>`;
+// Casa Pia Cross of Christ: outer cross in c (red), inner white cross cut.
+const rings2=`<circle cx="15.5" cy="17" r="8.5" fill="none" stroke="${c}" stroke-width="3.2"/><circle cx="24.5" cy="17" r="8.5" fill="none" stroke="${c}" stroke-width="3.2" opacity=".65"/>`;
+// Union SG interlocked rings simplified; crown slot + RUSG banner complete it.
+const linesMotif=`<path d="M10 26 L20 8 L30 26 M14 26 L20 15 L26 26" stroke="${c}" stroke-width="2.8" fill="none"/>`;
+// San Diego FC chrome lines abstracted to nested chevrons.
+const checkerMotif=`<rect x="11" y="8" width="18" height="18" fill="none" stroke="${c}" stroke-width="2.4"/>`+[11,17,23].map(x=>[8,14,20].map(y=>((x+y)%12===7)?`<rect x="${x}" y="${y}" width="6" height="6" fill="${c}"/>`:"").join("")).join("");
+// Boavista checker as charge only if pattern checker is not used; prefer pattern.
+
+const clover=`<circle cx="20" cy="11" r="4.6" fill="${c}"/><circle cx="13.5" cy="18" r="4.6" fill="${c}"/><circle cx="26.5" cy="18" r="4.6" fill="${c}"/><path d="M20 18 Q19 25 15 29" stroke="${c}" stroke-width="2.4" fill="none"/>`;
+const leafMotif=`<ellipse cx="19" cy="16" rx="7" ry="10" fill="${c}" transform="rotate(-18 19 16)"/><circle cx="27" cy="25" r="3.4" fill="${c}"/><path d="M14 24 Q19 16 24 9" stroke="rgba(255,255,255,.6)" stroke-width="1.6" fill="none"/>`;
+const palm=`<path d="M19 29 Q20 19 22 13" stroke="${c}" stroke-width="3" fill="none"/><path d="M22 13 Q14 7 8 10 M22 13 Q17 5 12 5 M22 13 Q23 5 28 4 M22 13 Q29 8 34 11 M22 13 Q30 13 33 17" stroke="${c}" stroke-width="2.6" fill="none"/>`;
+const cheetahM=tiger;
+ const map={star,ball,crown,cross,tree:oak,oak,tower:tower1,castle:castle2,fort:castle2,cathedral,monogram,head:headProfile,hand,flag,map:mapPin,shield:shieldMini,balloon,knot,goalpost,sword,swords,harp,lamb,seahorse,sailor,skull,salamander,fleur,eiffel,elephant,lion,wolf,fox,tiger,bull,horse,stag,ox,dog,puma,devil,eagle,cockerel,seagull,canary,stork,swan,bat,heron,owl,bird:liverbird,liverbird,throstle,dragon,griffin,crescent,sun,lightning,wave:waveMotif,mountain,globe,rose,laurel,snake,wing,arrows:arrows3,gamba,stump,"bear-tree":bearTree,"christ-cross":christCross,rings:rings2,lines:linesMotif,checker:checkerMotif,chief,ship,flame,leaf:leafMotif,clover,anchor,cannon,hammers,bee,cheetah:cheetahM,palm,herons:heron,stripes:linesMotif,"1860":monogram,"96":monogram,animal,bird2:bird};
+ if(!map[m])console.warn("crest motif",m);
  return map[m]||star;
 }
+
+function lum(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+function inkOn(bg){return lum(bg)>.32?"#14100c":"#ffffff"}
+function chargeColour(c1,c2,accent,pat){const fl=(pat.includes("stripes")||pat==="halves"||pat==="quarters"||pat==="barca"||pat==="milan")?(lum(c1)+lum(c2))/2:lum(c1);const cands=[accent,c2,c1,"#ffffff","#14100c","#e8b921"];return cands.find(c=>Math.abs(lum(c)-fl)>.22)||inkOn(c1)}
+function outlinePath(shape,i,fill){const f=`fill="${fill}"`;switch(shape){
+ case "round":return `<circle cx="20" cy="21" r="${18.5-i}" ${f}/>`;
+ case "oval":return `<ellipse cx="20" cy="21" rx="${16-i}" ry="${19-i}" ${f}/>`;
+ case "heart":return `<path d="M20 ${39-i} Q${4+i} ${28-i*.5} ${5+i} ${15+i*.3} Q${6+i} ${5+i} ${14+i*.4} ${5+i} Q19 ${5+i} 20 ${10+i*.4} Q21 ${5+i} ${26-i*.4} ${5+i} Q${34-i} ${5+i} ${35-i} ${15+i*.3} Q${36-i} ${28-i*.5} 20 ${39-i}Z" ${f}/>`;
+ case "hexagon":return `<polygon points="20,${2+i} ${36-i},${11+i*.5} ${36-i},${30-i*.5} 20,${40-i} ${4+i},${30-i*.5} ${4+i},${11+i*.5}" ${f}/>`;
+ case "diamond":return `<polygon points="20,${1+i} ${38-i},21 20,${41-i} ${2+i},21" ${f}/>`;
+ case "flag":return `<path d="M${3+i} ${5+i} H${37-i} L${30.5-i*.4} 14.5 L${37-i} ${24-i*.4} H${3+i}Z" ${f}/>`;
+ case "j":return `<path d="M13 ${3+i} H29 V27 Q29 ${39-i} 17 ${39-i} Q7 ${39-i} 6 ${29-i*.5} L14 ${27-i*.5} Q15 ${32-i*.5} 19 ${32-i*.5} Q22 ${32-i*.5} 22 27 V${3+i}Z" ${f}/>`;
+ case "shield-flat":return `<path d="M${5+i} ${4+i} H${35-i} V${24-i*.4} Q${35-i} ${35-i} 20 ${40-i} Q${5+i} ${35-i} ${5+i} ${24-i*.4}Z" ${f}/>`;
+ case "shield-round":return `<path d="M20 ${2+i} L${36-i} ${6+i} V22 Q${36-i} ${38-i} 20 ${40-i} Q${4+i} ${38-i} ${4+i} 22 V${6+i}Z" ${f}/>`;
+ case "none":return "";
+ default:return `<path d="M20 ${2+i} L${36-i} ${7+i} V22 Q${36-i} ${34-i} 20 ${40-i} Q${4+i} ${34-i} ${4+i} 22 V${7+i}Z" ${f}/>`}}
+function patternSVG(pat,c1,c2,accent){const R=(x,y,w,h,f=c2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;switch(pat){
+ case "stripes":return [4,12,20,28].map(x=>R(x,0,4,42)).join("");
+ case "stripes-thin":return [2,8,14,20,26,32].map(x=>R(x,0,3,42)).join("");
+ case "stripes-wide":return R(13,0,14,42);
+ case "stripes-3":return [8,17,26].map(x=>R(x,0,6,42)).join("");
+ case "hoops":return [8,17,26].map(y=>R(0,y,40,5)).join("");
+ case "hoops-thin":return [6,13,20,27].map(y=>R(0,y,40,3.4)).join("");
+ case "halves":return R(20,0,20,42);
+ case "halves-h":return R(0,21,40,21);
+ case "quarters":return R(20,0,20,21)+R(0,21,20,21);
+ case "sash":return `<polygon points="4,42 4,30 36,4 36,16" fill="${c2}"/>`;
+ case "sash-rev":return `<polygon points="4,4 36,30 36,42 4,16" fill="${c2}"/>`;
+ case "diagonal":return `<polygon points="0,0 40,0 40,10 0,32" fill="${c2}"/>`;
+ case "diagonal-rev":return `<polygon points="0,0 40,0 40,32 0,10" fill="${c2}"/>`;
+ case "band":return R(0,15,40,9);
+ case "band-top":return R(0,4,40,8.5);
+ case "band-bottom":return R(0,29,40,13);
+ case "cross":return R(17,0,6,42)+R(0,14,40,6);
+ case "cross-offset":return R(11,0,6,42)+R(0,11,40,6);
+ case "checker":return [0,10,20,30].map(x=>[0,10,20,30].map(y=>((x+y)/10)%2?R(x,y,10,10):"").join("")).join("");
+ case "checker-sm":return [0,6.7,13.3,20,26.7,33.3].map(x=>[0,7,14,21,28,35].map(y=>((Math.round(x/6.7)+y/7)%2)?R(x,y,6.7,7):"").join("")).join("");
+ case "diamonds":return [13,20,27].map(x=>[14,21,28].map(y=>`<polygon points="${x},${y-4.6} ${x+4.6},${y} ${x},${y+4.6} ${x-4.6},${y}" fill="${(x+y)%14?c2:accent}"/>`).join("")).join("");
+ case "chevron":return `<polygon points="2,29 20,13 38,29 38,37 20,21 2,37" fill="${c2}"/>`;
+ case "wave":return `<path d="M0 27 Q10 19 20 27 T40 27 V42 H0Z" fill="${c2}"/>`;
+ case "barca":return R(0,4,20,9,"#ffffff")+R(11,4,3.4,9,"#e30613")+R(0,7.4,20,3.2,"#e30613")+[20,26,32].map(x=>R(x,4,3,9,"#f7c500")).join("")+[8,17,26].map(x=>R(x,13,5,29)).join("");
+ case "milan":return [4,12].map(x=>R(x,0,4,42)).join("")+R(20,0,20,42,"#ffffff")+R(27,0,6,42,"#e30613")+R(20,15,20,6,"#e30613");
+ case "rays":return [0,40,80,120,160,200,240,280,320].map(a=>`<polygon points="20,21 17,0 23,0" fill="${c2}" opacity=".55" transform="rotate(${a} 20 21)"/>`).join("");
+ default:return ""}}
+function ringSVG(shape,c2,accent){if(shape==="oval")return `<ellipse cx="20" cy="21" rx="13.2" ry="16.2" fill="none" stroke="${c2}" stroke-width="4.6"/><ellipse cx="20" cy="21" rx="10.6" ry="13.6" fill="none" stroke="${accent}" stroke-width=".8"/>`;return `<circle cx="20" cy="21" r="15.6" fill="none" stroke="${c2}" stroke-width="4.8"/><circle cx="20" cy="21" r="12.9" fill="none" stroke="${accent}" stroke-width=".8"/>`}
+function bannerSVG(abbr,fill,ink,w){w=w||30;const x=20-w/2;return `<polygon points="${x-3},31 ${x},30 ${x},37 ${x-3},36 ${x-1.2},33.5" fill="${fill}" opacity=".72"/><polygon points="${x+w+3},31 ${x+w},30 ${x+w},37 ${x+w+3},36 ${x+w+1.2},33.5" fill="${fill}" opacity=".72"/><rect x="${x}" y="29.6" width="${w}" height="7.6" rx="1.6" fill="${fill}"/><text x="20" y="35.4" text-anchor="middle" font-size="${abbr.length>3?6.4:7.6}" font-weight="900" letter-spacing=".4" fill="${ink}">${abbr}</text>`}
+function starRow(n){n=Math.min(5,n||0);if(!n)return"";const sp=n>3?5.4:6.5,x0=20-(n-1)*sp/2;return Array.from({length:n},(_,i)=>`<polygon points="0,-2.8 .85,-.9 2.7,-.85 1.35,.45 1.75,2.3 0,1.25 -1.75,2.3 -1.35,.45 -2.7,-.85 -.85,-.9" transform="translate(${x0+i*sp} 3.4)" fill="#e8b921" stroke="rgba(0,0,0,.4)" stroke-width=".4"/>`).join("")}
+
 function crestHTML(club){
  const d=CRESTS[club];const h=hash(club);
  const cc=(typeof CLUB_COLORS!=="undefined"&&CLUB_COLORS[club])||null;
  const c1=d?d[0]:(cc?cc[0]:"#175c35"),c2=d?d[1]:(cc?cc[1]:"#f2ead8"),accent=d?d[2]:c2,shape=d?d[3]:"shield",pat=d?d[4]:"plain",motif=d?d[5]:"ball";
  const words=club.replace(/\b(FC|CF|SC|AC|AS|SV|RC|CD|UD|SS|SSC)\b/g,"").trim().split(/\s+/);
  const abbr=d?d[6]:(words.length>1?words.map(w=>w[0]).join(""):words[0].slice(0,3)).slice(0,4).toUpperCase();
- const id="cr"+h;
- const outline=shape==="round"?`<circle cx="20" cy="21" r="18.5" fill="${c1}"/>`:shape==="oval"?`<ellipse cx="20" cy="21" rx="16" ry="19" fill="${c1}"/>`:shape==="heart"?`<path d="M20 39 Q4 28 5 15 Q6 5 14 5 Q19 5 20 10 Q21 5 26 5 Q34 5 35 15 Q36 28 20 39Z" fill="${c1}"/>`:shape==="hexagon"?`<polygon points="20,2 36,11 36,30 20,40 4,30 4,11" fill="${c1}"/>`:shape==="diamond"?`<polygon points="20,1 38,21 20,41 2,21" fill="${c1}"/>`:shape==="flag"?`<path d="M4 4 H37 L31 14 L37 24 H4Z" fill="${c1}"/>`:shape==="j"?`<path d="M13 3 H29 V27 Q29 39 17 39 Q7 39 6 29 L14 27 Q15 32 19 32 Q22 32 22 27 V3Z" fill="${c1}"/>`:shape==="none"?`<rect x="3" y="3" width="34" height="36" rx="5" fill="${c1}"/>`:`<path d="M20 2 L36 7 V22 Q36 34 20 40 Q4 34 4 22 V7Z" fill="${c1}"/>`;
- let pattern="";
- if(pat.includes("stripes"))pattern=[9,17,25].map(x=>`<rect x="${x}" y="0" width="5" height="42" fill="${c2}"/>`).join("");
- if(pat==="hoops")pattern=[10,20,30].map(y=>`<rect x="0" y="${y}" width="40" height="5" fill="${c2}"/>`).join("");
- if(pat==="halves")pattern=`<rect x="20" y="0" width="20" height="42" fill="${c2}"/>`;
- if(pat==="quarters")pattern=`<rect x="20" y="0" width="20" height="21" fill="${c2}"/><rect x="0" y="21" width="20" height="21" fill="${c2}"/>`;
- if(pat==="sash"||pat==="diagonal")pattern=`<polygon points="2,8 13,3 38,34 27,39" fill="${c2}"/>`;
- if(pat==="band")pattern=`<rect x="0" y="15" width="40" height="9" fill="${c2}"/>`;
- if(pat==="checker")pattern=[0,10,20,30].map(x=>[0,10,20,30].map(y=>((x+y)/10)%2?`<rect x="${x}" y="${y}" width="10" height="10" fill="${c2}"/>`:"").join("")).join("");
- if(pat==="diamonds")pattern=[8,20,32].map(x=>[8,20,32].map(y=>`<polygon points="${x},${y-6} ${x+6},${y} ${x},${y+6} ${x-6},${y}" fill="${c2}"/>`).join("")).join("");
- if(pat==="cross")pattern=`<rect x="17" y="0" width="6" height="42" fill="${c2}"/><rect x="0" y="15" width="40" height="6" fill="${c2}"/>`;
- if(pat==="chevron")pattern=`<polygon points="2,28 20,12 38,28 38,36 20,20 2,36" fill="${c2}"/>`;
- if(pat==="wave")pattern=`<path d="M0 26 Q10 18 20 26 T40 26 V42 H0Z" fill="${c2}"/>`;
- const dark=["#ffffff","#f7f3e8","#fff3d6","#ffe667","#ffd200","#ffed00","#fde100","#f7d117","#fdb913"].includes(c1.toLowerCase());
- const ink=dark?"#14100c":"#ffffff";
- return `<span class="crest" title="${club} (recreated crest)" aria-label="${club} recreated crest"><svg viewBox="0 0 40 42" role="img"><defs><clipPath id="${id}">${outline}</clipPath></defs><g clip-path="url(#${id})">${outline}${pattern}<rect width="40" height="42" fill="rgba(255,255,255,.08)"/></g><g fill="none" stroke="${accent}" stroke-width="1.7">${outline.replace(`fill="${c1}"`,'fill="none"')}</g><g transform="translate(3,-1) scale(.85)">${motifSVG(motif,accent==="#ffffff"&&dark?"#14100c":accent)}</g><rect x="5" y="29" width="30" height="8.5" rx="2" fill="rgba(0,0,0,.42)"/><text x="20" y="35.7" text-anchor="middle" font-size="${abbr.length>3?6.2:7.4}" font-weight="950" fill="#ffffff" stroke="rgba(0,0,0,.35)" stroke-width=".35">${abbr}</text></svg></span>`;
+ const extra=CREST_EXTRA[club]||["",0,""],year=extra[0],stars=extra[1],topBand=extra[2];
+ const id="cr"+h,chargeCol=shape==="none"?c1:chargeColour(c1,c2,accent,pat);
+ const CHARGE={shield:[3,-1,.85],"shield-flat":[3,-1,.85],"shield-round":[3,-1,.85],round:[5,1,.75],oval:[5,1,.75],heart:[5,0,.75],hexagon:[4,0,.8],diamond:[7,4,.65],flag:[6,-4,.7],j:[8,2,.6],none:[1,-2,.95]};
+ let[tx,ty,sc]=CHARGE[shape]||CHARGE.shield;
+ if(pat==="ring"){tx=6.5;ty=3.5;sc=.68}
+ if(pat==="band-top"){ty+=3;sc*=.92}
+ if(topBand==="crown")ty+=2;
+ const halo=(pat.includes("stripes")||pat==="halves"||pat==="quarters"||pat==="barca"||pat==="milan")?` stroke="${inkOn(chargeCol)}" stroke-width=".9" paint-order="stroke" stroke-opacity=".35"`:"";
+ const charge=`<g transform="translate(${tx} ${ty}) scale(${sc})"${halo}>${motifSVG(motif,chargeCol,abbr)}</g>`;
+ let field="";
+ if(shape!=="none"){
+  field=`<defs><clipPath id="${id}">${outlinePath(shape,1.8,"#000")}</clipPath></defs>`
+   +outlinePath(shape,0,accent)+outlinePath(shape,1.8,c1)
+   +`<g clip-path="url(#${id})">${patternSVG(pat,c1,c2,accent)}${pat==="ring"?ringSVG(shape,c2,accent):""}<rect width="40" height="42" fill="rgba(255,255,255,.06)"/></g>`
+   +`<g fill="none" stroke="${accent}" stroke-width=".7" opacity=".55">${outlinePath(shape,3.4,"none")}</g>`;
+ }
+ const crown=topBand==="crown"?`<g transform="translate(11,-3) scale(.45)">${motifSVG("crown","#e8b921")}</g>`:"";
+ const topStars=topBand==="stars"?[9,16,23,30].map(x=>`<polygon points="0,-1.6 .5,-.5 1.6,-.5 .8,.3 1,1.4 0,.75 -1,1.4 -.8,.3 -1.6,-.5 -.5,-.5" transform="translate(${x} 8.2)" fill="#ffffff"/>`).join(""):"";
+ const splitYear=year&&["Silkeborg","Viking","TSC Backa Topola","Fenerbahce","Besiktas"].includes(club)
+   ?`<text x="8.5" y="26" text-anchor="middle" font-size="5.5" font-weight="900" fill="${chargeCol}">${String(year).slice(0,2)}</text><text x="31.5" y="26" text-anchor="middle" font-size="5.5" font-weight="900" fill="${chargeCol}">${String(year).slice(2)}</text>`:"";
+ let banner="";
+ const bannerW=["heart","diamond","hexagon"].includes(shape)?24:30;
+ const darkFill=[c1,c2,accent].sort((a,b)=>lum(a)-lum(b))[0];
+ const bFill=Math.abs(lum(darkFill)-lum(c1))>.18||shape==="none"?darkFill:"#14100c";
+ if(motif==="monogram"||motif==="1860"||motif==="96"){
+   if(year&&!splitYear)banner=bannerSVG(String(year),bFill,inkOn(bFill),bannerW);
+ }else if(pat==="ring"){
+   if(year)banner=`<text x="20" y="38.6" text-anchor="middle" font-size="5.8" font-weight="900" fill="${inkOn(c2)}">${year}</text>`;
+ }else banner=bannerSVG(abbr,bFill,inkOn(bFill),bannerW);
+ if(shape==="flag")banner=`<g transform="translate(0 -2)">${banner}</g>`;
+ return `<span class="crest" title="${club} (recreated crest)" aria-label="${club} recreated crest"><svg viewBox="0 0 40 42" role="img">${field}${charge}${crown}${topStars}${splitYear}${banner}${starRow(stars)}</svg></span>`;
 }
 /* Playstyle / weak foot / skill moves. Overrides for the famous, derived for everyone else.
    All three feed metrics() and the match sim, not just the card back. */
@@ -1637,6 +1888,280 @@ const AUDIT_FEATURES={
 "Pele":[5,"#14100c",3,0,""],"Diego Maradona":[2,"#14100c",1,0,""],"Ronaldo Nazario":[3,"#14100c",8,0,""],"Ronaldinho":[4,"#14100c",2,0,"headband"],"Zico":[1,"#2b1d12",1,0,""],"Romario":[4,"#14100c",4,0,""],"Rivaldo":[4,"#14100c",4,0,""],"Kaka":[1,"#2b1d12",0,0,""],"Garrincha":[4,"#14100c",3,0,""],"Jairzinho":[5,"#14100c",1,0,""],"Rivelino":[1,"#2b1d12",2,1,"moustache"],"Socrates":[2,"#14100c",2,1,"headband"],"Falcao":[1,"#2b1d12",1,1,""],"Tostao":[1,"#2b1d12",0,0,""],"Ademir da Guia":[2,"#14100c",0,0,""],"Didi":[4,"#14100c",3,0,""],"Vava":[2,"#14100c",3,0,""],"Gabriel Batistuta":[1,"#7a5222",2,0,""],"Mario Kempes":[1,"#2b1d12",2,0,""],"Omar Sivori":[1,"#14100c",0,0,""],"Jose Manuel Moreno":[1,"#14100c",0,0,""],"Adolfo Pedernera":[1,"#14100c",0,0,""],"Angel Labruna":[1,"#14100c",4,0,""],"Juan Roman Riquelme":[2,"#14100c",0,0,""],"Sergio Aguero":[2,"#14100c",0,1,""],"Enzo Francescoli":[1,"#2b1d12",2,0,""],"Diego Forlan":[1,"#b98a3e",2,0,""],"Obdulio Varela":[2,"#14100c",0,0,""],"Juan Schiaffino":[1,"#14100c",0,0,""],"Teofilo Cubillas":[3,"#14100c",1,0,""],"Alberto Spencer":[5,"#14100c",3,0,""],"Arsenio Erico":[2,"#14100c",0,0,""],"Zlatan Ibrahimovic":[1,"#2b1d12",5,1,"tattoo"],"Andriy Shevchenko":[0,"#b98a3e",0,0,""],"Michael Laudrup":[0,"#b98a3e",0,0,""],"Roy Keane":[0,"#2b1d12",3,1,""],"Hernan Crespo":[1,"#2b1d12",2,0,""],"Patrick Kluivert":[4,"#14100c",3,0,""],"David Beckham":[0,"#7a5222",7,1,"tattoo"],"Wesley Sneijder":[0,"#7a5222",3,0,""],"Miroslav Klose":[0,"#2b1d12",3,0,""],"Mesut Ozil":[2,"#14100c",0,0,""],"Deco":[2,"#14100c",1,0,""],"David Trezeguet":[3,"#14100c",4,0,""],"Christian Vieri":[1,"#2b1d12",3,0,""],"Carlos Tevez":[2,"#14100c",0,0,"scar"],"Bastian Schweinsteiger":[0,"#b98a3e",7,0,""],"Gianfranco Zola":[1,"#14100c",1,0,""],"Ronald Koeman":[0,"#b98a3e",0,0,""],"Edgar Davids":[5,"#14100c",9,0,"glasses"],"Jay-Jay Okocha":[6,"#14100c",3,0,""],"Abedi Pele":[6,"#14100c",3,0,""],"Roger Milla":[6,"#14100c",4,0,""],"Rene Higuita":[2,"#14100c",1,1,"moustache"],"Jorge Campos":[3,"#14100c",1,0,""],"Taribo West":[6,"#1e7a3a",1,0,""],"Cuauhtemoc Blanco":[2,"#14100c",3,0,""],"Landon Donovan":[0,"#7a5222",4,0,""],"Hidetoshi Nakata":[1,"#d9c08a",7,0,""],"Park Ji-sung":[1,"#14100c",0,0,""],"Ali Daei":[2,"#14100c",0,1,""],"Cesc Fabregas":[1,"#2b1d12",0,1,""],"Fernando Morientes":[1,"#2b1d12",2,0,""],"Emilio Butragueno":[1,"#2b1d12",1,0,""]
 };
 Object.assign(FEATURES,AUDIT_FEATURES);
+const FACE_OVERRIDES={
+// --- current: forwards / stars ---
+"Lionel Messi":[0,2,1,1,2,1,1,1,-1,0,"k"],          // hooded eyes, cheekbones, closed smile in beard
+"Cristiano Ronaldo":[7,0,1,1,3,1,1,3,11,0,"c"],     // rectangular jaw, angled brows, big grin, fade
+"Neymar":[4,0,1,1,1,2,1,9,-1,1,"T"],                // parted lips, dyed tips on mohawk
+"Kylian Mbappe":[3,1,2,2,1,2,5,2,10,1,""],          // big round wide-set eyes, small sticking ears, buzz
+"Erling Haaland":[3,2,1,1,5,1,1,5,21,2,""],         // long face, sparse blonde brow, ponytail, serious
+"Mohamed Salah":[0,5,1,1,2,2,1,2,-1,1,""],          // deep-set under afro, grin in beard
+"Kevin De Bruyne":[2,2,0,1,5,0,1,0,12,4,"f"],       // square, small hooded eyes, ginger sparse brow, freckles
+"Harry Kane":[7,2,1,1,1,0,1,1,12,4,""],             // long jaw, thin lips, side part
+"Son Heung-min":[0,6,1,1,1,1,1,3,12,1,""],          // monolid, big grin
+"Lamine Yamal":[0,0,2,1,2,2,1,2,18,1,""],           // big eyes, tight curls crop
+"Vinicius Junior":[0,3,2,2,1,3,1,3,18,1,""],        // round wide eyes, very full lips, big grin
+"Jude Bellingham":[0,0,1,1,2,2,1,1,11,1,""],        // fade, calm closed smile
+"Bukayo Saka":[1,0,1,1,2,2,1,2,10,1,"d"],           // round face, dimpled grin, buzz
+"Phil Foden":[0,2,1,0,1,1,1,0,17,4,""],             // close-set hooded, mop fringe
+"Cole Palmer":[3,2,1,1,5,1,3,0,17,2,""],            // long face, sleepy eyes, sticking ears, blank stare
+"Declan Rice":[2,0,1,1,2,1,1,1,11,0,""],            // square jaw, fade
+"Jamal Musiala":[0,0,2,1,1,2,1,1,18,1,""],          // big eyes, curls crop
+"Florian Wirtz":[0,1,1,1,5,1,1,1,17,4,""],          // light brow, fringe
+"Rodri":[2,5,1,1,2,1,1,5,12,0,""],                  // deep-set, serious
+"Bernardo Silva":[0,2,1,0,2,1,3,4,-1,0,""],         // close eyes, sticking ears, smirk
+"Raphinha":[0,0,1,1,2,2,1,2,10,1,"T"],              // bleached buzz
+"Lautaro Martinez":[2,0,1,1,2,1,1,2,11,0,""],       // square, grin in beard
+"Victor Osimhen":[0,1,2,1,2,3,1,3,-1,1,""],         // mask covers it; recorded for completeness
+"Robert Lewandowski":[7,2,1,1,1,1,1,1,11,4,"c"],    // rectangular, chin cleft
+"Antoine Griezmann":[0,1,2,1,1,1,1,2,13,2,""],      // big blue eyes, slicked back
+"Paul Pogba":[0,0,1,1,2,2,1,3,11,1,"S"],            // shaved line, big grin
+"N'Golo Kante":[1,1,1,1,1,2,1,1,22,1,""],           // round, fully shaved, gentle smile
+"Sadio Mane":[0,0,1,1,1,2,1,2,23,1,""],             // receding hairline is the signature
+"Romelu Lukaku":[2,2,1,1,2,3,1,2,10,1,""],          // square, very full lips, buzz
+"Luis Suarez":[0,0,1,1,2,1,1,7,12,0,""],            // prominent front teeth
+"Edinson Cavani":[3,5,1,1,2,1,1,2,-1,0,"N"],        // long face, long nose, long hair
+"Marcus Rashford":[0,2,1,1,2,2,1,1,11,1,""],        // hooded, fade
+"Ousmane Dembele":[0,2,1,1,1,2,1,2,10,1,""],        // buzz, grin
+"Khvicha Kvaratskhelia":[3,4,1,1,2,1,1,0,17,0,"N"], // droopy eyes, mop, long nose
+"Jeremy Doku":[1,1,2,1,2,2,1,2,20,1,""],            // round, big eyes, twists
+"Viktor Gyokeres":[2,5,1,1,2,1,1,5,13,4,""],        // deep-set serious, slicked back
+"Alexander Isak":[3,2,1,1,1,2,1,1,20,1,""],         // long face, twists
+"Cody Gakpo":[0,0,1,1,2,2,1,2,11,1,""],             // fade, grin
+"Anthony Gordon":[0,1,2,1,5,1,3,1,17,2,""],         // big blue eyes, sticking ears, fringe
+"Ollie Watkins":[0,0,1,1,2,2,1,2,11,1,""],          // fade, grin
+"Matheus Cunha":[0,0,1,1,2,1,1,3,11,0,""],          // big grin
+"Bryan Mbeumo":[1,0,1,1,2,2,1,2,10,1,""],           // round, buzz
+"Paulo Dybala":[0,0,2,1,2,2,1,4,12,4,""],           // big eyes, smirk
+"Julian Alvarez":[0,1,2,1,2,1,1,2,17,0,"d"],        // big eyes, dimples
+"Olivier Giroud":[7,2,1,1,2,1,1,1,13,4,"c"],        // rectangular, slicked, chin cleft
+"Thomas Muller":[3,2,1,1,1,0,3,3,12,4,""],          // long, thin lips, sticking ears, big grin
+"Pierre-Emerick Aubameyang":[0,0,1,1,2,2,1,3,25,1,"T"], // faux hawk, dyed top, grin
+"Memphis Depay":[2,2,1,1,2,2,1,4,11,1,""],          // square, smirk, headband already
+"Darwin Nunez":[0,0,1,1,2,1,1,2,-1,0,""],           // bun kept, grin
+"Mauro Icardi":[2,2,1,1,2,1,1,4,13,4,""],           // square, slicked, smirk
+"Roberto Firmino":[0,0,1,1,2,2,1,3,12,0,""],        // famous big white grin
+"Eden Hazard":[1,1,1,1,1,1,1,2,12,4,"d"],           // round, dimpled grin
+"Ivan Perisic":[3,5,1,1,2,0,1,5,11,0,""],           // long, deep-set, serious
+"Rafael Leao":[0,2,1,1,2,2,1,4,20,1,""],            // twists, smirk
+"Nico Williams":[0,0,1,1,2,2,1,2,18,1,""],          // curls crop, grin
+"Alejandro Garnacho":[0,2,1,1,2,1,1,4,17,0,"T"],    // bleached fringe, smirk
+"Takefusa Kubo":[0,6,1,1,1,1,1,1,17,1,""],          // monolid, fringe
+"Kaoru Mitoma":[0,6,1,1,1,1,1,1,12,1,""],           // monolid, side part
+"Christian Pulisic":[0,1,1,1,1,1,1,1,12,4,""],      // round eyes, side part
+"Scott McTominay":[7,5,1,1,2,0,1,5,11,4,""],        // rectangular, deep-set, serious
+"Jamie Vardy":[3,5,1,1,1,0,3,4,25,2,""],            // long, deep-set, sticking ears, faux hawk smirk
+"Jack Grealish":[4,2,1,1,1,2,1,4,15,3,""],          // heart face, curtain + headband, smirk
+"Jarrod Bowen":[0,0,1,1,2,1,1,2,11,0,""],           // grin, fade
+"Endrick":[1,1,2,1,2,2,1,2,18,1,""],                // young round face, big eyes
+"Estevao":[0,0,2,1,2,2,1,2,18,1,""],                // big eyes, curls
+// --- current: midfield / defence / GK ---
+"Luka Modric":[3,5,1,0,1,0,1,1,-1,0,"N"],           // long, deep close eyes, thin lips, long nose
+"Martin Odegaard":[0,1,2,1,5,1,1,1,12,2,""],       // big blue eyes, light brow
+"Bruno Fernandes":[0,5,1,0,2,1,3,5,11,0,""],        // deep close eyes, sticking ears, serious
+"Casemiro":[2,2,1,1,2,1,1,0,10,1,""],               // square, buzz
+"Pedri":[0,2,1,1,1,1,1,1,17,0,""],                  // hooded, fringe
+"Frenkie de Jong":[0,1,1,1,5,1,1,1,12,2,""],        // blue eyes, light brow
+"Eberechi Eze":[0,0,1,1,2,2,1,2,20,1,""],           // twists, grin
+"Alexis Mac Allister":[0,2,1,1,5,1,1,1,12,4,"f"],  // ginger sparse brow, freckles
+"Dominik Szoboszlai":[0,0,1,1,2,1,1,4,14,0,""],     // quiff, smirk
+"Joshua Kimmich":[2,5,1,1,1,0,1,5,11,4,""],         // square, deep-set, serious
+"Nicolo Barella":[0,5,1,0,2,1,1,4,11,0,""],         // deep close eyes, smirk
+"Hakan Calhanoglu":[0,0,1,1,2,1,1,1,12,0,""],       // side part, closed smile
+"Virgil van Dijk":[5,2,1,1,2,2,1,0,-1,1,"k"],       // diamond, cheekbones, bun kept
+"Trent Alexander-Arnold":[0,0,1,1,2,2,1,1,20,1,""], // twists
+"Achraf Hakimi":[0,0,1,1,2,2,1,2,11,1,""],          // fade, grin
+"Alphonso Davies":[0,1,2,1,1,2,1,3,18,1,""],        // big eyes, big grin
+"Marc Cucurella":[3,1,2,1,2,1,1,2,-1,0,""],         // long face, big eyes, curly mop kept
+"Harry Maguire":[6,2,0,0,2,0,1,5,12,0,""],          // pear/jaw-heavy, small close eyes, serious
+"William Saliba":[0,0,1,1,2,2,1,0,10,1,""],         // buzz, neutral
+"Antonio Rudiger":[0,5,1,1,3,2,1,5,10,1,""],        // intense angled brows, serious, buzz
+"Josko Gvardiol":[2,2,1,1,2,1,1,0,12,4,""],         // square, hooded
+"Andy Robertson":[0,2,1,1,5,0,1,2,12,2,"f"],        // ginger brow, freckles, grin
+"Jules Kounde":[0,0,1,1,2,2,1,0,20,1,""],           // twists/braids, neutral
+"Ronald Araujo":[2,0,1,1,2,2,1,2,18,1,""],          // square, curls crop
+"Ruben Dias":[2,5,1,1,2,1,1,5,11,0,""],             // square deep-set serious
+"Kim Min-jae":[2,6,1,1,2,1,1,5,11,1,""],            // monolid, square, serious
+"Thibaut Courtois":[3,2,1,1,1,0,1,0,12,2,""],       // long face, blue hooded eyes
+"Alisson Becker":[2,5,1,1,2,1,1,1,12,0,""],         // square, deep-set
+"Manuel Neuer":[2,2,1,1,5,0,1,0,11,2,""],           // square, light brow, blue eyes
+"Gianluigi Donnarumma":[3,2,1,1,2,1,1,0,12,0,""],   // long face, hooded
+"Ederson":[2,2,1,1,2,1,1,5,11,0,""],                // square, serious
+"Mike Maignan":[0,0,1,1,2,2,1,5,10,1,""],           // buzz, serious
+"Jordan Pickford":[2,1,2,1,5,1,1,5,11,2,""],        // big round blue eyes, intense
+"Emiliano Martinez":[2,5,1,1,2,1,1,4,11,0,""],      // deep-set smirk (the shootout face)
+// --- legends ---
+"Pele":[0,0,1,1,1,2,1,3,-1,1,""],                   // big grin
+"Diego Maradona":[1,2,1,1,2,2,1,2,17,0,""],         // round, mop fringe, grin
+"Ronaldo Nazario":[0,0,1,1,1,2,1,7,-1,1,""],        // triangle fringe kept (style 8), front teeth
+"Ronaldinho":[0,0,1,1,1,4,1,6,-1,1,""],             // wide thin lips, gap-teeth grin, headband kept
+"Zinedine Zidane":[3,5,1,1,2,1,1,1,-1,0,"P"],       // long, deep-set, strong bridge, bald kept
+"Thierry Henry":[0,2,1,1,2,2,1,2,-1,1,""],          // hooded, grin in beard, bald kept
+"Zlatan Ibrahimovic":[3,5,1,1,2,1,1,4,-1,0,"N"],    // long face, long nose, smirk, bun kept
+"Wayne Rooney":[1,2,1,1,2,1,1,2,-1,2,"f"],          // round, freckles, blue eyes
+"David Beckham":[0,2,1,1,0,1,1,4,-1,4,""],          // hooded smirk, mohawk kept
+"Andrea Pirlo":[3,2,1,1,1,1,1,0,-1,0,""],           // long, sleepy eyes, neutral in beard
+"Xavi Hernandez":[0,2,1,0,2,1,1,1,12,0,""],         // close hooded eyes
+"Andres Iniesta":[0,2,1,1,1,5,0,1,-1,0,""],         // small mouth, bald kept
+"Toni Kroos":[0,2,1,1,5,0,1,0,12,2,""],             // light brow, blue eyes, thin lips (legend in DB)
+"Paolo Maldini":[0,2,1,1,1,1,1,0,13,3,"k"],         // hooded green eyes, cheekbones, slicked
+"Franco Baresi":[2,5,1,1,2,1,1,5,12,0,""],          // square deep-set serious
+"John Terry":[2,2,1,1,2,0,1,5,-1,2,""],             // square jaw, serious
+"Steven Gerrard":[0,5,1,0,2,0,1,5,-1,0,""],         // deep close eyes, thin lips, serious
+"Frank Lampard":[1,2,1,1,1,1,1,1,-1,0,""],          // roundish, closed smile
+"Ryan Giggs":[0,2,1,1,2,1,1,1,-1,0,""],             // hooded, long hair kept
+"Alan Shearer":[2,2,1,1,2,0,1,2,-1,4,""],           // square, grin, bald kept
+"Rio Ferdinand":[0,2,1,1,2,2,1,1,-1,1,""],          // hooded, bald kept
+"Carles Puyol":[2,5,1,1,3,1,1,5,-1,0,""],           // square, intense brows, wild hair kept
+"Sergio Ramos":[2,2,1,1,2,1,1,4,-1,0,""],           // square smirk, bun kept
+"Iker Casillas":[0,1,1,1,2,1,1,2,12,0,""],          // round eyes, grin
+"Gianluigi Buffon":[0,2,1,1,2,1,1,2,12,0,""],       // hooded grin
+"Lev Yashin":[3,5,1,1,2,0,1,5,-1,0,""],             // long, deep-set, serious, cap-era short kept
+"Johan Cruyff":[3,2,1,1,1,0,1,1,-1,4,"N"],          // long, thin lips, long nose, long hair kept
+"Franz Beckenbauer":[0,2,1,1,1,0,1,1,12,2,""],      // side part, blue eyes
+"Gerd Muller":[1,2,1,1,1,1,1,2,12,0,""],            // round, grin
+"Marco van Basten":[0,2,1,1,1,1,1,1,12,4,""],       // hooded, side part
+"George Best":[0,2,1,1,2,1,1,4,17,0,""],            // mop fringe, smirk
+"Bobby Charlton":[0,2,1,1,5,0,1,1,23,2,""],         // receding comb-over, light brow
+"Eusebio":[0,1,2,1,1,2,1,2,-1,1,""],                // big round eyes, grin
+"Romario":[1,2,1,1,1,2,1,4,-1,1,""],                // round, smirk
+"Rivaldo":[3,2,1,1,1,2,1,1,-1,1,""],                // long face, hooded
+"Kaka":[0,1,2,1,4,1,1,2,12,0,"d"],                  // big eyes, high arched brows, dimpled grin
+"Samuel Eto'o":[0,0,1,1,2,2,1,3,-1,1,""],           // big grin, bald kept
+"Didier Drogba":[0,0,1,1,2,2,1,3,-1,1,""],          // big grin in beard
+"Yaya Toure":[1,2,1,1,2,2,1,1,-1,1,""],             // round, hooded
+"Gareth Bale":[4,2,1,1,1,1,4,2,-1,4,""],            // heart face, large protruding ears, bun kept
+"Karim Benzema":[0,2,1,1,2,1,1,1,-1,0,""],          // hooded, bald + beard kept
+"Peter Crouch":[3,1,1,1,1,4,4,2,12,4,""],           // longest face, wide thin mouth, big sticking ears
+"Paul Gascoigne":[1,1,2,1,5,1,1,3,-1,2,"T"],        // round, big blue eyes, bleached fringe kept
+"Paul Scholes":[0,2,1,0,5,0,1,0,11,2,"f"],          // ginger sparse brow, freckles, close eyes
+"Eric Cantona":[2,5,1,1,3,1,1,5,-1,0,"P"],          // square, intense, strong bridge, collar-era
+"Michel Platini":[0,2,1,1,1,1,1,1,17,4,""],         // mop fringe
+"Dennis Bergkamp":[3,2,1,1,5,0,1,1,12,2,""],        // long, light brow, blue eyes
+"Arjen Robben":[3,5,1,1,1,0,1,5,23,2,""],           // long, receding, deep-set serious
+"Robin van Persie":[0,2,1,1,2,1,1,4,11,0,""],       // hooded smirk
+"Ruud Gullit":[0,0,1,1,2,2,1,2,-1,1,""],            // dreads kept, grin in beard
+"Clarence Seedorf":[2,2,1,1,2,2,1,1,-1,1,""],       // square, dreads kept
+"Edgar Davids":[0,0,1,1,2,2,1,2,-1,1,""],           // glasses + dreads kept, grin under
+"Carlos Valderrama":[0,2,1,1,2,1,1,2,-1,0,""],      // blonde afro + moustache kept
+"Roberto Baggio":[0,2,1,1,1,1,1,1,-1,4,""],         // ponytail-era style kept, goatee kept
+"Alessandro Del Piero":[0,2,1,1,2,1,1,1,12,0,""],   // hooded, side part
+"Francesco Totti":[0,2,1,1,2,1,1,4,12,0,""],        // hooded smirk
+"Oliver Kahn":[2,5,1,0,6,0,1,5,12,2,""],            // square, low heavy brows, serious - the Kahn face
+"Peter Schmeichel":[2,2,1,1,5,0,2,5,-1,2,""],       // square, large ears, light brow
+"Edwin van der Sar":[3,2,1,1,5,0,1,1,12,2,""],      // long face, light brow
+"Petr Cech":[3,2,1,1,1,1,1,1,-1,4,""],              // helmet kept, long face under it
+"Cafu":[0,0,1,1,1,2,1,3,-1,1,""],                   // big grin, bald kept
+"Roberto Carlos":[1,0,1,1,2,2,1,3,-1,1,""],         // round, big grin, bald kept
+"Dani Alves":[0,0,1,1,2,2,1,3,-1,1,""],             // big grin, mohawk kept
+"Marcelo":[1,1,2,1,2,2,1,8,-1,1,""],                // round, big eyes, open laugh, afro-ish curls kept
+"Alessandro Nesta":[0,2,1,1,1,1,1,0,-1,0,""],       // hooded, long hair kept
+"Fabio Cannavaro":[2,2,1,1,2,1,1,2,-1,0,""],        // square, grin
+"Nemanja Vidic":[2,5,1,1,3,0,1,5,-1,0,""],          // square, intense, serious
+"Claude Makelele":[0,0,1,1,2,2,1,1,22,1,""],        // fully shaved
+"Patrick Vieira":[3,2,1,1,2,2,1,1,22,1,""],         // long face, fully shaved
+"Lilian Thuram":[2,2,1,1,2,2,1,1,22,1,""],          // square, fully shaved
+"Franck Ribery":[5,2,1,1,2,1,1,4,-1,0,""],          // diamond, smirk, scar already in accessories
+"Luis Figo":[0,2,1,1,2,1,1,1,13,0,""],              // slicked back
+"Raul Gonzalez":[0,2,1,1,2,1,1,1,12,0,""],          // hooded, side part (exact DB name; "Raul" also exists, do not duplicate)
+"Fernando Torres":[0,1,2,1,5,1,1,2,15,4,"f"],       // curtain, big eyes, freckles
+"David Villa":[0,0,1,1,2,1,1,2,16,0,""],            // spiky, goatee kept, grin
+"Alfredo Di Stefano":[0,2,1,1,2,1,1,1,-1,0,""],     // hooded, thinning kept
+"Garrincha":[0,1,2,1,1,2,1,3,11,1,""],              // big eyes, big grin
+"Socrates":[3,2,1,1,2,1,1,1,-1,0,""],               // long, headband + beard kept
+"Gabriel Batistuta":[0,5,1,1,2,1,1,2,-1,0,""],      // deep-set, long hair kept
+"Juan Roman Riquelme":[0,2,1,1,2,1,1,0,12,0,""],    // sleepy hooded, neutral
+"Sergio Aguero":[1,1,2,1,2,1,1,2,17,0,"d"],         // round, big eyes, dimples, mop
+"Carlos Tevez":[2,2,1,1,2,1,1,2,17,0,""],           // square, mop, scar already in accessories
+"Diego Forlan":[0,1,2,1,5,1,1,2,-1,4,""],           // big eyes, light brow, long blonde kept
+"Andriy Shevchenko":[0,2,1,1,5,1,1,1,12,2,""],      // light brow, blue eyes
+"Michael Laudrup":[0,2,1,1,5,1,1,1,15,2,""],        // curtain, light brow
+"Roy Keane":[2,5,1,0,3,0,1,5,11,0,""],              // square, intense close deep eyes, serious
+"Michael Owen":[0,1,2,1,1,1,1,2,17,4,""],           // big eyes, mop fringe, grin
+"Gary Lineker":[0,1,2,1,2,1,3,2,12,0,""],           // big eyes, sticking ears, grin
+"Kevin Keegan":[0,1,2,1,2,1,1,2,24,4,""],           // mullet, big eyes, grin
+"Rene Higuita":[0,1,2,1,2,1,1,3,-1,0,""],           // big eyes, big grin, moustache kept
+"Jorge Campos":[1,1,2,1,2,1,1,3,11,0,""],           // round, big eyes, big grin
+"Jay-Jay Okocha":[0,0,1,1,2,2,1,3,11,1,""],         // big grin
+"George Weah":[0,0,1,1,2,2,1,2,11,1,""],            // grin
+"Nwankwo Kanu":[3,2,1,1,1,2,2,1,-1,1,""],           // long face, large ears
+"Emmanuel Adebayor":[3,0,1,1,2,2,1,3,-1,1,""],      // long face, big grin
+"Michael Essien":[2,2,1,1,2,2,1,1,10,1,""],         // square, buzz
+"Mesut Ozil":[3,1,2,2,2,1,3,0,11,0,""],             // long face, big round wide eyes, sticking ears
+"Ronald Koeman":[1,2,1,1,5,0,1,1,12,2,"f"],         // round, ginger brow, freckles
+"Jaap Stam":[2,5,1,1,3,0,1,5,22,2,""],             // square, intense, fully shaved
+"Park Ji-sung":[0,6,1,1,1,1,1,2,17,1,""],           // monolid, mop, grin
+"Hidetoshi Nakata":[0,6,1,1,1,1,1,1,-1,1,""],       // monolid, dyed mohawk kept
+"Ali Daei":[0,2,1,1,2,1,1,1,12,0,""],               // hooded, side part
+};
+/* Avatar options v2: [face,eyeShape,eyeSize,eyeSpace,brow,lip,ear,smile,hair,iris,flags]
+   8 face shapes, 7 eye shapes, 7 brows, 6 lips, 6 ears, 10 smiles, hair 0-25.
+   201 hand-assigned likeness overrides above; everyone else gets correlated
+   fallback conditioned on skin/hair/style/era/position (never independent rolls). */
+const FACE_SHAPES=[[26,18.5,19,15.5,6,77],[27,19.5,20.5,17,8,75],[26,19,19.5,18.5,9,77],[24,17,17.5,14,5.5,79],[25,20,19,13.5,4.5,77],[26,16.5,20,14,5,78],[27,16.5,18,18,8.5,76],[25,18.5,19,18,9,79]];
+const EAR_OPTS=[[3.2,4.2,0],[4,5,.8],[4.8,6.2,1.2],[4,5.2,3.2],[5,6.4,3.6],[3.3,4.4,2.8]];
+const LIP_OPTS=[[6,1.1,1.3],[6.5,1.6,1.9],[7,2.2,2.6],[7.2,2.8,3.2],[8.2,1.1,1.3],[4.8,1.5,1.7]];
+const LIP_COLORS=["#b4655a","#a85a4c","#9a5040","#8a4636","#74392c","#5f2f24","#4c261d"];
+const IRIS_COLORS=["#4a2c14","#1d120a","#3d5a73","#3f6b4f","#6b5a33"];
+function wpick(pairs,seed){let t=pairs.reduce((a,x)=>a+x[0],0),r=seed%t;for(const[w,v]of pairs){if(r<w)return v;r-=w}return pairs[pairs.length-1][1]}
+function faceFallback(p,F){
+ const pool=NATION_POOL[p.nation]||"D",skin=F[0],hair=F[1],style=F[2];
+ let g=pool; if("DFI".includes(pool))g=skin>=4?"S":skin>=2?"E":"B";
+ if("CPR".includes(g))g="C"; if(g==="J"||g==="SA")g="S";
+ const H=salt=>hash(p.name+salt);
+ const faceW={A:[30,15,20,15,5,5,0,10],B:[30,15,25,10,5,5,0,10],C:[35,10,15,15,10,10,0,5],E:[35,10,20,10,5,10,0,10],S:[35,10,15,15,5,10,0,10],G:[35,25,15,10,10,5,0,0],H:[30,20,20,10,5,5,5,5]}[g]||[35,10,15,15,5,10,0,10];
+ const face=wpick(faceW.map((w,i)=>[w,i]),H(":face"));
+ const eyeW={G:[25,10,5,5,0,0,55],A:[45,10,15,5,5,20,0],B:[45,10,15,5,5,20,0],C:[50,10,15,5,5,15,0],E:[50,10,15,5,5,15,0],S:[50,20,10,10,0,10,0],H:[50,15,15,5,5,10,0]}[g]||[50,10,15,5,5,15,0];
+ let eye=wpick(eyeW.map((w,i)=>[w,i]),H(":eye")); if(eye===6&&pool!=="G")eye=0;
+ let size=wpick([[20,0],[60,1],[20,2]],H(":eyesize"));
+ let space=wpick([[20,0],[65,1],[15,2]],H(":eyespace"));
+ if(space===2&&size===2&&(face===3||face===5))size=1;
+ const lightHair=["#d9c08a","#b98a3e","#a5501f","#7a3b1e","#c07a3a","#8a8a8a","#e8e2d4"].includes(hair);
+ const darkHair=["#14100c","#2b1d12"].includes(hair);
+ let brow=lightHair?wpick([[20,0],[20,1],[60,5]],H(":brow"))
+   :darkHair?wpick([[40,1],[35,2],[p.pos==="GK"||p.pos==="DF"?25:15,3],[p.pos==="GK"||p.pos==="DF"?10:0,6]],H(":brow"))
+   :wpick([[20,0],[55,1],[25,2]],H(":brow"));
+ const lipW=skin<=1?[35,50,10,0,0,5]:skin<=3?[15,50,30,0,0,5]:[0,35,50,10,0,5];
+ let lip=wpick(lipW.map((w,i)=>[w,i]),H(":lip"));
+ if(lip===5&&(face===2||face===7))lip=1;
+ let ear=wpick([[70,0],[18,1],[4,2],[5,3],[0,4],[3,5]],H(":ear"));
+ if([2,6,9,20].includes(style))ear=H(":ear2")%10<7?0:1;
+ const smileW={GK:[30,20,10,0,5,35,0,0,0,0],DF:[25,25,15,0,10,25,0,0,0,0],MF:[20,30,25,10,10,5,0,0,0,0],FW:[10,25,30,20,0,0,0,0,5,0]}[p.pos]||[20,30,25,10,10,5,0,0,0,0];
+ let smile=wpick(smileW.map((w,i)=>[w,i]),H(":smile"));
+ if(p.era!=="Now"&&smile===8)smile=2;
+ if(p.era!=="Now"&&smile===3&&H(":smile2")%2)smile=1;
+ if((MOUSTACHE.has(p.name)||GOATEE.has(p.name))&&smile>2)smile=2;
+ if((brow===3||brow===6)&&(smile===3||smile===8))smile=2;
+ let iris;
+ if(skin>=4||hair==="#14100c")iris=wpick([[30,0],[70,1]],H(":iris"));
+ else if(skin>=2)iris=wpick([[80,0],[20,4]],H(":iris"));
+ else if(lightHair)iris=wpick([[20,0],[45,2],[15,3],[20,4]],H(":iris"));
+ else iris=wpick([[60,0],[5,2],[10,3],[25,4]],H(":iris"));
+ let flags="";
+ if(skin<=1&&lightHair&&H(":freck")%10<4)flags+="f";
+ if([1,2,3].includes(smile)&&H(":dimp")%100<12)flags+="d";
+ if((face===5&&H(":cheek")%2)||((face===0||face===3)&&H(":cheek")%100<15))flags+="k";
+ if((face===2||face===7)&&H(":cleft")%100<8)flags+="c";
+ return [face,eye,size,space,brow,lip,ear,smile,-1,iris,flags];
+}
+function remapStyleForEra(p,style,isOverride){
+ if(isOverride)return style;
+ const r=hash(p.name+":style2")%100,now=p.era==="Now";
+ if(style===0)return r<30?12:r<55?(now?11:17):0;
+ if(style===1&&["S","J","SA"].includes(NATION_POOL[p.nation])&&now)return r<25?19:r<60?18:1;
+ if(style===3&&NATION_POOL[p.nation]==="G"&&now&&r>=85)return 16;
+ if(style===1)return r<45?18:1;
+ if(style===3)return r<40?(now?11:12):r<55?10:3;
+ if(style===4)return r<35?22:r<50?23:4;
+ if(style===7)return r<50?25:r<70?14:7;
+ if(style===8)return r<40?15:r<60?17:8;
+ if(style===9)return r<40?20:9;
+ if(style===2&&!now)return r<25?24:2;
+ if(style===2&&now)return r<20?21:2;
+ if(style===6&&now)return r<30?18:6;
+ return style;
+}
+
 
 /* Avatar audit: 368 hand-checked overrides above; remaining players use correlated
    nation-pool archetypes (skin+hair+style+beard jointly plausible, never independent rolls).
@@ -1677,16 +2202,66 @@ const EARRING=new Set(["Neymar","Paul Pogba","Alphonso Davies","Cristiano Ronald
 const CAPTAIN=new Set(["Harry Kane","Sergio Ramos","Paolo Maldini","Carles Puyol","John Terry","Steven Gerrard","Lionel Messi","Virgil van Dijk"]);
 const NUMBERS={"Lionel Messi":10,"Cristiano Ronaldo":7,"Neymar":10,"Kylian Mbappe":9,"Erling Haaland":9,"Mohamed Salah":11,"Kevin De Bruyne":17,"Harry Kane":9,"Son Heung-min":7,"Lamine Yamal":19,"Vinicius Junior":7,"Jude Bellingham":5,"Pele":10,"Diego Maradona":10,"Ronaldo Nazario":9,"Ronaldinho":10,"Zinedine Zidane":5,"Thierry Henry":14,"Zlatan Ibrahimovic":9,"Wayne Rooney":10,"David Beckham":7,"Andrea Pirlo":21,"Xavi Hernandez":6,"Andres Iniesta":8,"Luka Modric":10,"Toni Kroos":8,"Virgil van Dijk":4,"Robert Lewandowski":9,"Antoine Griezmann":7,"Paul Pogba":6,"Trent Alexander-Arnold":66,"Bukayo Saka":7,"Phil Foden":47,"Cole Palmer":20,"Declan Rice":41,"Jamal Musiala":10,"Florian Wirtz":10,"Rodri":16,"Bernardo Silva":20,"Lautaro Martinez":10,"Victor Osimhen":9,"Paolo Maldini":3,"John Terry":26,"Steven Gerrard":8,"Frank Lampard":8,"Alan Shearer":9,"Rio Ferdinand":5,"Carles Puyol":5,"Sergio Ramos":4,"Johan Cruyff":14,"Gerd Muller":9,"George Best":7,"Bobby Charlton":9,"Kaka":22,"Didier Drogba":11,"Luis Suarez":9,"Gareth Bale":11,"Karim Benzema":9,"Mauro Icardi":9,"Alphonso Davies":19};
 const ACCESSORY={"Victor Osimhen":"mask","Edgar Davids":"glasses","Memphis Depay":"headband","Jack Grealish":"headband","Ronaldinho":"headband","Socrates":"headband","Petr Cech":"helmet","Neymar":"tattoo","Sergio Ramos":"tattoo","Mauro Icardi":"tattoo","Lionel Messi":"tattoo"};
+
+function browColor(hair){return hair==="#d9c08a"?"#8a6a34":["#a5501f","#7a3b1e","#a64b1f","#c07a3a"].includes(hair)?"#7a3b1e":hair==="#8a8a8a"?"#6f6f6f":hair==="#e8e2d4"?"#9a958a":hair}
+function eyesBrowsSvg(p,FC,hair,skin){
+ const shape=FC[1],sizes=[[3,2,1.6],[3.6,2.5,1.9],[4.2,3.1,2.2]][FC[2]];
+ let rx=sizes[0],ry=sizes[1]+(shape===1?.5:shape===2?-.7:shape===6?-.4:0);const ir=sizes[2];
+ const off=[5.8,7,8.2][FC[3]],cw=FACE_SHAPES[FC[0]][2];
+ if(off+rx>cw-1.5)rx=Math.max(2.6,cw-1.5-off);
+ const bc=browColor(hair),browSpec=[[1.1,2.2,0,1],[1.7,1.2,0,1],[2.6,.8,0,1],[2.6,.6,1.6,1],[1.5,2.6,-1.8,1],[1.4,1.2,0,.45],[2.9,.2,1.2,1]][FC[4]];
+ let out="";
+ for(const side of[-1,1]){
+  const ex=60+side*off,inner=ex-side*4.5,outer=ex+side*(FC[4]===2||FC[4]===6?5:4.5);
+  const by=46.5+browSpec[2];
+  out+=`<path d="M${inner} ${by+(FC[4]===3?1.6:0)} Q${ex+side*1} ${by-browSpec[1]} ${outer} ${by-(FC[4]===3?.6:0)}" stroke="${bc}" stroke-width="${browSpec[0]}" opacity="${browSpec[3]}" fill="none" stroke-linecap="round"/>`;
+  if(shape===5)out+=`<ellipse cx="${ex}" cy="48.6" rx="${rx+.8}" ry="2.2" fill="rgba(0,0,0,.16)"/>`;
+  const oc=shape===3?-1.2:shape===4?1.2:0,ic=shape===3?.4:shape===4?-.4:0;
+  const ix=ex-side*rx,ox=ex+side*rx;
+  const white=shape===1?`<ellipse cx="${ex}" cy="52" rx="${rx}" ry="${ry}" fill="#fff"/>`
+   :shape===6?`<path d="M${ix} 51.6 Q${ex} 50.2 ${ox} 51.6 Q${ex} 54.4 ${ix} 51.6 Z" fill="#fff"/>`
+   :`<path d="M${ix} ${52+ic} Q${ex} ${52-ry*1.15} ${ox} ${52+oc} Q${ex} ${52+ry} ${ix} ${52+ic} Z" fill="#fff"/>`;
+  out+=white+`<circle cx="${ex}" cy="52" r="${ir}" fill="${IRIS_COLORS[FC[9]]}"/><circle cx="${ex}" cy="52" r="${(ir*.45).toFixed(2)}" fill="#14100c"/><circle cx="${ex+.7}" cy="51.3" r=".6" fill="#fff"/>`;
+  if(shape!==6)out+=`<path d="M${ix} ${52+ic} Q${ex} ${52-ry*1.15} ${ox} ${52+oc}" stroke="rgba(0,0,0,.35)" stroke-width="${shape===2?2:1.1}" fill="none"/>`;
+ }
+ return out;
+}
+function mouthSvg(p,FC,skinIdx){
+ const sm=FC[7];let[w,uh,lh]=LIP_OPTS[FC[5]];
+ w*=[1,1.05,1.15,1.3,1,.95,1.25,1.1,1.15,.85][sm];
+ const lift=[0,1.6,2,2.6,0,-1,2.4,1.8,2.2,.6][sm],cy=67;
+ const lx=60-w,rx=60+w,ly=cy-(sm===4?.4:lift),ry=cy-(sm===4?2.4:lift);
+ const lip=LIP_COLORS[skinIdx],line="rgba(60,25,18,.75)";
+ let out="";
+ if([2,3,6,7,8].includes(sm)){
+  const th={2:3.2,3:4.6,6:4.6,7:5.2,8:3}[sm],bot=cy-uh*.5+th;
+  out+=`<path d="M${lx} ${ly} Q60 ${cy+th+2.6} ${rx} ${ry} Q60 ${cy-uh-1.6} ${lx} ${ly} Z" fill="#5e2f24"/>`;
+  if(sm===8)out+=`<ellipse cx="60" cy="${cy+4.6}" rx="${w*.5}" ry="1.8" fill="#a85a5a"/>`;
+  out+=`<path d="M${lx+1.2} ${cy-uh*.5} H${rx-1.2} L${rx-2} ${bot} Q60 ${bot+1.2} ${lx+2} ${bot} Z" fill="#f7f3e8"/>`;
+  if(sm===6)out+=`<rect x="59.2" y="${cy-uh*.5}" width="1.6" height="${th}" fill="#5e2f24"/><path d="M${60-w*.5} ${cy-uh*.5} V${bot} M${60+w*.5} ${cy-uh*.5} V${bot}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+  else if(sm===7)out+=`<path d="M60 ${cy-uh*.5} V${bot} M${60-3.4} ${cy-uh*.5} V${bot} M${60+3.4} ${cy-uh*.5} V${bot}" stroke="rgba(0,0,0,.22)" stroke-width="1.1"/>`;
+  else out+=`<path d="M${60-w*.33} ${cy-uh*.5} V${bot} M${60+w*.33} ${cy-uh*.5} V${bot}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>`;
+  out+=`<path d="M${lx} ${ly} Q60 ${cy-uh-1.6} ${rx} ${ry} L${rx-1} ${ry+1.4} Q60 ${cy-uh+.4} ${lx+1} ${ly+1.4} Z" fill="${lip}"/>`;
+  out+=`<path d="M${lx+2} ${cy+th+1.8} Q60 ${cy+th+lh+2.4} ${rx-2} ${cy+th+1.8} Q60 ${cy+th+.6} ${lx+2} ${cy+th+1.8}Z" fill="${lip}"/>`;
+ }else{
+  out+=`<path d="M${lx} ${ly} Q${60-w*.35} ${cy-uh-1.2} 60 ${cy-uh*.4} Q${60+w*.35} ${cy-uh-1.2} ${rx} ${ry} Q60 ${cy+lh+1.6} ${lx} ${ly} Z" fill="${lip}"/>`;
+  out+=`<path d="M${lx} ${ly} Q${60+(sm===4?1.5:0)} ${cy+(sm===5?.4:1.2)} ${rx} ${ry}" stroke="${line}" stroke-width="1.2" fill="none"/>`;
+  if(sm===9)out+=`<ellipse cx="60" cy="${cy+.4}" rx="${w*.55}" ry=".9" fill="#5e2f24"/>`;
+ }
+ if(FC[10].includes("d")&&[1,2,3,8].includes(sm))out+=`<circle cx="${lx-1.5}" cy="66" r=".8" fill="rgba(0,0,0,.25)"/><circle cx="${rx+1.5}" cy="66" r=".8" fill="rgba(0,0,0,.25)"/>`;
+ return out;
+}
 function portrait(p){
  const h=hash(p.name),F=FEATURES[p.name]||avatarFallback(p);
+ const FC=FACE_OVERRIDES[p.name]||faceFallback(p,F);
  const skin=SKIN[F[0]];let hair=F[1];
  const cc=JERSEYS[p.club]||[["#175c35","#f2ead8"],["#7a1f1f","#f2ead8"],["#1f3a7a","#f2ead8"],["#5a2d81","#f2ead8"],["#b85c14","#14100c"],["#0e6b6b","#f2ead8"]][h%6].concat(["plain"]);
  const [c1,c2,pat,c3]=cc;const cThird=c3||c2;
- let style=F[2];
+ let style=remapStyleForEra(p,FC[8]>=0?FC[8]:F[2],!!FACE_OVERRIDES[p.name]);
  const num=NUMBERS[p.name]||((h%30)+1),gid="g"+(h%100000);
- /* deterministic face geometry: jaw, length, eye spacing, nose, mouth, brows */
- const jaw=15+((h>>>4)%5),flen=22+((h>>>6)%5),eye=6.5+((h>>>8)%3)*.7,brow=1.4+((h>>>10)%3)*.5;
- const mouthW=5.5+((h>>>12)%4),noseL=6+((h>>>14)%4);
+ /* face geometry from option codes: shape, eyes, brows, lips, ears, smile */
+ const [topY,tw,cw,jw,ch,chinY]=FACE_SHAPES[FC[0]];
+ const jaw=jw,flen=chinY-52,noseL=FC[10].includes("N")?9:6+((h>>>14)%4);
  const shirt="M12 134 L16 96 Q34 84 48 82 L72 82 Q86 84 104 96 L108 134 Z";
  let patSvg="";
  if(pat==="stripes")patSvg=[24,48,72,96].map(x=>`<rect x="${x}" y="80" width="12" height="56" fill="${c2}"/>`).join("");
@@ -1711,33 +2286,58 @@ function portrait(p){
  <path d="M30 92 q3 18 0 40 M90 92 q-3 18 0 40" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/>
  <polygon points="82,92 94,95 94,104 88,109 82,104" fill="${c2}" stroke="rgba(0,0,0,.3)"/>
  <path d="M24 100 q6-3 10 0 q-5 2-10 1Z" fill="${c2}" opacity=".9"/>`;
- const hairSvg=[
+ const hairAll=[
   `<path d="M38 46 Q39 17 60 16 Q81 17 82 46 L75 33 Q60 25 45 33 Z" fill="${hair}"/><path d="M45 33 Q60 25 75 33" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/>`,
   `<path d="M40 43 Q38 18 60 16 Q82 18 80 43 L73 34 Q60 27 47 34Z" fill="${hair}"/>`+[45,53,61,69,76].map(x=>`<circle cx="${x}" cy="${24+Math.abs(60-x)/4}" r="6.5" fill="${hair}"/>`).join(""),
   `<path d="M38 48 Q36 14 60 13 Q84 14 82 48 L77 66 L72 35 Q60 26 48 35 L43 66 Z" fill="${hair}"/><path d="M46 30 Q44 48 46 62 M74 30 Q76 48 74 62" stroke="rgba(255,255,255,.15)" stroke-width="2.5" fill="none"/>`,
   `<path d="M40 42 Q41 18 60 17 Q79 18 80 42 L72 32 Q60 26 48 32Z" fill="${hair}"/><path d="M46 31 Q60 24 74 31" stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"/>`,
-  `<path d="M42 44 Q44 24 52 20 L50 34 Q46 38 44 46Z M78 44 Q76 24 68 20 L70 34 Q74 38 76 46Z" fill="${hair}" opacity=".8"/><ellipse cx="56" cy="28" rx="9" ry="5" fill="rgba(255,255,255,.22)"/>`,
+  `<path d="M41 46 Q42 28 50 24 L48 36 Q44 40 43 47Z M79 46 Q78 28 70 24 L72 36 Q76 40 77 47Z" fill="${hair}" opacity=".75"/><ellipse cx="56" cy="28" rx="9" ry="5" fill="rgba(255,255,255,.22)"/>`,
   `<path d="M39 45 Q40 17 60 16 Q80 17 81 45 L74 32 Q60 24 46 32 Z" fill="${hair}"/><circle cx="60" cy="13" r="7" fill="${hair}"/><path d="M66 16 q8 16 4 30" stroke="${hair}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
   `<circle cx="60" cy="31" r="21" fill="${hair}"/>`+[42,50,60,70,78].map(x=>`<circle cx="${x}" cy="${20+Math.abs(60-x)/3}" r="8" fill="${hair}"/>`).join("")+`<rect x="41" y="31" width="38" height="8" fill="${hair}"/>`,
   `<path d="M40 42 Q42 20 60 18 Q78 20 80 42 L72 32 Q60 25 48 32Z" fill="${hair}"/><path d="M48 30 Q50 13 60 11 Q70 13 72 30 Q60 23 48 30Z" fill="${hair}"/>`,
   `<path d="M42 38 Q60 20 78 38 L78 31 Q60 19 42 31 Z" fill="${hair}"/><rect x="56" y="24" width="8" height="16" fill="${hair}"/>`,
-  `<path d="M38 48 Q38 15 60 14 Q82 15 82 48 L76 34 Q60 25 44 34 Z" fill="${hair}"/>`+[40,47,54,66,73,80].map(x=>`<path d="M${x} 34 q${x<60?-3:3} 22 ${x<60?-1:1} 40" stroke="${hair}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M${x} 40 q${x<60?-2:2} 16 0 30" stroke="rgba(255,255,255,.16)" stroke-width="1.4" fill="none"/>`).join("")][style];
+  `<path d="M38 48 Q38 15 60 14 Q82 15 82 48 L76 34 Q60 25 44 34 Z" fill="${hair}"/>`+[40,47,54,66,73,80].map(x=>`<path d="M${x} 34 q${x<60?-3:3} 22 ${x<60?-1:1} 40" stroke="${hair}" stroke-width="5.5" fill="none" stroke-linecap="round"/><path d="M${x} 40 q${x<60?-2:2} 16 0 30" stroke="rgba(255,255,255,.16)" stroke-width="1.4" fill="none"/>`).join(""),
+  `<path d="M41 44 Q42 20 60 19 Q78 20 79 44 L74 34 Q60 27 46 34 Z" fill="${hair}" opacity=".92"/><ellipse cx="56" cy="26" rx="8" ry="4" fill="rgba(255,255,255,.14)"/>`,
+  `<path d="M40 43 Q40 17 60 16 Q80 17 80 43 L74 33 Q60 25 46 33 Z" fill="${hair}"/><path d="M40 43 L46 33 L46 44 Z M80 43 L74 33 L74 44 Z" fill="${hair}" opacity=".45"/><path d="M50 24 q4-3 8-2 M60 22 q4-2 8 0" stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none"/>`,
+  `<path d="M39 45 Q39 17 60 16 Q81 17 81 45 L75 32 Q58 24 45 34 Z" fill="${hair}"/><path d="M50 24 Q62 20 74 30" stroke="rgba(255,255,255,.22)" stroke-width="2" fill="none"/>`,
+  `<path d="M40 44 Q41 16 60 15 Q79 16 80 44 L73 31 Q60 25 47 31 Z" fill="${hair}"/><path d="M47 30 Q48 20 56 17 M60 28 Q60 18 66 16 M72 30 Q71 20 64 17" stroke="rgba(255,255,255,.18)" stroke-width="1.8" fill="none"/>`,
+  `<path d="M40 44 Q40 18 52 15 Q60 8 70 13 Q82 17 80 44 L73 32 Q60 24 47 32 Z" fill="${hair}"/><path d="M50 20 Q60 13 72 19" stroke="rgba(255,255,255,.2)" stroke-width="2" fill="none"/>`,
+  `<path d="M38 48 Q37 15 60 14 Q83 15 82 48 L76 58 L72 34 Q66 27 60 27 Q54 27 48 34 L44 58 Z" fill="${hair}"/><path d="M60 27 v-8" stroke="rgba(255,255,255,.18)" stroke-width="2"/>`,
+  `<path d="M42 34 L46 16 L52 27 L57 12 L62 25 L68 13 L72 27 L78 18 L78 36 Q60 25 42 36 Z" fill="${hair}"/>`,
+  `<path d="M38 47 Q37 15 60 14 Q83 15 82 47 L77 38 L72 44 L66 37 L60 43 L54 37 L48 44 L43 38 Z" fill="${hair}"/>`,
+  `<path d="M40 43 Q39 18 60 17 Q81 18 80 43 L73 34 Q60 27 47 34 Z" fill="${hair}"/>`+[45,52,59,66,73].map(x=>`<circle cx="${x}" cy="${25+Math.abs(60-x)/5}" r="4.2" fill="${hair}"/>`).join(""),
+  `<path d="M41 44 Q42 20 60 19 Q78 20 79 44 L74 34 Q60 27 46 34 Z" fill="${hair}"/>`+[48,54,60,66,72].map(x=>`<path d="M${x} 34 Q${x+(x<60?2:-2)} 22 60 19" stroke="rgba(255,255,255,.22)" stroke-width="2.2" fill="none"/>`).join(""),
+  `<path d="M40 42 Q41 18 60 17 Q79 18 80 42 L72 32 Q60 26 48 32Z" fill="${hair}"/>`+[41,47,53,67,73,79].map(x=>`<path d="M${x} 34 q${x<60?-2:2} 14 ${x<60?-1:1} 24" stroke="${hair}" stroke-width="4.2" fill="none" stroke-linecap="round"/>`).join(""),
+  `<path d="M74 24 q10 14 7 38" stroke="rgba(90,60,20,.55)" stroke-width="8.5" fill="none" stroke-linecap="round"/><path d="M74 24 q10 14 7 38" stroke="${hair}" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M40 44 Q41 17 60 16 Q79 17 80 44 L73 32 Q60 25 47 32 Z" fill="${hair}"/>`,
+  `<path d="M42 42 Q44 22 60 21 Q76 22 78 42 L73 33 Q60 27 47 33 Z" fill="${hair}" opacity=".28"/><ellipse cx="55" cy="27" rx="9" ry="5" fill="rgba(255,255,255,.20)"/>`,
+  `<path d="M39 46 Q40 16 60 15 Q80 16 81 46 L76 30 Q68 24 60 30 Q52 24 44 30 Z" fill="${hair}"/>`,
+  `<path d="M39 46 Q39 16 60 15 Q81 16 81 46 L78 66 L72 34 Q60 26 48 34 L42 66 Z" fill="${hair}"/><path d="M45 36 L52 33 L60 37 L68 33 L75 36" stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"/>`,
+  `<path d="M41 44 Q42 19 54 16 L60 10 L66 16 Q78 19 79 44 L73 33 Q60 26 47 33 Z" fill="${hair}"/><path d="M41 44 L47 33 L47 45 Z M79 44 L73 33 L73 45 Z" fill="${hair}" opacity=".4"/>`];
+ const hairScale=(cw<=17.5&&![6,9,20].includes(style))?Math.min(1,(cw+3.5)/22):1;
+ let hairSvg=hairAll[style]||hairAll[0];
+ if(FC[10].includes("T"))hairSvg+=`<path d="M40 30 Q42 14 60 13 Q78 14 80 30 Q60 22 40 30Z" fill="#d9c08a" opacity=".85"/>`;
+ if(FC[10].includes("S"))hairSvg+=`<path d="M44 36 q4-3 8-2" stroke="${skin}" stroke-width="1.6" fill="none"/>`;
+ if(hairScale<1)hairSvg=`<g transform="translate(60 34) scale(${hairScale.toFixed(3)} 1) translate(-60 -34)">${hairSvg}</g>`;
  const beardOn=F[3]&&!MOUSTACHE.has(p.name)&&!GOATEE.has(p.name);
- const beard=beardOn?`<path d="M${60-jaw+2} 58 Q60 ${72+flen/3} ${60+jaw-2} 58 L${60+jaw-5} 72 Q60 82 ${60-jaw+5} 72 Z" fill="${hair}" opacity=".88"/><path d="M52 66 Q60 70 68 66" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none"/>`:"";
+ const beard=beardOn?`<path d="M${60-jw+2} 58 Q60 ${chinY-4} ${60+jw-2} 58 L${60+jw-5} ${chinY-2} Q60 ${Math.min(82,chinY+4)} ${60-jw+5} ${chinY-2} Z" fill="${hair}" opacity=".88"/><path d="M52 66 Q60 70 68 66" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none"/>`:"";
  const extraMap={1:"mask",2:"headband",3:"glasses",4:"tattoo"};const acc=ACCESSORY[p.name]||extraMap[F[4]]||F[4]||"";
  const accSvg=acc==="mask"?`<path d="M45 47 Q60 40 75 47 Q76 63 68 70 Q60 74 52 70 Q44 63 45 47Z" fill="#151515"/><ellipse cx="53" cy="52" rx="4" ry="2.8" fill="${skin}"/><ellipse cx="67" cy="52" rx="4" ry="2.8" fill="${skin}"/><path d="M52 65 Q60 68 68 65" stroke="#444" stroke-width="2" fill="none"/>`
   :acc==="glasses"?`<rect x="45" y="46" width="13" height="9" rx="3" fill="rgba(20,20,20,.75)"/><rect x="62" y="46" width="13" height="9" rx="3" fill="rgba(20,20,20,.75)"/><path d="M58 50 h4" stroke="#111" stroke-width="2"/>`
   :acc==="headband"?`<path d="M40 40 Q60 28 80 40 L80 33 Q60 22 40 33 Z" fill="#111"/><text x="60" y="36" text-anchor="middle" font-size="6" font-weight="900" fill="#fff">★</text>`:"";
  const helmet=acc==="helmet"?`<path d="M37 54 Q35 16 60 15 Q85 16 83 54 L75 54 Q76 30 60 28 Q44 30 45 54Z" fill="#20242a"/><path d="M43 29 Q60 20 77 29" stroke="#5a6675" stroke-width="3.5" fill="none"/><rect x="54" y="14" width="12" height="13" rx="4" fill="#313943"/><path d="M45 54 L42 68 M75 54 L78 68" stroke="#20242a" stroke-width="4"/>`:"";
- const facialHair=MOUSTACHE.has(p.name)?`<path d="M48 65 Q54 61 60 65 Q66 61 72 65 Q67 70 60 68 Q53 70 48 65Z" fill="${hair}"/>`:GOATEE.has(p.name)?`<path d="M52 66 Q60 64 68 66 L66 78 Q60 82 54 78Z" fill="${hair}" opacity=".9"/>`:"";
- const grin=p.name==="Ronaldinho"?`<path d="M49 66 Q60 76 71 66 L69 71 Q60 77 51 71Z" fill="#fff" stroke="#5e2f24"/>`:"";
+ const facialHair=MOUSTACHE.has(p.name)?`<path d="M48 ${FC[7]>=2?63:65} Q54 ${FC[7]>=2?59:61} 60 ${FC[7]>=2?63:65} Q66 ${FC[7]>=2?59:61} 72 ${FC[7]>=2?63:65} Q67 68 60 66 Q53 68 48 ${FC[7]>=2?63:65}Z" fill="${hair}"/>`:GOATEE.has(p.name)?`<path d="M52 66 Q60 64 68 66 L66 ${chinY} Q60 ${Math.min(82,chinY+3)} 54 ${chinY}Z" fill="${hair}" opacity=".9"/>`:"";
  const scar=acc==="scar"?`<path d="M70 48 q4 10 1 20" stroke="rgba(120,40,30,.65)" stroke-width="1.6" fill="none"/>`:"";
- const earring=EARRING.has(p.name)?`<circle cx="${60-jaw-2}" cy="59" r="2" fill="none" stroke="#e8c85a" stroke-width="1.4"/>`:"";
+ const [erx,ery,pro]=EAR_OPTS[FC[6]],earX=cw-1+pro;
+ const earsSvg=acc==="helmet"?"":`<ellipse cx="${60-earX}" cy="54" rx="${erx}" ry="${ery}" fill="${skin}"/><ellipse cx="${60+earX}" cy="54" rx="${erx}" ry="${ery}" fill="${skin}"/>`+(erx>=3.4?`<path d="M${60-earX-1} 50 q-2 4 0 8 M${60+earX+1} 50 q2 4 0 8" stroke="rgba(0,0,0,.18)" stroke-width="1.4" fill="none"/>`:"");
+ const earring=EARRING.has(p.name)?`<circle cx="${60-earX}" cy="${54+ery-.5}" r="2" fill="none" stroke="#e8c85a" stroke-width="1.4"/>`:"";
  const armband=CAPTAIN.has(p.name)?`<path d="M15 104 L34 100 L34 110 L15 114Z" fill="#f2c230" stroke="rgba(0,0,0,.35)"/>`:"";
  const tattoo=acc==="tattoo"?`<path d="M20 104 q8 4 4 12 M24 102 q10 8 4 16" stroke="rgba(20,20,20,.55)" stroke-width="2" fill="none"/>`:"";
- const face=`<path d="M60 ${50-flen} Q${60+jaw+3} ${50-flen+4} ${60+jaw} 52 Q${60+jaw-2} ${50+flen-4} 60 ${52+flen} Q${60-jaw+2} ${50+flen-4} ${60-jaw} 52 Q${60-jaw-3} ${50-flen+4} 60 ${50-flen} Z" fill="${skin}"/>
- <ellipse cx="${60-jaw+5}" cy="60" rx="5" ry="7" fill="rgba(0,0,0,.10)"/><ellipse cx="${60+jaw-5}" cy="60" rx="5" ry="7" fill="rgba(0,0,0,.10)"/>
- <ellipse cx="60" cy="${44-flen/4}" rx="10" ry="6" fill="rgba(255,255,255,.16)"/>`;
+ const face=`<path d="M60 ${topY} C ${60+tw} ${topY+3}, ${60+cw} 40, ${60+cw} 52 C ${60+cw} 60, ${60+jw} 63, ${60+jw} 66 C ${60+jw} 71, ${60+ch} ${chinY-2}, 60 ${chinY} C ${60-ch} ${chinY-2}, ${60-jw} 71, ${60-jw} 66 C ${60-jw} 63, ${60-cw} 60, ${60-cw} 52 C ${60-cw} 40, ${60-tw} ${topY+3}, 60 ${topY} Z" fill="${skin}"/>
+ <ellipse cx="${60-cw+5}" cy="60" rx="5" ry="7" fill="rgba(0,0,0,.10)"/><ellipse cx="${60+cw-5}" cy="60" rx="5" ry="7" fill="rgba(0,0,0,.10)"/>
+ <ellipse cx="60" cy="${topY+9}" rx="10" ry="6" fill="rgba(255,255,255,.16)"/>`
+ +(FC[10].includes("k")?`<path d="M${60-cw+2} 57 Q${60-cw+7} 54 ${60-cw+11} 56 M${60+cw-2} 57 Q${60+cw-7} 54 ${60+cw-11} 56" stroke="rgba(0,0,0,.14)" stroke-width="2" fill="none"/>`:"")
+ +(FC[10].includes("f")?[50,54,58,60,62,66,70].map((x,i)=>`<circle cx="${x}" cy="${58+(i%3)}" r=".55" fill="rgba(122,59,30,.55)"/>`).join(""):"")
+ +(FC[10].includes("c")?`<path d="M60 ${chinY-4} v3" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>`:"");
  return `<svg viewBox="0 0 120 134" role="img" aria-label="Recreated portrait of ${p.name} in a ${p.club} shirt">
  <defs><radialGradient id="${gid}" cx="50%" cy="34%"><stop offset="0%" stop-color="#f7e7ae"/><stop offset="55%" stop-color="#d9bd72"/><stop offset="100%" stop-color="#a9822f"/></radialGradient></defs>
  <rect width="120" height="134" fill="url(#${gid})"/>
@@ -1745,17 +2345,13 @@ function portrait(p){
  <circle cx="60" cy="56" r="47" fill="rgba(255,248,220,.35)"/>
  ${jersey}${armband}${tattoo}
  <rect x="52" y="70" width="16" height="18" fill="${skin}"/><path d="M52 70 h16 v7 q-8 5-16 0Z" fill="rgba(0,0,0,.18)"/>
- <circle cx="${60-jaw-1}" cy="54" r="4.6" fill="${skin}"/><circle cx="${60+jaw+1}" cy="54" r="4.6" fill="${skin}"/>
- <circle cx="${60-jaw-1}" cy="54" r="2" fill="rgba(0,0,0,.15)"/><circle cx="${60+jaw+1}" cy="54" r="2" fill="rgba(0,0,0,.15)"/>
+ ${earsSvg}
  ${face}${hairSvg}${beard}
- <path d="M${60-eye-4.5} 46.5 Q${60-eye} ${44.8} ${60-eye+4.5} 46.5 M${60+eye-4.5} 46.5 Q${60+eye} 44.8 ${60+eye+4.5} 46.5" stroke="${hair}" stroke-width="${brow}" fill="none" stroke-linecap="round"/>
- <ellipse cx="${60-eye}" cy="52" rx="3.6" ry="2.5" fill="#fff"/><ellipse cx="${60+eye}" cy="52" rx="3.6" ry="2.5" fill="#fff"/>
- <circle cx="${60-eye}" cy="52" r="1.9" fill="${hair==="#d9c08a"||hair==="#b98a3e"?"#3d5a73":"#2b1a10"}"/><circle cx="${60+eye}" cy="52" r="1.9" fill="${hair==="#d9c08a"||hair==="#b98a3e"?"#3d5a73":"#2b1a10"}"/>
- <circle cx="${60-eye+.7}" cy="51.3" r=".6" fill="#fff"/><circle cx="${60+eye+.7}" cy="51.3" r=".6" fill="#fff"/>
- <path d="M60 53 L${58.2} ${53+noseL} Q60 ${55+noseL} 62.2 ${53+noseL}" stroke="rgba(0,0,0,.38)" stroke-width="1.7" fill="none" stroke-linecap="round"/>
- <path d="M${60-mouthW} 67 Q60 ${67+mouthW*.62} ${60+mouthW} 67 Q60 ${69.5} ${60-mouthW} 67Z" fill="#8a4a3a"/>
- <path d="M${60-mouthW} 67 Q60 ${70} ${60+mouthW} 67" stroke="#5e2f24" stroke-width="1.4" fill="none"/>
- ${facialHair}${grin}${scar}${earring}${helmet}${accSvg}
+ ${eyesBrowsSvg(p,FC,hair,skin)}
+ <path d="M60 53 L${FC[10].includes("W")?57.4:58.2} ${53+noseL} Q60 ${55+noseL} ${FC[10].includes("W")?63:62.2} ${53+noseL}" stroke="rgba(0,0,0,.38)" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ ${FC[10].includes("P")?`<path d="M60 50 L59.4 58" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>`:""}
+ ${mouthSvg(p,FC,F[0])}
+ ${facialHair}${scar}${earring}${helmet}${accSvg}
  <text x="60" y="129" text-anchor="middle" font-size="17" font-weight="900" fill="${pat==="plain"&&c1==="#f7f3e8"?"#14100c":"#ffffff"}" stroke="rgba(0,0,0,.35)" stroke-width=".6">${num}</text></svg>`;
 }
 const $=id=>document.getElementById(id);
