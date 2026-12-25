@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Five-a-Side Gauntlet</title>
+<meta name="description" content="Pick a 5-a-side team from 8 slots and beat seven increasingly ridiculous teams.">
+<style>
+:root{
+  --ink:#10130d; --paper:#f2ead8; --pitch:#175c35; --pitch2:#0d3d24;
+  --lime:#c8f169; --orange:#ff6b2c; --red:#e83a2e; --gold:#f4c542; --line:rgba(242,234,216,.28);
+}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 90px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0 14px}
+.brand{font-weight:900;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.brand b{color:var(--lime)}
+.iconbtn{background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.iconbtn:hover{border-color:var(--lime)}
+.hero{position:relative;overflow:hidden;border:2px solid var(--paper);background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 72px,transparent 72px 144px),
+  linear-gradient(160deg,var(--pitch) 0%,var(--pitch2) 78%);padding:26px 22px 20px}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border:2px solid rgba(242,234,216,.35);border-radius:50%;right:-120px;top:-150px}
+.hero:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(242,234,216,.22)}
+.kicker{position:relative;z-index:1;font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--lime)}
+h1{position:relative;z-index:1;margin:6px 0 4px;font-size:clamp(42px,8vw,92px);line-height:.9;letter-spacing:-.03em;text-transform:uppercase;font-weight:950}
+h1 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
+.sub{position:relative;z-index:1;max-width:620px;font-size:16px;line-height:1.45;color:#e7dfca;margin:10px 0 0}
+.ladder{display:flex;gap:6px;margin:16px 0 0;position:relative;z-index:1;flex-wrap:wrap}
+.rung{flex:1 1 90px;border:1px solid var(--line);padding:8px 10px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#cfc7ae;background:rgba(0,0,0,.22)}
+.rung small{display:block;font-size:15px;color:var(--paper);letter-spacing:0;margin-top:2px}
+.rung.done{background:var(--lime);color:var(--ink);border-color:var(--lime)} .rung.done small{color:var(--ink)}
+.rung.now{border-color:var(--orange);color:var(--orange)} .rung.now small{color:var(--paper)}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:16px 0}
+.side{border:2px solid var(--paper);padding:16px;background:#171a13}
+.side.opp{background:#241410;border-color:var(--orange)}
+.side h2{margin:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+.side.opp h2{color:var(--orange)}
+.side .name{font-size:clamp(24px,4vw,40px);font-weight:950;line-height:1;margin:6px 0 4px;text-transform:uppercase}
+.side .meta{color:#cfc7ae;font-size:14px;line-height:1.4}
+.bigscore{font-size:clamp(44px,7vw,76px);font-weight:950;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
+.bigscore small{font-size:13px;letter-spacing:.14em;color:#cfc7ae;text-transform:uppercase}
+.vs{align-self:center;font-weight:950;font-size:22px;color:var(--gold);border:2px solid var(--gold);border-radius:50%;width:58px;height:58px;display:grid;place-items:center;transform:rotate(-8deg)}
+.oppnames{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.oppnames span{border:1px solid rgba(255,107,44,.55);padding:4px 8px;font-size:12px;font-weight:700}
+.breakdown{margin-top:12px;font-size:13px;color:#cfc7ae;line-height:1.7}
+.breakdown b{color:var(--paper)}
+.pickhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 10px;flex-wrap:wrap}
+.pickhead h3{margin:0;font-size:clamp(22px,4vw,34px);text-transform:uppercase;font-weight:950;letter-spacing:-.01em}
+.pickhead p{margin:4px 0 0;color:#cfc7ae;font-size:14px}
+.count{font-weight:950;font-size:20px}.count b{color:var(--lime);font-size:30px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{position:relative;text-align:left;border:2px solid var(--paper);background:var(--paper);color:var(--ink);padding:14px 14px 12px;min-height:158px;transition:transform .12s ease,box-shadow .12s ease}
+.card:nth-child(odd){transform:rotate(-.6deg)} .card:nth-child(even){transform:rotate(.5deg)}
+.card:hover{transform:translateY(-3px) rotate(0);box-shadow:6px 6px 0 var(--orange)}
+.card.picked{background:var(--lime);box-shadow:6px 6px 0 var(--ink);outline:2px solid var(--ink)}
+.card.dim{opacity:.45}
+.card .slotno{position:absolute;top:10px;right:12px;font-size:11px;font-weight:900;letter-spacing:.14em;color:#6b6455}
+.card .pos{display:inline-block;background:var(--ink);color:var(--lime);font-weight:900;font-size:12px;letter-spacing:.12em;padding:3px 8px}
+.card .rating{font-size:52px;font-weight:950;line-height:1;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+.card .pname{font-size:19px;font-weight:900;line-height:1.05}
+.card .tags{font-size:12.5px;color:#4c4638;margin-top:6px;line-height:1.45;font-weight:600}
+.card .check{position:absolute;bottom:10px;right:12px;font-weight:950;font-size:13px;letter-spacing:.1em;display:none}
+.card.picked .check{display:block}
+.tray{position:sticky;bottom:12px;margin-top:18px;background:var(--ink);border:2px solid var(--lime);padding:14px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.55);z-index:5}
+.formation{display:flex;gap:8px;flex-wrap:wrap}
+.fslot{border:1px dashed var(--line);padding:8px 10px;min-width:104px;font-size:13px}
+.fslot b{display:block;font-size:11px;letter-spacing:.14em;color:var(--lime)}
+.fslot.full{border-style:solid;border-color:var(--paper);background:#1c2016}
+.kick{background:var(--orange);color:#fff;border:2px solid #fff;padding:16px 22px;font-weight:950;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.kick:disabled{opacity:.35;cursor:not-allowed}
+.kick:not(:disabled):hover{background:var(--red)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.rule{border:1px solid var(--line);padding:14px;font-size:14px;line-height:1.55;color:#ddd4bd}
+.rule b{color:var(--lime);display:block;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-bottom:6px}
+.overlay{position:fixed;inset:0;background:rgba(8,10,6,.88);display:none;place-items:center;padding:18px;z-index:20}
+.overlay.show{display:grid}
+.modal{max-width:640px;width:100%;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--orange);padding:28px;transform:rotate(-.5deg)}
+.modal .kicker{color:var(--red)}
+.modal h2{margin:6px 0;font-size:clamp(34px,7vw,58px);line-height:.95;text-transform:uppercase;font-weight:950}
+.modal p{font-size:16px;line-height:1.55}
+.scoreline{display:flex;gap:18px;align-items:center;font-weight:950;font-size:30px;margin:14px 0}
+.scoreline small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b6455}
+.mvps{font-size:14px;line-height:1.7;border-top:2px solid var(--ink);padding-top:12px}
+.modal .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:13px 18px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.btn.alt{background:transparent;color:var(--ink)}
+footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
+@media(max-width:760px){
+  .slots{grid-template-columns:repeat(2,1fr)}
+  .match{grid-template-columns:1fr}.vs{margin:0 auto}
+  .tray{grid-template-columns:1fr;position:static}.kick{width:100%}
+  .rules{grid-template-columns:1fr}
+  .card{min-height:146px}.card .rating{font-size:42px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Five-a-Side <b>Gauntlet</b></div>
+    <button class="iconbtn" id="soundBtn" aria-pressed="true">Sound on</button>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">8 slots. Pick 5. Beat the team.</div>
+    <h1>Pick your<br><span class="outline">five.</span> Survive<br>the gauntlet.</h1>
+    <p class="sub">Every round deals you 8 players. Choose a 5-a-side team with the power and chemistry to beat the side in front of you. Seven rounds. One loss and the run ends.</p>
+    <div class="ladder" id="ladder"></div>
+  </header>
+
+  <section class="match" aria-live="polite">
+    <div class="side">
+      <h2>Your five</h2>
+      <div class="name" id="yourName">Unpicked FC</div>
+      <div class="meta" id="yourMeta">Pick 5 players below. Balance and chemistry matter, not just ratings.</div>
+      <div class="bigscore"><span id="yourScore">0</span> <small>team power</small></div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+    <div class="vs">VS</div>
+    <div class="side opp">
+      <h2 id="roundLabel">Round 1 of 7</h2>
+      <div class="name" id="oppName"></div>
+      <div class="meta" id="oppMeta"></div>
+      <div class="bigscore"><span id="oppScore"></span> <small>to beat</small></div>
+      <div class="oppnames" id="oppNames"></div>
+    </div>
+  </section>
+
+  <div class="pickhead">
+    <div>
+      <h3>Your 8 slots</h3>
+      <p>Tap to pick or drop a player. Same nation and same club links add chemistry.</p>
+    </div>
+    <div class="count"><b id="pickCount">0</b> / 5 picked</div>
+  </div>
+
+  <section class="slots" id="slots"></section>
+
+  <div class="tray">
+    <div class="formation" id="formation"></div>
+    <button class="kick" id="kickBtn" disabled>Kick off</button>
+  </div>
+
+  <section class="rules">
+    <div class="rule"><b>Chemistry</b>Each same-nation pair adds +3. Each same-club pair adds +5. Old teammates know the runs.</div>
+    <div class="rule"><b>Shape</b>Field a GK, DF, MF and FW for a +12 shape bonus. No goalkeeper costs you 15. Someone has to wear the gloves.</div>
+    <div class="rule"><b>The run</b>Beat all seven teams to clear the gauntlet. Your MVP is tracked across the whole run.</div>
+  </section>
+
+  <footer>Fan-made game. Player ratings are made up for fun and arguments. Not affiliated with any club, league or player.</footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="kicker" id="modalKicker"></div>
+    <h2 id="modalTitle"></h2>
+    <div class="scoreline">
+      <div><small>Your five</small><span id="modalYou"></span></div>
+      <div>-</div>
+      <div><small id="modalOppLabel">Opponent</small><span id="modalOpp"></span></div>
+    </div>
+    <p id="modalText"></p>
+    <div class="mvps" id="modalMvps"></div>
+    <div class="actions">
+      <button class="btn" id="modalNext"></button>
+      <button class="btn alt" id="shareBtn">Copy result</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* name, pos, rating, nation, club */
+const PLAYERS = [
+["Alisson Becker","GK",91,"Brazil","Liverpool"],["Ederson","GK",89,"Brazil","Man City"],
+["Thibaut Courtois","GK",92,"Belgium","Real Madrid"],["Marc-Andre ter Stegen","GK",90,"Germany","Barcelona"],
+["Gianluigi Donnarumma","GK",90,"Italy","PSG"],["Emiliano Martinez","GK",89,"Argentina","Aston Villa"],
+["Manuel Neuer","GK",93,"Germany","Bayern"],["Iker Casillas","GK",94,"Spain","Real Madrid"],
+["Gianluigi Buffon","GK",95,"Italy","Juventus"],["Peter Schmeichel","GK",93,"Denmark","Man United"],
+["Virgil van Dijk","DF",92,"Netherlands","Liverpool"],["Ruben Dias","DF",90,"Portugal","Man City"],
+["William Saliba","DF",89,"France","Arsenal"],["Antonio Rudiger","DF",88,"Germany","Real Madrid"],
+["Alessandro Bastoni","DF",88,"Italy","Inter"],["Trent Alexander-Arnold","DF",89,"England","Real Madrid"],
+["Achraf Hakimi","DF",90,"Morocco","PSG"],["Alphonso Davies","DF",88,"Canada","Bayern"],
+["Sergio Ramos","DF",93,"Spain","Real Madrid"],["Paolo Maldini","DF",96,"Italy","AC Milan"],
+["Franz Beckenbauer","DF",96,"Germany","Bayern"],["Carles Puyol","DF",92,"Spain","Barcelona"],
+["Rio Ferdinand","DF",91,"England","Man United"],["Nemanja Vidic","DF",91,"Serbia","Man United"],
+["Rodri","MF",93,"Spain","Man City"],["Kevin De Bruyne","MF",92,"Belgium","Napoli"],
+["Jude Bellingham","MF",92,"England","Real Madrid"],["Jamal Musiala","MF",91,"Germany","Bayern"],
+["Pedri","MF",90,"Spain","Barcelona"],["Declan Rice","MF",89,"England","Arsenal"],
+["Federico Valverde","MF",90,"Uruguay","Real Madrid"],["Vitinha","MF",90,"Portugal","PSG"],
+["Bernardo Silva","MF",89,"Portugal","Man City"],["Martin Odegaard","MF",90,"Norway","Arsenal"],
+["Xavi Hernandez","MF",95,"Spain","Barcelona"],["Andres Iniesta","MF",95,"Spain","Barcelona"],
+["Zinedine Zidane","MF",96,"France","Real Madrid"],["Luka Modric","MF",94,"Croatia","Real Madrid"],
+["Andrea Pirlo","MF",94,"Italy","Juventus"],["Steven Gerrard","MF",93,"England","Liverpool"],
+["Paul Scholes","MF",93,"England","Man United"],["Toni Kroos","MF",93,"Germany","Real Madrid"],
+["Kylian Mbappe","FW",95,"France","Real Madrid"],["Erling Haaland","FW",95,"Norway","Man City"],
+["Lamine Yamal","FW",93,"Spain","Barcelona"],["Vinicius Junior","FW",92,"Brazil","Real Madrid"],
+["Mohamed Salah","FW",93,"Egypt","Liverpool"],["Harry Kane","FW",93,"England","Bayern"],
+["Bukayo Saka","FW",90,"England","Arsenal"],["Raphinha","FW",91,"Brazil","Barcelona"],
+["Lautaro Martinez","FW",91,"Argentina","Inter"],["Son Heung-min","FW",90,"South Korea","LAFC"],
+["Lionel Messi","FW",99,"Argentina","Inter Miami"],["Cristiano Ronaldo","FW",98,"Portugal","Al-Nassr"],
+["Ronaldo Nazario","FW",97,"Brazil","Real Madrid"],["Pele","FW",98,"Brazil","Santos"],
+["Diego Maradona","FW",98,"Argentina","Napoli"],["Ronaldinho","FW",96,"Brazil","Barcelona"],
+["Thierry Henry","FW",95,"France","Arsenal"],["Zlatan Ibrahimovic","FW",94,"Sweden","AC Milan"],
+["Robert Lewandowski","FW",93,"Poland","Barcelona"],["Neymar","FW",93,"Brazil","Santos"],
+["Andriy Shevchenko","FW",93,"Ukraine","AC Milan"],["Marco van Basten","FW",95,"Netherlands","AC Milan"],
+["Johan Cruyff","FW",97,"Netherlands","Ajax"],["George Best","FW",95,"Northern Ireland","Man United"],
+["Eusebio","FW",96,"Portugal","Benfica"],["Gerd Muller","FW",95,"Germany","Bayern"],
+["Trent Sainsbury","DF",76,"Australia","Central Coast"],["Chris Wood","FW",82,"New Zealand","Nottingham Forest"],
+["Takefusa Kubo","FW",84,"Japan","Real Sociedad"],["Kaoru Mitoma","FW",85,"Japan","Brighton"],
+["Kim Min-jae","DF",87,"South Korea","Bayern"],["Victor Osimhen","FW",91,"Nigeria","Galatasaray"],
+["Khvicha Kvaratskhelia","FW",90,"Georgia","PSG"],["Christian Pulisic","FW",87,"USA","AC Milan"],
+["Richie Laryea","DF",78,"Canada","Toronto FC"],["Jonathan David","FW",86,"Canada","Juventus"],
+["Florian Wirtz","MF",91,"Germany","Liverpool"],["Cole Palmer","MF",90,"England","Chelsea"],
+["Phil Foden","MF",89,"England","Man City"],["Noni Madueke","FW",84,"England","Arsenal"],
+["Endrick","FW",82,"Brazil","Real Madrid"],["Estevao","FW",84,"Brazil","Chelsea"],
+["Arda Guler","MF",86,"Turkey","Real Madrid"],["Kenan Yildiz","FW",86,"Turkey","Juventus"],
+["Dominik Szoboszlai","MF",88,"Hungary","Liverpool"],["Joshua Kimmich","MF",90,"Germany","Bayern"],
+["Ilkay Gundogan","MF",88,"Germany","Galatasaray"],["Casemiro","MF",86,"Brazil","Man United"],
+["Marquinhos","DF",88,"Brazil","PSG"],["Gabriel Magalhaes","DF",89,"Brazil","Arsenal"],
+["Eder Militao","DF",88,"Brazil","Real Madrid"],["Dani Carvajal","DF",88,"Spain","Real Madrid"],
+["Alejandro Grimaldo","DF",87,"Spain","Leverkusen"],["Theo Hernandez","DF",88,"France","Al-Hilal"],
+["Dayot Upamecano","DF",87,"France","Bayern"],["Ibrahima Konate","DF",87,"France","Liverpool"],
+["John Stones","DF",87,"England","Man City"],["Kyle Walker","DF",85,"England","Burnley"],
+["Andy Robertson","DF",86,"Scotland","Liverpool"],["Kieran Tierney","DF",82,"Scotland","Celtic"],
+["Aaron Hickey","DF",80,"Scotland","Brentford"],["Scott McTominay","MF",86,"Scotland","Napoli"],
+["John McGinn","MF",84,"Scotland","Aston Villa"],["Callum McGregor","MF",82,"Scotland","Celtic"],
+["James Maddison","MF",86,"England","Tottenham"],["Jack Grealish","FW",85,"England","Everton"],
+["Marcus Rashford","FW",86,"England","Barcelona"],["Ollie Watkins","FW",86,"England","Aston Villa"],
+["Dominic Solanke","FW",83,"England","Tottenham"],["Jarrod Bowen","FW",86,"England","West Ham"],
+["Anthony Gordon","FW",85,"England","Newcastle"],["Alexander Isak","FW",91,"Sweden","Liverpool"],
+["Viktor Gyokeres","FW",89,"Sweden","Arsenal"],["Dejan Kulusevski","FW",85,"Sweden","Tottenham"],
+["Martin Zubimendi","MF",87,"Spain","Arsenal"],["Mikel Merino","MF",85,"Spain","Arsenal"],
+["Fabian Ruiz","MF",87,"Spain","PSG"],["Dani Olmo","MF",87,"Spain","Barcelona"],
+["Nico Williams","FW",88,"Spain","Athletic Club"],["Ferran Torres","FW",85,"Spain","Barcelona"],
+["Alvaro Morata","FW",82,"Spain","Como"],["Yeremy Pino","FW",82,"Spain","Crystal Palace"],
+["Unai Simon","GK",86,"Spain","Athletic Club"],["David Raya","GK",88,"Spain","Arsenal"],
+["Jordan Pickford","GK",86,"England","Everton"],["Nick Pope","GK",84,"England","Newcastle"],
+["Aaron Ramsdale","GK",82,"England","Newcastle"],["Dean Henderson","GK",84,"England","Crystal Palace"],
+["James Trafford","GK",82,"England","Man City"],["Stefan Ortega","GK",83,"Germany","Man City"],
+["Yann Sommer","GK",87,"Switzerland","Inter"],["Gregor Kobel","GK",88,"Switzerland","Dortmund"],
+["Mike Maignan","GK",89,"France","AC Milan"],["Lucas Chevalier","GK",86,"France","PSG"],
+["Diogo Costa","GK",88,"Portugal","Porto"],["Rui Patricio","GK",82,"Portugal","Al-Ain"],
+["Wojciech Szczesny","GK",85,"Poland","Barcelona"],["Lukasz Fabianski","GK",80,"Poland","West Ham"],
+["Dominik Livakovic","GK",84,"Croatia","Girona"],["Andriy Lunin","GK",84,"Ukraine","Real Madrid"],
+["Anatoliy Trubin","GK",84,"Ukraine","Benfica"],["Giorgi Mamardashvili","GK",86,"Georgia","Liverpool"],
+["Altay Bayindir","GK",80,"Turkey","Man United"],["Mert Gunok","GK",83,"Turkey","Besiktas"],
+["Caoimhin Kelleher","GK",84,"Ireland","Brentford"],["Gavin Bazunu","GK",78,"Ireland","Southampton"],
+["Kasper Schmeichel","GK",83,"Denmark","Celtic"],["Mads Hermansen","GK",82,"Denmark","West Ham"],
+["Robin Olsen","GK",80,"Sweden","Malmo"],["Viktor Johansson","GK",82,"Sweden","Stoke"],
+["Ørjan Nyland","GK",80,"Norway","Sevilla"],["Egil Selvik","GK",76,"Norway","Watford"],
+["Lukas Hradecky","GK",85,"Finland","Monaco"],["Jesse Joronen","GK",76,"Finland","Palermo"],
+["Mathew Ryan","GK",80,"Australia","Levante"],["Joe Gauci","GK",74,"Australia","Port Vale"],
+["Max Crocombe","GK",74,"New Zealand","Millwall"],["Alex Paulsen","GK",76,"New Zealand","Lechia Gdansk"],
+["Zion Suzuki","GK",82,"Japan","Parma"],["Keisuke Osako","GK",78,"Japan","Sanfrecce"],
+["Kim Seung-gyu","GK",80,"South Korea","FC Tokyo"],["Jo Hyeon-woo","GK",81,"South Korea","Ulsan"],
+["Andre Onana","GK",84,"Cameroon","Trabzonspor"],["Stanley Nwabali","GK",78,"Nigeria","Chippa United"],
+["Ronwen Williams","GK",82,"South Africa","Mamelodi Sundowns"],["Yahia Fofana","GK",82,"Ivory Coast","Rizespor"],
+["Edouard Mendy","GK",85,"Senegal","Al-Ahli"],["Yassine Bounou","GK",87,"Morocco","Al-Hilal"],
+["Matt Turner","GK",80,"USA","New England"],["Zack Steffen","GK",80,"USA","Colorado"],
+["Dayne St. Clair","GK",80,"Canada","Inter Miami"],["Maxime Crepeau","GK",79,"Canada","Orlando City"],
+["Guillermo Ochoa","GK",82,"Mexico","AEL Limassol"],["Luis Malagon","GK",83,"Mexico","America"],
+["Keylor Navas","GK",85,"Costa Rica","Pumas"],["Patrick Sequeira","GK",78,"Costa Rica","Casa Pia"],
+["Sergio Rochet","GK",82,"Uruguay","Internacional"],["Fernando Muslera","GK",82,"Uruguay","Estudiantes"],
+["Brayan Cortes","GK",80,"Chile","Penarol"],["Lawrence Vigouroux","GK",76,"Chile","Swansea"],
+["Pedro Gallese","GK",82,"Peru","Orlando City"],["Carlos Caceda","GK",76,"Peru","Melgar"],
+["Rafael Romo","GK",79,"Venezuela","Universidad Catolica"],["Joel Graterol","GK",76,"Venezuela","America de Cali"],
+["Hernan Galindez","GK",80,"Ecuador","Huracan"],["Moises Ramirez","GK",78,"Ecuador","AE Kifisia"],
+["Carlos Lampe","GK",78,"Bolivia","Bolivar"],["Guillermo Viscarra","GK",79,"Bolivia","Alianza Lima"],
+["Roberto Fernandez","GK",80,"Paraguay","Cerro Porteno"],["Orlando Gill","GK",78,"Paraguay","San Lorenzo"],
+["Franco Armani","GK",84,"Argentina","River Plate"],["Walter Benitez","GK",84,"Argentina","Crystal Palace"],
+["Alisson Santos","FW",78,"Brazil","Napoli"],["Bento","GK",84,"Brazil","Al-Nassr"],
+["Hugo Souza","GK",83,"Brazil","Corinthians"],["John Victor","GK",83,"Brazil","Nottingham Forest"]
+].map(a=>({name:a[0],pos:a[1],rating:a[2],nation:a[3],club:a[4]}));
+
+/* name, tagline, threat, lineup names, pool rating window */
+const ROUNDS = [
+ {name:"Sunday League FC",tag:"Hungover, but somehow always up for it.",threat:424,lo:74,hi:86,
+  lineup:["Big Dave (GK)","Left Back Kev","The Gaffer's Son","One-Legged Winger","Target Man Terry"]},
+ {name:"Street Kings",tag:"Futsal royalty. Nutmegs count double in their heads.",threat:440,lo:79,hi:89,
+  lineup:["Cat Reflexes","Concrete Maldini","Elastico Eddie","Wall Pass Walt","Top Bins Tariq"]},
+ {name:"The Academy",tag:"Eighteen years old, already has a boot deal.",threat:452,lo:83,hi:92,
+  lineup:["Wonderkid GK","Loan Army Leo","Pressing Machine","Half-Space Harry","Next Big Thing"]},
+ {name:"Champions League XI",tag:"Tuesday night energy. Anthem still ringing.",threat:466,lo:87,hi:94,
+  lineup:["European Nights GK","Captain Material","Midfield Metronome","Big Game Winger","Away Goals Andy"]},
+ {name:"World Cup Stars",tag:"Four years of waiting, ninety minutes of chaos.",threat:480,lo:90,hi:97,
+  lineup:["Penalty Hero","Golden Boot Chaser","Tournament Aura","Knockout Specialist","Finals Freddie"]},
+ {name:"The Galacticos",tag:"Every shirt sold separately. Egos included.",threat:490,lo:92,hi:99,
+  lineup:["Galactico GK","Record Signing","Ballon d'Or Bait","Marketing Department","Release Clause FC"]},
+ {name:"All-Time XI",tag:"The final boss. History itself, in boots.",threat:494,lo:93,hi:99,
+  lineup:["Immortal GK","Eternal Captain","The Professor","Ghost of Finals Past","The Greatest"]}
+];
+
+const $=id=>document.getElementById(id);
+let round=0, pool=[], picked=new Set(), mvpCounts={}, wins=0, soundOn=true, audioCtx=null, lastResult="";
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buzz(ms){if(navigator.vibrate)navigator.vibrate(ms)}
+function tone(freq,dur,type,vol,when){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const t=audioCtx.currentTime+(when||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"triangle";o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);
+  }catch(e){}
+}
+function sfx(kind){
+  if(kind==="pick"){tone(520,.09,"triangle",.07);tone(780,.12,"triangle",.06,.05);buzz(18)}
+  if(kind==="drop"){tone(340,.1,"triangle",.05);buzz(10)}
+  if(kind==="win"){tone(523,.16,"triangle",.09);tone(659,.16,"triangle",.09,.12);tone(784,.28,"triangle",.1,.24);buzz([40,60,80])}
+  if(kind==="lose"){tone(300,.25,"sawtooth",.05);tone(196,.4,"sawtooth",.05,.18);buzz(160)}
+  if(kind==="kick"){tone(140,.18,"sine",.14);buzz(30)}
+}
+
+function dealPool(){
+  const r=ROUNDS[round];
+  let candidates=PLAYERS.filter(p=>p.rating>=r.lo&&p.rating<=r.hi);
+  if(candidates.length<24)candidates=PLAYERS.filter(p=>p.rating>=r.lo-3&&p.rating<=r.hi);
+  /* guarantee at least one GK and one of each outfield line in the 8 */
+  const byPos={GK:[],DF:[],MF:[],FW:[]};
+  shuffle(candidates.slice()).forEach(p=>byPos[p.pos].push(p));
+  const chosen=[],used=new Set();
+  const quota={GK:1,DF:2,MF:2,FW:3};
+  Object.entries(quota).forEach(([pos,n])=>{
+    for(const p of byPos[pos]){
+      if(chosen.filter(x=>x.pos===pos).length>=n)break;
+      if(!used.has(p.name)){chosen.push(p);used.add(p.name)}
+    }
+  });
+  for(const p of shuffle(candidates.slice())){
+    if(chosen.length>=8)break;
+    if(p.pos==="GK"&&chosen.some(x=>x.pos==="GK"))continue;
+    if(!used.has(p.name)){chosen.push(p);used.add(p.name)}
+  }
+  pool=shuffle(chosen);
+  picked=new Set();
+}
+
+function scoreTeam(list){
+  const base=list.reduce((s,p)=>s+p.rating,0);
+  let nation=0,club=0;
+  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+    if(list[i].nation===list[j].nation)nation+=3;
+    if(list[i].club===list[j].club)club+=5;
+  }
+  const pos=new Set(list.map(p=>p.pos));
+  let shape=0;
+  if(list.length===5){
+    if(pos.has("GK")&&pos.has("DF")&&pos.has("MF")&&pos.has("FW"))shape+=12;
+    if(!pos.has("GK"))shape-=15;
+  }
+  return {base,nation,club,shape,total:base+nation+club+shape};
+}
+
+function render(){
+  const r=ROUNDS[round];
+  $("ladder").innerHTML=ROUNDS.map((x,i)=>
+    `<div class="rung ${i<round?"done":i===round?"now":""}">Round ${i+1}<small>${x.name}</small></div>`).join("");
+  $("roundLabel").textContent=`Round ${round+1} of 7`;
+  $("oppName").textContent=r.name;
+  $("oppMeta").textContent=r.tag;
+  $("oppScore").textContent=r.threat;
+  $("oppNames").innerHTML=r.lineup.map(n=>`<span>${n}</span>`).join("");
+
+  const list=[...picked].map(i=>pool[i]);
+  const s=scoreTeam(list);
+  $("yourScore").textContent=list.length?s.total:0;
+  $("pickCount").textContent=picked.size;
+  $("yourName").textContent=list.length?list.slice().sort((a,b)=>b.rating-a.rating)[0].name+" + Friends":"Unpicked FC";
+  $("yourMeta").textContent=list.length===5
+    ?(s.total>r.threat?"That beats them. Kick off when ready.":"Short of the mark. Swap someone or hunt chemistry.")
+    :`Pick ${5-list.length} more player${5-list.length===1?"":"s"}. Balance and chemistry matter, not just ratings.`;
+  $("breakdown").innerHTML=list.length
+    ?`Ratings <b>${s.base}</b> · Nation links <b>+${s.nation}</b> · Club links <b>+${s.club}</b> · Shape <b>${s.shape>=0?"+":""}${s.shape}</b>`
+    :"Ratings, nation links, club links and shape all count.";
+
+  $("slots").innerHTML=pool.map((p,i)=>`
+    <button class="card ${picked.has(i)?"picked":picked.size>=5?"dim":""}" data-i="${i}" aria-pressed="${picked.has(i)}">
+      <span class="slotno">SLOT ${i+1}</span>
+      <span class="pos">${p.pos}</span>
+      <div class="rating">${p.rating}</div>
+      <div class="pname">${p.name}</div>
+      <div class="tags">${p.nation} · ${p.club}</div>
+      <span class="check">PICKED</span>
+    </button>`).join("");
+  document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{
+    const i=+c.dataset.i;
+    if(picked.has(i)){picked.delete(i);sfx("drop")}
+    else if(picked.size<5){picked.add(i);sfx("pick")}
+    else{buzz(60);return}
+    render();
+  }));
+
+  const order=["GK","DF","MF","MF","FW"];
+  const sorted=list.slice().sort((a,b)=>order.indexOf(a.pos)-order.indexOf(b.pos));
+  $("formation").innerHTML=order.map((pos,i)=>{
+    const p=sorted[i];
+    return `<div class="fslot ${p?"full":""}"><b>${pos}</b>${p?p.name+" ("+p.rating+")":"Empty"}</div>`;
+  }).join("");
+  $("kickBtn").disabled=picked.size!==5;
+}
+
+function mvpLine(){
+  const entries=Object.entries(mvpCounts).sort((a,b)=>b[1]-a[1]);
+  if(!entries.length)return "No MVP yet. Win a round first.";
+  return "Run MVP so far: <b>"+entries[0][0]+"</b> ("+entries[0][1]+" round"+(entries[0][1]===1?"":"s")+" as top pick).";
+}
+
+function kickOff(){
+  const r=ROUNDS[round];
+  const list=[...picked].map(i=>pool[i]);
+  const s=scoreTeam(list);
+  sfx("kick");
+  const top=list.slice().sort((a,b)=>b.rating-a.rating)[0];
+  const won=s.total>r.threat;
+  if(won){wins++;mvpCounts[top.name]=(mvpCounts[top.name]||0)+1}
+  const cleared=won&&round===ROUNDS.length-1;
+  lastResult=`Five-a-Side Gauntlet: ${cleared?"cleared all 7 rounds":won?`beat ${r.name} in round ${round+1}`:`lost to ${r.name} in round ${round+1}`} (${s.total} vs ${r.threat}). MVP: ${top.name}.`;
+  $("modalKicker").textContent=cleared?"Gauntlet cleared":won?`Round ${round+1} won`:"Run over";
+  $("modalTitle").textContent=cleared?"You beat history.":won?`Beat ${r.name}.`:`${r.name} win.`;
+  $("modalYou").textContent=s.total;
+  $("modalOpp").textContent=r.threat;
+  $("modalOppLabel").textContent=r.name;
+  $("modalText").textContent=cleared
+    ?"Seven teams down, including the All-Time XI. Screenshot this, nobody will believe you otherwise."
+    :won?`${top.name} led your five. Next up: ${ROUNDS[round+1].name}, who need ${ROUNDS[round+1].threat} to beat.`
+    :`You needed ${r.threat+1} and got ${s.total}. Chemistry and a proper shape usually close the gap. Run it back.`;
+  $("modalMvps").innerHTML=mvpLine()+`<br>Wins this run: <b>${wins}</b> of 7.`;
+  $("modalNext").textContent=cleared||!won?"Play again":`Round ${round+2}: ${ROUNDS[round+1].name}`;
+  $("overlay").classList.add("show");
+  setTimeout(()=>sfx(won?"win":"lose"),250);
+  $("modalNext").onclick=()=>{
+    $("overlay").classList.remove("show");
+    if(cleared||!won){round=0;wins=0;mvpCounts={}}
+    else round++;
+    dealPool();render();window.scrollTo({top:0,behavior:"smooth"});
+  };
+}
+
+$("kickBtn").addEventListener("click",kickOff);
+$("shareBtn").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(lastResult+" "+location.href);$("shareBtn").textContent="Copied"}
+  catch(e){$("shareBtn").textContent="Copy failed"}
+  setTimeout(()=>$("shareBtn").textContent="Copy result",1600);
+});
+$("soundBtn").addEventListener("click",()=>{
+  soundOn=!soundOn;
+  $("soundBtn").textContent=soundOn?"Sound on":"Sound off";
+  $("soundBtn").setAttribute("aria-pressed",soundOn);
+  if(soundOn)sfx("pick");
+});
+dealPool();render();
+</script>
+</body>
+</html>
