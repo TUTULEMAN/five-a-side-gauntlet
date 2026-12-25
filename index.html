@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Five-a-Side Gauntlet</title>
-<meta name="description" content="Pick a 5-a-side team from 8 slots. Infinite gauntlet, boss fight every 5 rounds. No ratings shown. Trust your ball knowledge.">
+<meta name="description" content="Pick a 5-a-side team from 8 FIFA 18-style cards. Infinite gauntlet, boss fight every 5 rounds. Flip any card for playstyle, weak foot and skill moves.">
 <style>
 :root{--ink:#10130d;--paper:#f2ead8;--pitch:#175c35;--pitch2:#0d3d24;--lime:#c8f169;--orange:#ff6b2c;--red:#e83a2e;--gold:#f4c542;--line:rgba(242,234,216,.28)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -44,32 +44,70 @@ h1 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
 .side .meta{color:#cfc7ae;font-size:14px;line-height:1.4}
 .vs{align-self:center;font-weight:950;font-size:22px;color:var(--gold);border:2px solid var(--gold);border-radius:50%;width:58px;height:58px;display:grid;place-items:center;transform:rotate(-8deg)}
 .oppnames{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.minicard{width:86px;text-align:center;border:1.5px solid rgba(255,107,44,.6);background:#1c120c;padding:5px 4px 6px}
-.minicard svg{width:100%;height:auto;display:block}
-.minicard b{display:block;font-size:10.5px;line-height:1.15;margin-top:4px}
-.minicard small{color:#ffb59a;font-size:9.5px;font-weight:900;letter-spacing:.1em}
-.breakdown{margin-top:12px;font-size:13px;color:#cfc7ae;line-height:1.7}.breakdown b{color:var(--paper)}
-.syn{display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;font-weight:800;font-size:12px;border:1.5px solid}
-.syn.pos{color:var(--lime);border-color:var(--lime)}.syn.neg{color:#ff8a7a;border-color:var(--red)}
+
+.oppnames{gap:10px}
+.futwrap{perspective:900px;position:relative}
+.fut{position:relative;width:100%;aspect-ratio:5/7;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.3,1.2)}
+.fut.flipped{transform:rotateY(180deg)}
+.futface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#3d2c07;
+ clip-path:polygon(6% 0,94% 0,100% 7%,100% 78%,50% 100%,0 78%,0 7%);
+ background:linear-gradient(155deg,#f6dd8f 0%,#e9c766 34%,#c39a35 58%,#eed27e 82%,#b98d2c 100%);
+ box-shadow:inset 0 0 0 2px rgba(90,64,8,.55)}
+.futface:before{content:"";position:absolute;inset:0;background:
+ repeating-linear-gradient(115deg,rgba(255,255,255,.16) 0 14px,transparent 14px 42px),
+ radial-gradient(circle at 78% 12%,rgba(255,255,255,.55),transparent 34%),
+ linear-gradient(0deg,rgba(94,66,6,.28),transparent 42%);pointer-events:none}
+.fut.silver .futface{background:linear-gradient(155deg,#f2f2ee,#c9cbc6 38%,#9fa39e 62%,#e4e6df 84%,#8f948f);color:#2c2f2c}
+.fut.icon .futface{background:linear-gradient(155deg,#fff8e2,#f3e3ae 36%,#d9bd72 60%,#fff3cf 84%,#c8a54e);color:#4a3505}
+.fut.rare .futface{box-shadow:inset 0 0 0 2px rgba(90,64,8,.7),inset 0 0 34px rgba(255,240,180,.75)}
+.futback{transform:rotateY(180deg);padding:8% 9% 17%;display:flex;flex-direction:column}
+.fut .topleft{position:absolute;left:7%;top:5%;z-index:3;text-align:center;line-height:1}
+.fut .ovr{font-size:clamp(24px,3.4vw,38px);font-weight:950;letter-spacing:-.04em}
+.fut .fpos{font-size:clamp(11px,1.4vw,15px);font-weight:900;letter-spacing:.08em;margin-top:1px}
+.fut .flag{font-size:clamp(17px,2.2vw,24px);line-height:1.25;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.fut .crest{margin:2px auto 0;width:30px;height:34px;display:grid;place-items:center;font-size:9px;font-weight:950;letter-spacing:.02em;
+ clip-path:polygon(50% 0,100% 14%,100% 62%,50% 100%,0 62%,0 14%);border:0;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.fut .face{position:absolute;right:2%;top:4%;width:66%;z-index:1}
+.fut .face svg{width:100%;height:auto;display:block}
+.fut .fname{position:absolute;left:6%;right:6%;top:57%;z-index:3;text-align:center;font-weight:950;text-transform:uppercase;
+ font-size:clamp(14px,1.9vw,20px);letter-spacing:.02em;line-height:1.02;border-bottom:1.5px solid rgba(70,50,5,.55);padding-bottom:4px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fut .fstats{position:absolute;left:11%;right:11%;top:64.5%;line-height:1.18;z-index:3;display:grid;grid-template-columns:1fr 1fr;column-gap:16%;row-gap:1px;
+ font-size:clamp(12px,1.6vw,17px);font-weight:800;font-variant-numeric:tabular-nums}
+.fut .fstats span{display:flex;justify-content:space-between}
+.fut .fstats b{font-weight:950}
+.fut .fera{position:absolute;left:11%;right:11%;bottom:8.5%;text-align:left;z-index:3;text-align:center;font-size:9px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.flipbtn{position:absolute;right:4%;top:3%;z-index:5;background:rgba(30,22,4,.88);color:#ffe9a8;border:1.5px solid #ffe9a8;
+ border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+.flipbtn:hover{background:#10130d}
+.futback h4{margin:0 0 2px;font-size:clamp(14px,1.8vw,19px);text-transform:uppercase;line-height:1.05}
+.futback .bpos{font-size:10.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.futback .style{margin:9px 0 4px;background:rgba(40,29,4,.9);color:#ffe9a8;padding:7px 9px;font-weight:950;text-transform:uppercase;letter-spacing:.05em;font-size:clamp(12px,1.6vw,16px);text-align:center}
+.futback .styledesc{font-size:11.5px;line-height:1.35;text-align:center;font-weight:650}
+.futback .stars{margin-top:7px;font-size:clamp(12px,1.5vw,15px);font-weight:850;line-height:1.75}
+.futback .stars span{display:flex;justify-content:space-between;border-bottom:1px solid rgba(70,50,5,.35)}
+.futback .stars i{font-style:normal;color:#7a5200;letter-spacing:.08em}
+.futback .bfoot{margin-top:14px;font-size:10.5px;font-weight:800;line-height:1.5;text-transform:uppercase;letter-spacing:.05em}
+.card{cursor:pointer;text-align:left;transition:transform .12s,filter .12s;background:none;border:0;padding:0}
+.card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
+.card:hover{transform:translateY(-4px) rotate(0);filter:drop-shadow(6px 8px 0 rgba(255,107,44,.85))}
+.card.picked{filter:drop-shadow(0 0 0 transparent) drop-shadow(5px 7px 0 var(--lime))}
+.card.picked .futface{box-shadow:inset 0 0 0 4px #3f6212,inset 0 0 34px rgba(200,241,105,.8)}
+.card.dim{opacity:.45}
+.card .slotno{position:absolute;top:-9px;right:2px;font-size:10px;font-weight:900;letter-spacing:.12em;background:rgba(16,19,13,.9);color:var(--paper);padding:3px 7px;z-index:6}
+.card .check{position:absolute;bottom:9%;left:6%;z-index:6;font-weight:950;font-size:12px;letter-spacing:.1em;background:#3f6212;color:#fff;padding:3px 8px;display:none}
+.card.picked .check{display:block}
+.minicard{width:112px;cursor:pointer}
+.minicard .fut .ovr{font-size:22px}.minicard .fut .fname{font-size:10px;top:56%}.minicard .fut .fera{display:none}
+.minicard .fut .fstats{font-size:10.5px;top:65%}.minicard .fut .crest{width:22px;height:25px;font-size:7px}
+.minicard .fut .flag{font-size:15px}.minicard .flipbtn{padding:2px 7px;font-size:9px;bottom:10%}
+.minicard .futback{padding:8% 8% 16%}.minicard .futback .styledesc{display:none}
+.minicard .futback .stars{font-size:10px;line-height:1.55;margin-top:5px}.minicard .futback .bfoot{display:none}.minicard .futback h4{font-size:12px}.minicard .futback .style{font-size:11px;padding:5px 4px;margin-top:6px}
 .pickhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 10px;flex-wrap:wrap}
 .pickhead h3{margin:0;font-size:clamp(22px,4vw,34px);text-transform:uppercase;font-weight:950}
 .pickhead p{margin:4px 0 0;color:#cfc7ae;font-size:14px;max-width:640px}
 .count{font-weight:950;font-size:20px}.count b{color:var(--lime);font-size:30px}
 .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{position:relative;text-align:left;border:2px solid var(--paper);background:var(--paper);color:var(--ink);padding:10px;transition:transform .12s,box-shadow .12s}
-.card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
-.card:hover{transform:translateY(-3px) rotate(0);box-shadow:6px 6px 0 var(--orange)}
-.card.picked{background:var(--lime);box-shadow:6px 6px 0 var(--ink);outline:2px solid var(--ink)}
-.card.dim{opacity:.45}
-.card .portrait{border:2px solid var(--ink);line-height:0}
-.card .portrait svg{width:100%;height:auto}
-.card .slotno{position:absolute;top:16px;right:16px;font-size:10px;font-weight:900;letter-spacing:.12em;background:rgba(16,19,13,.85);color:var(--paper);padding:3px 7px;z-index:2}
-.card .pos{display:inline-block;background:var(--ink);color:var(--lime);font-weight:900;font-size:12px;letter-spacing:.12em;padding:3px 8px;margin-top:10px}
-.card .era{display:inline-block;font-weight:900;font-size:10px;letter-spacing:.12em;padding:3px 6px;border:1.5px solid var(--ink);margin-left:5px;text-transform:uppercase}
-.card .pname{font-size:18px;font-weight:900;line-height:1.05;margin-top:6px}
-.card .tags{font-size:12.5px;color:#4c4638;margin-top:4px;line-height:1.4;font-weight:600}
-.card .check{position:absolute;bottom:10px;right:12px;font-weight:950;font-size:13px;letter-spacing:.1em;display:none}
-.card.picked .check{display:block}
 .tray{position:sticky;bottom:12px;margin-top:18px;background:var(--ink);border:2px solid var(--lime);padding:14px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;box-shadow:0 14px 40px rgba(0,0,0,.55);z-index:5}
 .formation{display:flex;gap:8px;flex-wrap:wrap}
 .fslot{border:1px dashed var(--line);padding:8px 10px;min-width:104px;font-size:13px}
@@ -97,11 +135,9 @@ h1 .outline{color:transparent;-webkit-text-stroke:2px var(--paper)}
 .modal h2{margin:6px 0;font-size:clamp(30px,6vw,54px);line-height:.95;text-transform:uppercase;font-weight:950}
 .modal p{font-size:15px;line-height:1.55}
 .nextfive{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
-.nextcard{width:118px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:6px;transform:rotate(-1deg)}
-.nextcard:nth-child(even){transform:rotate(1.2deg)}
-.nextcard svg{width:100%;height:auto;display:block;border:1.5px solid var(--ink)}
-.nextcard b{display:block;font-size:12px;line-height:1.15;margin-top:5px}
-.nextcard small{font-size:10px;font-weight:900;letter-spacing:.1em;color:#6b6455;text-transform:uppercase}
+.nextcard{width:142px;cursor:pointer}
+.nextcard .fut .ovr{font-size:27px}.nextcard .fut .fname{font-size:13px}
+.nextcard .fut .fstats{font-size:11.5px;top:63%}.nextcard .fut .fera{display:none}.nextcard .futback .styledesc{display:none}.nextcard .futback h4{font-size:13px}.nextcard .futback .style{font-size:12px;padding:5px 4px}.nextcard .futback .bfoot{display:none}.nextcard .futback .stars{font-size:11.5px;line-height:1.6}
 .bosstag{display:inline-block;background:var(--red);color:#fff;font-weight:950;letter-spacing:.16em;padding:5px 14px;text-transform:uppercase;font-size:13px;transform:rotate(-2deg)}
 .scoreline{display:flex;gap:16px;align-items:center;font-weight:950;font-size:44px;margin:10px 0 2px;font-variant-numeric:tabular-nums}
 .scoreline small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b6455}
@@ -121,7 +157,7 @@ tr.mvp td{background:#ffe9a8;font-weight:900}
 .btn.big{background:var(--red);color:#fff;border-color:#fff;font-size:19px;padding:16px 34px}
 footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
 .hidden{display:none!important}
-@media(max-width:760px){.slots{grid-template-columns:repeat(2,1fr)}.match{grid-template-columns:1fr}.vs{margin:0 auto}.tray{grid-template-columns:1fr;position:static}.kick{width:100%}.rules{grid-template-columns:1fr}.nextcard{width:96px}th,td{padding:4px 3px;font-size:11.5px}}
+@media(max-width:760px){.slots{grid-template-columns:repeat(2,1fr)}.fut .fstats{font-size:13px}.fut .ovr{font-size:27px}.match{grid-template-columns:1fr}.vs{margin:0 auto}.tray{grid-template-columns:1fr;position:static}.kick{width:100%}.rules{grid-template-columns:1fr}.nextcard{width:112px}.minicard{width:92px}th,td{padding:4px 3px;font-size:11.5px}}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
@@ -131,7 +167,7 @@ footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
 <header class="hero">
 <div class="kicker">8 slots. Pick 5. Infinite rounds. Boss every 5.</div>
 <h1>Pick your<br><span class="outline">five.</span> Survive<br>the gauntlet.</h1>
-<p class="sub">No ratings. No numbers. Just ball knowledge. Every round deals 8 players from around the world and shows you who is coming next. Pick 5, watch the match play out, and keep surviving. Every 5th round is a boss fight, and the bosses do not mess around.</p>
+<p class="sub">FIFA 18-style cards, ratings on show. Every round deals 8 players from around the world and shows you who is coming next. Flip any card, yours or theirs, for playstyle, weak foot and skill moves. Pick 5 and keep surviving. Every 5th round is a boss fight.</p>
 <div class="modes" id="modes"></div>
 <div class="startrow">
 <input class="namein" id="playerName" maxlength="24" placeholder="Your name for the leaderboard" autocomplete="nickname">
@@ -162,14 +198,14 @@ footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
 <div class="oppnames" id="oppNames"></div></div>
 </section>
 <div class="pickhead"><div><h3>Tap 5 players</h3>
-<p>Portraits are recreated in the shirt each player is known for. Same club and same nation link up. Brothers and iconic duos link harder. Feuds cost you.</p></div>
+<p>Tap a card to pick it. Tap Flip on any card, yours or the opponent five above, to see playstyle, weak foot and skill moves. All three feed the match sim.</p></div>
 <div class="count"><b id="pickCount">0</b> / 5 picked</div></div>
 <section class="slots" id="slots"></section>
 <div class="tray"><div class="formation" id="formation"></div>
 <button class="kick" id="kickBtn" disabled>Kick off</button></div>
 <section class="board" id="boardGame"></section>
 </div>
-<footer>Fan-made game. Portraits are stylised recreations, not photos. Player quality is hidden on purpose and made up for fun and arguments. Not affiliated with any club, league or player. <span id="dbCount"></span></footer>
+<footer>Fan-made game. Cards are FIFA 18-inspired; portraits are stylised recreations, not photos. Ratings, playstyles, weak foot and skill moves are made up for fun and arguments, and all feed the sim. Not affiliated with EA, FIFA, any club, league or player. <span id="dbCount"></span></footer>
 </div>
 
 <div class="overlay" id="nextOverlay" role="dialog" aria-modal="true"><div class="modal dark">
@@ -198,7 +234,7 @@ footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
 </div></div>
 <script>
 "use strict";
-/* name|pos|hidden rating|nation|club, one per line. Ratings never render. */
+/* name|pos|overall|nation|club, one per line. Overall renders top-left, FIFA 18 style. */
 const CURRENT=`Thibaut Courtois|GK|92|Belgium|Real Madrid
 Alisson Becker|GK|91|Brazil|Liverpool
 Gianluigi Donnarumma|GK|90|Italy|Man City
@@ -1302,6 +1338,104 @@ function attrs(p){
  if(p.pos==="GK")a.DEF=Math.max(a.DEF,p.rating);
  p._a=a;return a;
 }
+
+const FLAGS={"Algeria":"🇩🇿","Argentina":"🇦🇷","Australia":"🇦🇺","Belgium":"🇧🇪","Bolivia":"🇧🇴","Bosnia":"🇧🇦","Brazil":"🇧🇷","Burkina Faso":"🇧🇫","Cameroon":"🇨🇲","Canada":"🇨🇦","Chile":"🇨🇱","China":"🇨🇳","Colombia":"🇨🇴","Costa Rica":"🇨🇷","Croatia":"🇭🇷","Czechia":"🇨🇿","DR Congo":"🇨🇩","Denmark":"🇩🇰","Ecuador":"🇪🇨","Egypt":"🇪🇬","England":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","Finland":"🇫🇮","France":"🇫🇷","Gabon":"🇬🇦","Georgia":"🇬🇪","Germany":"🇩🇪","Ghana":"🇬🇭","Greece":"🇬🇷","Guinea":"🇬🇳","Hungary":"🇭🇺","Iran":"🇮🇷","Iraq":"🇮🇶","Ireland":"🇮🇪","Italy":"🇮🇹","Ivory Coast":"🇨🇮","Jamaica":"🇯🇲","Japan":"🇯🇵","Kenya":"🇰🇪","Liberia":"🇱🇷","Mali":"🇲🇱","Mexico":"🇲🇽","Morocco":"🇲🇦","Netherlands":"🇳🇱","New Zealand":"🇳🇿","Nigeria":"🇳🇬","Northern Ireland":"🇬🇧","Norway":"🇳🇴","Paraguay":"🇵🇾","Peru":"🇵🇪","Poland":"🇵🇱","Portugal":"🇵🇹","Qatar":"🇶🇦","Russia":"🇷🇺","Saudi Arabia":"🇸🇦","Scotland":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","Senegal":"🇸🇳","Serbia":"🇷🇸","Slovakia":"🇸🇰","Slovenia":"🇸🇮","South Africa":"🇿🇦","South Korea":"🇰🇷","Soviet Union":"☭","Spain":"🇪🇸","Sweden":"🇸🇪","Switzerland":"🇨🇭","Togo":"🇹🇬","Trinidad and Tobago":"🇹🇹","Tunisia":"🇹🇳","Turkey":"🇹🇷","USA":"🇺🇸","Ukraine":"🇺🇦","Uruguay":"🇺🇾","Venezuela":"🇻🇪","Wales":"🏴󠁧󠁢󠁷󠁬󠁳󠁿","Zambia":"🇿🇲","Zimbabwe":"🇿🇼"};
+function crestHTML(club){
+ const cc=(typeof CLUB_COLORS!=="undefined"&&CLUB_COLORS[club])||null;
+ const h=hash(club),pal=[["#175c35","#f2ead8"],["#7a1f1f","#f2ead8"],["#1f3a7a","#f2ead8"],["#5a2d81","#f2ead8"],["#b85c14","#14100c"],["#0e6b6b","#f2ead8"]];
+ const c1=cc?cc[0]:pal[h%6][0],c2=cc?cc[1]:pal[h%6][1];
+ const words=club.replace(/\b(FC|CF|SC|AC|AS|SV|VfB|VfL|RC|CD|UD|SS|SSC)\b/g,"").trim().split(/\s+/);
+ const init=(words.length>1?words.map(w=>w[0]).join(""):words[0].slice(0,3)).slice(0,3).toUpperCase();
+ return `<span class="crest" title="${club}" style="background:linear-gradient(160deg,${c2} 0 18%,${c1} 18% 100%);color:${c1==="#f7f3e8"?"#14100c":"#fff"}">${init}</span>`;
+}
+/* Playstyle / weak foot / skill moves. Overrides for the famous, derived for everyone else.
+   All three feed metrics() and the match sim, not just the card back. */
+const STYLE_DESC={"Finesse Shot":"Curls it into the far corner.","Power Shot":"Hits through the ball. Keeper sees it late.","Rapid":"Explosive over the first ten metres.","Trickster":"Elasticos, stepovers, embarrassment.","Technical":"Glue touch in tight spaces.","Incisive Pass":"Splits lines for fun.","Tiki Taka":"One-touch, move, repeat.","Whipped Pass":"Crosses with bend and pace.","Bruiser":"Wins the duel, then the next one.","Block":"Body on the line, every time.","Aerial":"Owns both boxes in the air.","Relentless":"Presses until you crack.","Far Reach":"Tips shots round the post.","Cross Claimer":"Comes and takes everything.","Rush Out":"Sweeper-keeper energy.","Footwork":"Saves with the feet, somehow."};
+const STYLE_CAT={"Finesse Shot":"att","Power Shot":"att","Rapid":"att","Trickster":"att","Technical":"cre","Incisive Pass":"cre","Tiki Taka":"cre","Whipped Pass":"cre","Bruiser":"def","Block":"def","Aerial":"def","Relentless":"def","Far Reach":"gk","Cross Claimer":"gk","Rush Out":"gk","Footwork":"gk"};
+const META_OVERRIDES={
+"Lionel Messi":["Finesse Shot",4,5,"L"],"Cristiano Ronaldo":["Power Shot",4,5,"R"],"Neymar":["Trickster",5,5,"R"],
+"Kylian Mbappe":["Rapid",4,5,"R"],"Erling Haaland":["Power Shot",3,3,"L"],"Mohamed Salah":["Finesse Shot",3,4,"L"],
+"Kevin De Bruyne":["Incisive Pass",5,4,"R"],"Harry Kane":["Power Shot",4,3,"R"],"Son Heung-min":["Finesse Shot",5,4,"R"],
+"Lamine Yamal":["Trickster",3,5,"L"],"Vinicius Junior":["Rapid",3,5,"R"],"Jude Bellingham":["Technical",4,4,"R"],
+"Pele":["Power Shot",4,5,"R"],"Diego Maradona":["Trickster",3,5,"L"],"Ronaldo Nazario":["Rapid",4,5,"R"],
+"Ronaldinho":["Trickster",4,5,"R"],"Zinedine Zidane":["Technical",4,5,"R"],"Thierry Henry":["Finesse Shot",4,4,"R"],
+"Zlatan Ibrahimovic":["Power Shot",4,5,"R"],"Wayne Rooney":["Power Shot",4,4,"R"],"David Beckham":["Whipped Pass",3,3,"R"],
+"Andrea Pirlo":["Incisive Pass",3,3,"R"],"Xavi Hernandez":["Tiki Taka",4,3,"R"],"Andres Iniesta":["Technical",4,4,"R"],
+"Luka Modric":["Incisive Pass",4,4,"R"],"Toni Kroos":["Incisive Pass",5,3,"R"],"Virgil van Dijk":["Bruiser",3,2,"R"],
+"Alisson Becker":["Far Reach",3,1,"R"],"Thibaut Courtois":["Cross Claimer",3,1,"R"],"Manuel Neuer":["Rush Out",4,1,"R"],
+"Robert Lewandowski":["Power Shot",4,4,"R"],"Antoine Griezmann":["Finesse Shot",3,4,"L"],"Paul Pogba":["Technical",4,5,"R"],
+"N'Golo Kante":["Relentless",3,3,"R"],"Sadio Mane":["Rapid",4,4,"R"],"Romelu Lukaku":["Bruiser",3,3,"L"],
+"Trent Alexander-Arnold":["Whipped Pass",3,3,"R"],"Bukayo Saka":["Technical",3,4,"L"],"Phil Foden":["Technical",3,4,"L"],
+"Cole Palmer":["Finesse Shot",3,4,"L"],"Declan Rice":["Relentless",3,3,"R"],"Jamal Musiala":["Trickster",4,5,"R"],
+"Florian Wirtz":["Technical",4,4,"R"],"Rodri":["Tiki Taka",4,3,"R"],"Bernardo Silva":["Technical",3,4,"L"],
+"Raphinha":["Rapid",3,4,"L"],"Lautaro Martinez":["Power Shot",3,4,"R"],"Victor Osimhen":["Aerial",3,3,"R"],
+"Paolo Maldini":["Block",4,2,"L"],"Franco Baresi":["Block",3,2,"R"],"John Terry":["Block",3,2,"R"],
+"Steven Gerrard":["Power Shot",3,3,"R"],"Frank Lampard":["Power Shot",4,3,"R"],"Ryan Giggs":["Rapid",3,4,"L"],
+"Alan Shearer":["Power Shot",3,2,"R"],"Rio Ferdinand":["Bruiser",3,2,"R"],"Carles Puyol":["Block",3,2,"R"],
+"Sergio Ramos":["Aerial",3,3,"R"],"Iker Casillas":["Far Reach",3,1,"R"],"Gianluigi Buffon":["Cross Claimer",3,1,"R"],
+"Lev Yashin":["Far Reach",3,1,"R"],"Johan Cruyff":["Technical",4,5,"R"],"Franz Beckenbauer":["Incisive Pass",4,3,"R"],
+"Gerd Muller":["Power Shot",4,2,"R"],"Marco van Basten":["Finesse Shot",4,4,"R"],"George Best":["Trickster",4,5,"R"],
+"Bobby Charlton":["Power Shot",5,3,"R"],"Eusebio":["Power Shot",4,4,"R"],"Romario":["Finesse Shot",4,4,"R"],
+"Rivaldo":["Finesse Shot",3,4,"L"],"Kaka":["Rapid",4,4,"R"],"Samuel Eto'o":["Rapid",4,4,"R"],
+"Didier Drogba":["Bruiser",3,3,"R"],"Yaya Toure":["Bruiser",3,3,"R"],"Luis Suarez":["Power Shot",4,4,"R"],
+"Edinson Cavani":["Aerial",3,3,"R"],"Gareth Bale":["Rapid",3,4,"L"],"Karim Benzema":["Technical",4,4,"R"],
+"Mauro Icardi":["Power Shot",3,3,"R"],"Maxi Lopez":["Aerial",3,2,"R"],"Alphonso Davies":["Rapid",3,4,"L"],
+"Achraf Hakimi":["Rapid",3,4,"R"],"Rodrygo":["Trickster",4,5,"R"],"Endrick":["Power Shot",3,4,"L"]};
+const LEFT_FOOT=new Set(["Lionel Messi","Erling Haaland","Mohamed Salah","Lamine Yamal","Antoine Griezmann","Bernardo Silva","Bukayo Saka","Phil Foden","Cole Palmer","Raphinha","Gareth Bale","Rivaldo","Romelu Lukaku","Paolo Maldini","Diego Maradona","Ryan Giggs"]);
+function cardMeta(p){
+ if(p._m)return p._m;
+ const ov=META_OVERRIDES[p.name],a=attrs(p),h=hash(p.name+"meta");
+ let style,wf,sm,foot;
+ if(ov){[style,wf,sm,foot]=ov}
+ else{
+   if(p.pos==="GK")style=["Far Reach","Cross Claimer","Rush Out","Footwork"][h%4];
+   else if(p.pos==="DF")style=a.PHY>=a.DEF+4?"Bruiser":a.PAC>=91?"Rapid":a.PAS>=84?(h%3?"Whipped Pass":"Incisive Pass"):(h%3?"Block":"Aerial");
+   else if(p.pos==="MF")style=a.PAS>=88?(h%4===0?"Whipped Pass":h%2?"Incisive Pass":"Tiki Taka"):a.DRI>=88?"Technical":a.SHO>=85?"Power Shot":a.PAC>=88?"Rapid":"Relentless";
+   else style=a.PAC>=93?"Rapid":a.PAC>=90&&h%2?"Rapid":a.DRI>=90?"Trickster":a.SHO>=90?(h%2?"Power Shot":"Finesse Shot"):a.PHY>=88?"Bruiser":"Finesse Shot";
+   wf=p.pos==="GK"?2+(h%3):Math.max(2,Math.min(5,Math.round((a.PAS+a.DRI)/2/22)+(h%3===0?1:0)-1));
+   sm=p.pos==="GK"?1:p.pos==="DF"?Math.max(1,Math.min(3,Math.round(a.DRI/34))):Math.max(2,Math.min(5,Math.round(a.DRI/21)+(h%4===0?1:0)-1));
+   foot=LEFT_FOOT.has(p.name)||h%4===0?"L":"R";
+ }
+ const wr=p.pos==="GK"?"—":(a.PAC>=85?"High":"Med")+" / "+(a.DEF>=80?"High":a.DEF>=62?"Med":"Low");
+ p._m={style,wf,sm,foot,wr};return p._m;
+}
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
+function futStats(p){
+ const a=attrs(p);
+ if(p.pos==="GK")return[["DIV",a.DEF],["HAN",Math.min(99,Math.round((a.DEF+a.PHY)/2))],["KIC",a.PAS],["REF",Math.min(99,a.DEF+2)],["SPD",Math.max(30,a.PAC+18)],["POS",p.rating]];
+ return[["PAC",a.PAC],["SHO",a.SHO],["PAS",a.PAS],["DRI",a.DRI],["DEF",a.DEF],["PHY",a.PHY]];
+}
+function surname(name){const w=name.split(" ");return w.length>1?w.slice(1).join(" "):name}
+function futCard(p){
+ const m=cardMeta(p),tier=p.era==="Legend"?"icon":p.rating<75?"silver":p.rating>=90?"rare":"";
+ const stats=futStats(p).map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join("");
+ return `<div class="fut ${tier}">
+  <div class="futface futfront">
+   <div class="topleft"><div class="ovr">${p.rating}</div><div class="fpos">${p.pos}</div>
+   <div class="flag" title="${p.nation}">${FLAGS[p.nation]||"🏳️"}</div>${crestHTML(p.club)}</div>
+   <div class="face">${portrait(p)}</div>
+   <div class="fname" title="${p.name}">${surname(p.name)}</div>
+   <div class="fstats">${stats}</div>
+   <div class="fera">${p.era} · ${p.club}</div>
+   <button type="button" class="flipbtn" data-flip aria-label="Flip ${p.name} card">Flip</button>
+  </div>
+  <div class="futface futback">
+   <h4>${p.name}</h4><div class="bpos">${p.rating} ${p.pos} · ${p.nation} · ${p.club}</div>
+   <div class="style">${m.style}</div><div class="styledesc">${STYLE_DESC[m.style]||""}</div>
+   <div class="stars">
+    <span>Weak foot <i>${stars(m.wf)} ${m.wf}</i></span>
+    <span>Skill moves <i>${stars(m.sm)} ${m.sm}</i></span>
+   </div>
+   <div class="bfoot">Preferred foot: ${m.foot==="L"?"Left":"Right"}<br>Work rates: ${m.wr}<br>Style + stars feed the sim</div>
+   <button type="button" class="flipbtn" data-flip aria-label="Flip ${p.name} card back">Back</button>
+  </div>
+ </div>`;
+}
+function bindFlips(root){
+ root.querySelectorAll("[data-flip]").forEach(b=>b.addEventListener("click",e=>{
+   e.stopPropagation();const f=b.closest(".fut");f.classList.toggle("flipped");sfx("pick");
+ }));
+}
 /* Recreated portrait: stylised bust in the shirt the player is known for. No photos. */
 const CLUB_COLORS={"Real Madrid":["#f7f3e8","#c9a227","plain"],"Barcelona":["#a50044","#004d98","stripes"],"Man City":["#6cabdd","#ffffff","plain"],
 "Man Utd":["#da291c","#ffffff","plain"],"Liverpool":["#c8102e","#f6eb61","plain"],"Arsenal":["#ef0107","#ffffff","sleeves"],
@@ -1360,33 +1494,74 @@ const FEATURES={"Lionel Messi":[0,"#2b1d12",0,1],"Cristiano Ronaldo":[1,"#14100c
 "Samuel Eto'o":[6,"#14100c",4,0],"Didier Drogba":[6,"#14100c",4,1],"Yaya Toure":[6,"#14100c",4,1],
 "Maxi Lopez":[1,"#2b1d12",0,1],"Mauro Icardi":[0,"#2b1d12",0,1],"Luis Suarez":[1,"#2b1d12",0,1],
 "Edinson Cavani":[1,"#2b1d12",2,0],"Gareth Bale":[0,"#4a2f18",2,1],"Karim Benzema":[2,"#14100c",4,1]};
+const NUMBERS={"Lionel Messi":10,"Cristiano Ronaldo":7,"Neymar":10,"Kylian Mbappe":9,"Erling Haaland":9,"Mohamed Salah":11,"Kevin De Bruyne":17,"Harry Kane":9,"Son Heung-min":7,"Lamine Yamal":19,"Vinicius Junior":7,"Jude Bellingham":5,"Pele":10,"Diego Maradona":10,"Ronaldo Nazario":9,"Ronaldinho":10,"Zinedine Zidane":5,"Thierry Henry":14,"Zlatan Ibrahimovic":9,"Wayne Rooney":10,"David Beckham":7,"Andrea Pirlo":21,"Xavi Hernandez":6,"Andres Iniesta":8,"Luka Modric":10,"Toni Kroos":8,"Virgil van Dijk":4,"Robert Lewandowski":9,"Antoine Griezmann":7,"Paul Pogba":6,"Trent Alexander-Arnold":66,"Bukayo Saka":7,"Phil Foden":47,"Cole Palmer":20,"Declan Rice":41,"Jamal Musiala":10,"Florian Wirtz":10,"Rodri":16,"Bernardo Silva":20,"Lautaro Martinez":10,"Victor Osimhen":9,"Paolo Maldini":3,"John Terry":26,"Steven Gerrard":8,"Frank Lampard":8,"Alan Shearer":9,"Rio Ferdinand":5,"Carles Puyol":5,"Sergio Ramos":4,"Johan Cruyff":14,"Gerd Muller":9,"George Best":7,"Bobby Charlton":9,"Kaka":22,"Didier Drogba":11,"Luis Suarez":9,"Gareth Bale":11,"Karim Benzema":9,"Mauro Icardi":9,"Alphonso Davies":19};
+const ACCESSORY={"Victor Osimhen":"mask","Edgar Davids":"glasses","Memphis Depay":"headband","Allan Saint-Maximin":"headband","Neymar":"tattoo","Sergio Ramos":"tattoo","Mauro Icardi":"tattoo","Memphis":"headband"};
 function portrait(p){
- const h=hash(p.name),F=FEATURES[p.name];const skin=F?SKIN[F[0]]:SKIN[h%SKIN.length],hair=F?F[1]:HAIR[(h>>3)%HAIR.length];
+ const h=hash(p.name),F=FEATURES[p.name];
+ const skin=F?SKIN[F[0]]:SKIN[h%SKIN.length];let hair=F?F[1]:HAIR[(h>>>3)%HAIR.length];if(p.era==="Now"&&!F&&(hair==="#8a8a8a"||hair==="#e8e2d4"))hair="#2b1d12";
  const cc=CLUB_COLORS[p.club]||[["#175c35","#f2ead8"],["#7a1f1f","#f2ead8"],["#1f3a7a","#f2ead8"],["#5a2d81","#f2ead8"],["#b85c14","#14100c"],["#0e6b6b","#f2ead8"]][h%6].concat(["plain"]);
- const [c1,c2,pat]=cc,style=F?F[2]:(h>>5)%5,num=(h%30)+1;
- let jersey=`<rect x="14" y="86" width="92" height="48" fill="${c1}"/>`;
- if(pat==="stripes")jersey+=[30,54,78].map(x=>`<rect x="${x}" y="86" width="12" height="48" fill="${c2}"/>`).join("");
- if(pat==="hoops")jersey+=[96,114].map(y=>`<rect x="14" y="${y}" width="92" height="9" fill="${c2}"/>`).join("");
- if(pat==="halves")jersey+=`<rect x="60" y="86" width="46" height="48" fill="${c2}"/>`;
- if(pat==="center")jersey+=`<rect x="50" y="86" width="20" height="48" fill="${c2}"/>`;
- if(pat==="band")jersey+=`<rect x="14" y="104" width="92" height="12" fill="${c2}"/>`;
- if(pat==="sash"||pat==="diagonal")jersey+=`<polygon points="14,86 38,86 106,134 82,134" fill="${c2}"/>`;
- if(pat==="sleeves")jersey+=`<rect x="14" y="86" width="18" height="48" fill="${c2}"/><rect x="88" y="86" width="18" height="48" fill="${c2}"/>`;
+ const [c1,c2,pat]=cc;
+ let style=F?F[2]:(h>>>5)%9;
+ if(p.name==="Erling Haaland"||p.name==="Gareth Bale"||p.name==="Zlatan Ibrahimovic")style=5;
+ if(p.name==="Mohamed Salah"||p.name==="Vinicius Junior"||p.name==="Lamine Yamal"||p.name==="Ronaldinho")style=6;
+ if(p.name==="Paul Pogba"||p.name==="Neymar")style=7;
+ if(p.name==="Ronaldo Nazario")style=8;
+ const num=NUMBERS[p.name]||((h%30)+1),gid="g"+(h%100000);
+ /* deterministic face geometry: jaw, length, eye spacing, nose, mouth, brows */
+ const jaw=15+((h>>>4)%5),flen=22+((h>>>6)%5),eye=6.5+((h>>>8)%3)*.7,brow=1.4+((h>>>10)%3)*.5;
+ const mouthW=5.5+((h>>>12)%4),noseL=6+((h>>>14)%4);
+ let jersey=`<path d="M12 134 L16 96 Q34 84 48 82 L72 82 Q86 84 104 96 L108 134 Z" fill="${c1}"/>`;
+ if(pat==="stripes")jersey+=[28,50,72].map(x=>`<rect x="${x}" y="84" width="11" height="50" fill="${c2}"/>`).join("");
+ if(pat==="hoops")jersey+=[96,114].map(y=>`<rect x="12" y="${y}" width="96" height="9" fill="${c2}"/>`).join("");
+ if(pat==="halves")jersey+=`<rect x="60" y="84" width="48" height="50" fill="${c2}"/>`;
+ if(pat==="center")jersey+=`<rect x="50" y="84" width="20" height="50" fill="${c2}"/>`;
+ if(pat==="band")jersey+=`<rect x="12" y="104" width="96" height="12" fill="${c2}"/>`;
+ if(pat==="sash"||pat==="diagonal")jersey+=`<polygon points="14,86 38,84 106,134 82,134" fill="${c2}"/>`;
+ if(pat==="sleeves")jersey+=`<path d="M12 134 L16 96 Q26 88 34 85 L34 134 Z" fill="${c2}"/><path d="M108 134 L104 96 Q94 88 86 85 L86 134 Z" fill="${c2}"/>`;
+ jersey+=`<path d="M12 134 L16 96 Q34 84 48 82 L72 82 Q86 84 104 96 L108 134" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+ <path d="M47 82 L60 97 L73 82 L68 80 L60 90 L52 80 Z" fill="${c2}"/>
+ <path d="M30 92 q3 18 0 40 M90 92 q-3 18 0 40" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/>
+ <polygon points="82,92 94,95 94,104 88,109 82,104" fill="${c2}" stroke="rgba(0,0,0,.3)"/>
+ <path d="M24 100 q6-3 10 0 q-5 2-10 1Z" fill="${c2}" opacity=".9"/>`;
  const hairSvg=[
-  `<path d="M38 44 Q40 18 60 17 Q80 18 82 44 L74 34 Q60 27 46 34 Z" fill="${hair}"/>`,
-  `<circle cx="60" cy="30" r="17" fill="${hair}"/><rect x="43" y="30" width="34" height="10" fill="${hair}"/>`,
-  `<path d="M39 46 Q38 16 60 15 Q82 16 81 46 L76 60 L72 36 Q60 27 48 36 L44 60 Z" fill="${hair}"/>`,
-  `<path d="M42 38 Q60 16 78 38 L70 28 Q60 24 50 28 Z" fill="${hair}"/>`,
-  `<path d="M44 34 Q60 20 76 34 L76 28 Q60 18 44 28 Z" fill="${hair}"/>`][style];
- const beard=(F?F[3]:(h>>7)%3===0)?`<path d="M46 62 Q60 78 74 62 L72 74 Q60 82 48 74 Z" fill="${hair}" opacity=".85"/>`:"";
+  `<path d="M38 46 Q39 17 60 16 Q81 17 82 46 L75 33 Q60 25 45 33 Z" fill="${hair}"/><path d="M45 33 Q60 25 75 33" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/>`,
+  `<circle cx="60" cy="29" r="18" fill="${hair}"/><rect x="42" y="29" width="36" height="11" fill="${hair}"/>`+[48,56,64,72].map(x=>`<circle cx="${x}" cy="22" r="6" fill="${hair}"/>`).join(""),
+  `<path d="M38 48 Q36 14 60 13 Q84 14 82 48 L77 66 L72 35 Q60 26 48 35 L43 66 Z" fill="${hair}"/><path d="M46 30 Q44 48 46 62 M74 30 Q76 48 74 62" stroke="rgba(255,255,255,.15)" stroke-width="2.5" fill="none"/>`,
+  `<path d="M41 39 Q60 15 79 39 L71 27 Q60 22 49 27 Z" fill="${hair}"/>`,
+  `<path d="M42 44 Q44 24 52 20 L50 34 Q46 38 44 46Z M78 44 Q76 24 68 20 L70 34 Q74 38 76 46Z" fill="${hair}" opacity=".8"/><ellipse cx="56" cy="28" rx="9" ry="5" fill="rgba(255,255,255,.22)"/>`,
+  `<path d="M39 45 Q40 17 60 16 Q80 17 81 45 L74 32 Q60 24 46 32 Z" fill="${hair}"/><circle cx="60" cy="13" r="7" fill="${hair}"/><path d="M66 16 q8 16 4 30" stroke="${hair}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+  `<circle cx="60" cy="31" r="21" fill="${hair}"/>`+[42,50,60,70,78].map(x=>`<circle cx="${x}" cy="${20+Math.abs(60-x)/3}" r="8" fill="${hair}"/>`).join("")+`<rect x="41" y="31" width="38" height="8" fill="${hair}"/>`,
+  `<path d="M50 42 Q52 8 60 6 Q68 8 70 42 L64 30 Q60 26 56 30 Z" fill="${hair}"/><path d="M42 40 Q60 22 78 40 L74 32 Q60 24 46 32 Z" fill="${hair}" opacity=".55"/>`,
+  `<path d="M42 38 Q60 20 78 38 L78 31 Q60 19 42 31 Z" fill="${hair}"/><rect x="56" y="24" width="8" height="16" fill="${hair}"/>`][style];
+ const beardOn=F?F[3]:(h>>>7)%3===0;
+ const beard=beardOn?`<path d="M${60-jaw+2} 58 Q60 ${72+flen/3} ${60+jaw-2} 58 L${60+jaw-5} 72 Q60 82 ${60-jaw+5} 72 Z" fill="${hair}" opacity=".88"/><path d="M52 66 Q60 70 68 66" stroke="rgba(255,255,255,.12)" stroke-width="2" fill="none"/>`:"";
+ const acc=ACCESSORY[p.name];
+ const accSvg=acc==="mask"?`<path d="M44 46 Q60 38 76 46 L74 66 Q60 74 46 66 Z" fill="#151515"/><circle cx="53" cy="52" r="3.4" fill="${skin}"/><circle cx="67" cy="52" r="3.4" fill="${skin}"/><path d="M50 64 h20" stroke="#333" stroke-width="2"/>`
+  :acc==="glasses"?`<rect x="45" y="46" width="13" height="9" rx="3" fill="rgba(20,20,20,.75)"/><rect x="62" y="46" width="13" height="9" rx="3" fill="rgba(20,20,20,.75)"/><path d="M58 50 h4" stroke="#111" stroke-width="2"/>`
+  :acc==="headband"?`<path d="M40 40 Q60 28 80 40 L80 33 Q60 22 40 33 Z" fill="#111"/><text x="60" y="36" text-anchor="middle" font-size="6" font-weight="900" fill="#fff">★</text>`:"";
+ const tattoo=acc==="tattoo"?`<path d="M20 104 q8 4 4 12 M24 102 q10 8 4 16" stroke="rgba(20,20,20,.55)" stroke-width="2" fill="none"/>`:"";
+ const face=`<path d="M60 ${50-flen} Q${60+jaw+3} ${50-flen+4} ${60+jaw} 52 Q${60+jaw-2} ${50+flen-4} 60 ${52+flen} Q${60-jaw+2} ${50+flen-4} ${60-jaw} 52 Q${60-jaw-3} ${50-flen+4} 60 ${50-flen} Z" fill="${skin}"/>
+ <ellipse cx="${60-jaw+5}" cy="60" rx="5" ry="7" fill="rgba(0,0,0,.10)"/><ellipse cx="${60+jaw-5}" cy="60" rx="5" ry="7" fill="rgba(0,0,0,.10)"/>
+ <ellipse cx="60" cy="${44-flen/4}" rx="10" ry="6" fill="rgba(255,255,255,.16)"/>`;
  return `<svg viewBox="0 0 120 134" role="img" aria-label="Recreated portrait of ${p.name} in a ${p.club} shirt">
- <rect width="120" height="134" fill="#20301f"/><circle cx="60" cy="58" r="46" fill="#2c452a"/>
- ${jersey}<polygon points="48,86 72,86 60,102" fill="${skin}"/>
- <rect x="52" y="72" width="16" height="18" fill="${skin}"/>
- <circle cx="41" cy="54" r="4.5" fill="${skin}"/><circle cx="79" cy="54" r="4.5" fill="${skin}"/><ellipse cx="60" cy="52" rx="19" ry="23" fill="${skin}"/>${hairSvg}${beard}
- <path d="M49 47 Q53 45 57 47 M63 47 Q67 45 71 47" stroke="#171310" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="53" cy="52" r="2.1" fill="#171310"/><circle cx="67" cy="52" r="2.1" fill="#171310"/><path d="M60 54 L58 61 Q60 62 62 61" stroke="rgba(0,0,0,.35)" stroke-width="1.6" fill="none" stroke-linecap="round"/>
- <path d="M53 65 Q60 69 67 65" stroke="#171310" stroke-width="2" fill="none" stroke-linecap="round"/>
- <text x="60" y="128" text-anchor="middle" font-size="17" font-weight="900" fill="${pat==="plain"&&c1==="#f7f3e8"?"#14100c":"#ffffff"}" stroke="rgba(0,0,0,.35)" stroke-width=".6">${num}</text></svg>`;
+ <defs><radialGradient id="${gid}" cx="50%" cy="34%"><stop offset="0%" stop-color="#f7e7ae"/><stop offset="55%" stop-color="#d9bd72"/><stop offset="100%" stop-color="#a9822f"/></radialGradient></defs>
+ <rect width="120" height="134" fill="url(#${gid})"/>
+ <path d="M0 134 L46 0 h14 L26 134 Z M74 0 h14 L120 134 h-26 Z" fill="rgba(255,255,255,.14)"/>
+ <circle cx="60" cy="56" r="47" fill="rgba(255,248,220,.35)"/>
+ ${jersey}${tattoo}
+ <rect x="52" y="70" width="16" height="18" fill="${skin}"/><path d="M52 70 h16 v7 q-8 5-16 0Z" fill="rgba(0,0,0,.18)"/>
+ <circle cx="${60-jaw-1}" cy="54" r="4.6" fill="${skin}"/><circle cx="${60+jaw+1}" cy="54" r="4.6" fill="${skin}"/>
+ <circle cx="${60-jaw-1}" cy="54" r="2" fill="rgba(0,0,0,.15)"/><circle cx="${60+jaw+1}" cy="54" r="2" fill="rgba(0,0,0,.15)"/>
+ ${face}${hairSvg}${beard}
+ <path d="M${60-eye-4.5} 46.5 Q${60-eye} ${44.8} ${60-eye+4.5} 46.5 M${60+eye-4.5} 46.5 Q${60+eye} 44.8 ${60+eye+4.5} 46.5" stroke="${hair}" stroke-width="${brow}" fill="none" stroke-linecap="round"/>
+ <ellipse cx="${60-eye}" cy="52" rx="3.6" ry="2.5" fill="#fff"/><ellipse cx="${60+eye}" cy="52" rx="3.6" ry="2.5" fill="#fff"/>
+ <circle cx="${60-eye}" cy="52" r="1.9" fill="#2b1a10"/><circle cx="${60+eye}" cy="52" r="1.9" fill="#2b1a10"/>
+ <circle cx="${60-eye+.7}" cy="51.3" r=".6" fill="#fff"/><circle cx="${60+eye+.7}" cy="51.3" r=".6" fill="#fff"/>
+ <path d="M60 53 L${58.2} ${53+noseL} Q60 ${55+noseL} 62.2 ${53+noseL}" stroke="rgba(0,0,0,.38)" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ <path d="M${60-mouthW} 67 Q60 ${67+mouthW*.62} ${60+mouthW} 67 Q60 ${69.5} ${60-mouthW} 67Z" fill="#8a4a3a"/>
+ <path d="M${60-mouthW} 67 Q60 ${70} ${60+mouthW} 67" stroke="#5e2f24" stroke-width="1.4" fill="none"/>
+ ${accSvg}
+ <text x="60" y="129" text-anchor="middle" font-size="17" font-weight="900" fill="${pat==="plain"&&c1==="#f7f3e8"?"#14100c":"#ffffff"}" stroke="rgba(0,0,0,.35)" stroke-width=".6">${num}</text></svg>`;
 }
 const $=id=>document.getElementById(id);
 let mode="alltime",round=0,pool=[],opp=[],picked=new Set(),mvpCounts={},wins=0,soundOn=true,audioCtx=null,lastResult="",lbTab="today",runSaved=false;
@@ -1458,7 +1633,16 @@ function metrics(list){
  }else def=list.reduce((s,p)=>s+attrs(p).DEF,0)/list.length-24;
  if(!pos.has("DF"))def-=8;
  const b=bonus+shapeBonus;
- return{att:att+b,def:def+b,cre:cre+b,hasGK,syn};
+ /* Playstyles, weak foot and skill moves move the needle too. */
+ const cats={att:0,cre:0,def:0,gk:0},styles=new Set();let wfSum=0,smSum=0,outN=0;
+ list.forEach(p=>{const m=cardMeta(p);styles.add(m.style);cats[STYLE_CAT[m.style]]++;
+   if(p.pos!=="GK"){wfSum+=m.wf;smSum+=m.sm;outN++}});
+ const wfAvg=outN?wfSum/outN:3,smAvg=outN?smSum/outN:3;
+ const diversity=styles.size>=5?.45:styles.size===4?.25:0;
+ const styleAtt=Math.min(1.6,cats.att*.42)+(smAvg-3)*.38+(wfAvg-3)*.30+diversity;
+ const styleCre=Math.min(1.6,cats.cre*.42)+(wfAvg-3)*.34+(smAvg-3)*.16+diversity;
+ const styleDef=Math.min(1.7,(cats.def+cats.gk)*.44)+diversity*.6;
+ return{att:att+b+styleAtt,def:def+b+styleDef,cre:cre+b+styleCre,hasGK,syn,styles:[...styles],wfAvg,smAvg};
 }
 function poisson(l){let n=0,p=Math.exp(-l),s=p;const u=Math.random();while(u>s){n++;p*=l/n;s+=p;if(n>14)break}return n}
 function pickWeighted(list,weightFn){let tot=0;const ws=list.map(p=>{const w=Math.max(.01,weightFn(p));tot+=w;return w});let u=Math.random()*tot;for(let i=0;i<list.length;i++){u-=ws[i];if(u<=0)return list[i]}return list[list.length-1]}
@@ -1473,11 +1657,11 @@ function simulate(you,oppTeam){
  const events=[];
  function scoreGoals(list,n,side){
    for(let i=0;i<n;i++){
-     const scorer=pickWeighted(list,p=>({FW:5,MF:2.4,DF:.65,GK:.04}[p.pos])*Math.pow(attrs(p).SHO/80,3));
+     const scorer=pickWeighted(list,p=>{const m=cardMeta(p);return({FW:5,MF:2.4,DF:.65,GK:.04}[p.pos])*Math.pow(attrs(p).SHO/80,3)*(1+(m.sm-3)*.07+(m.wf-3)*.05)*(["Finesse Shot","Power Shot","Trickster","Rapid"].includes(m.style)?1.14:1)});
      stats.get(scorer).goals++;
      let assist=null;
      if(Math.random()<.78){
-       assist=pickWeighted(list.filter(p=>p!==scorer),p=>({FW:2,MF:3.4,DF:1.2,GK:.25}[p.pos])*(attrs(p).PAS/80)*(attrs(p).DRI/85));
+       assist=pickWeighted(list.filter(p=>p!==scorer),p=>{const m=cardMeta(p);return({FW:2,MF:3.4,DF:1.2,GK:.25}[p.pos])*(attrs(p).PAS/80)*(attrs(p).DRI/85)*(1+(m.wf-3)*.06)*(["Incisive Pass","Tiki Taka","Whipped Pass","Technical"].includes(m.style)?1.16:1)});
        stats.get(assist).assists++;
      }
      events.push({min:1+Math.floor(Math.random()*40),side,scorer,assist});
@@ -1488,12 +1672,12 @@ function simulate(you,oppTeam){
  function fillStats(list,ownCre,oppCre,conceded,oppLam){
    list.forEach(p=>{
      const s=stats.get(p),a=attrs(p);
-     s.keyPasses=poisson(Math.max(.05,({FW:1.5,MF:2.1,DF:.7,GK:.12}[p.pos])*Math.pow(a.PAS/82,2)*(ownCre/85)));
+     s.keyPasses=poisson(Math.max(.05,({FW:1.5,MF:2.1,DF:.7,GK:.12}[p.pos])*Math.pow(a.PAS/82,2)*(ownCre/85)*(1+(cardMeta(p).wf-3)*.05)*(["Incisive Pass","Tiki Taka","Technical"].includes(cardMeta(p).style)?1.18:1)));
      const poss=1+(ownCre-oppCre)/160;
      s.passes=Math.max(6,Math.round(({GK:20,DF:44,MF:56,FW:36}[p.pos])*poss*(0.8+Math.random()*.45)));
-     const acc=Math.max(44,Math.min(97,64+(a.PAS-74)*.95+(Math.random()*8-4)));
+     const acc=Math.max(44,Math.min(97,64+(a.PAS-74)*.95+(cardMeta(p).wf-3)*1.25+(cardMeta(p).style==="Tiki Taka"?2:0)+(Math.random()*8-4)));
      s.completed=Math.round(s.passes*acc/100);
-     if(p.pos==="GK"){const onTarget=conceded+poisson(2.2+oppLam*1.15);s.saves=Math.max(0,onTarget-conceded);s.cleanSheet=conceded===0}
+     if(p.pos==="GK"){const gkStyle=["Far Reach","Cross Claimer","Footwork"].includes(cardMeta(p).style)?1.18:1;const onTarget=conceded+poisson((2.2+oppLam*1.15)*gkStyle);s.saves=Math.max(0,onTarget-conceded);s.cleanSheet=conceded===0}
    });
  }
  fillStats(you,my.cre,op.cre,goalsOpp,lamOpp);
@@ -1502,7 +1686,7 @@ function simulate(you,oppTeam){
  if(goalsYou!==goalsOpp)won=goalsYou>goalsOpp;
  else{
    let py=0,po=0;
-   const penProb=(list,oppList)=>{const gk=oppList.find(p=>p.pos==="GK");const sho=list.reduce((s,p)=>s+attrs(p).SHO,0)/list.length;return Math.max(.45,Math.min(.9,.74+(sho-(gk?attrs(gk).DEF:62))*.008))};
+   const penProb=(list,oppList)=>{const gk=oppList.find(p=>p.pos==="GK");const sho=list.reduce((s,p)=>s+attrs(p).SHO,0)/list.length;const starsAvg=list.reduce((s,p)=>s+cardMeta(p).wf+cardMeta(p).sm,0)/list.length;const gkBonus=gk&&cardMeta(gk).style==="Far Reach"?.02:0;return Math.max(.45,Math.min(.92,.74+(sho-(gk?attrs(gk).DEF:62))*.008+(starsAvg-6)*.008-gkBonus))};
    for(let i=0;i<5;i++){if(Math.random()<penProb(you,oppTeam))py++;if(Math.random()<penProb(oppTeam,you))po++}
    while(py===po){if(Math.random()<penProb(you,oppTeam))py++;if(Math.random()<penProb(oppTeam,you))po++}
    pens={py,po};won=py>po;
@@ -1530,8 +1714,8 @@ function statsTable(title,list,stats,mvp){
  const t=teamTotals(list,stats);
  const rows=list.map(p=>{const s=stats.get(p),acc=s.passes?Math.round(s.completed/s.passes*100):0;
    const gk=p.pos==="GK"?` · ${s.saves} saves${s.cleanSheet?" · CLEAN SHEET":""}`:"";
-   return`<tr class="${s===mvp?"mvp":""}"><td>${p.name} <small>(${p.pos}${gk})</small></td><td>${s.goals}</td><td>${s.assists}</td><td>${s.keyPasses}</td><td>${s.completed}/${s.passes}</td><td>${acc}%</td></tr>`}).join("");
- return`<table><caption>${title}</caption><tr><th>Player</th><th>G</th><th>A</th><th>Key passes</th><th>Passes</th><th>Accuracy</th></tr>${rows}</table>
+   return`<tr class="${s===mvp?"mvp":""}"><td>${p.name} <small>(${p.pos}${gk})</small></td><td>${s.goals}</td><td>${s.assists}</td><td>${s.keyPasses}</td><td>${s.completed}/${s.passes}</td><td>${acc}%</td><td>${s.rating.toFixed(1)}</td></tr>`}).join("");
+ return`<table><caption>${title}</caption><tr><th>Player</th><th>G</th><th>A</th><th>Key passes</th><th>Passes</th><th>Accuracy</th><th>Rating</th></tr>${rows}</table>
  <div class="teamtot">${title}: pass completion <b>${t.completed}/${t.passes} (${t.acc.toFixed(1)}%)</b> · key passes <b>${t.kp}</b></div>`;
 }
 /* Leaderboard: stored on this device (localStorage). No backend on a static page, so global
@@ -1580,31 +1764,34 @@ function render(){
   `<div class="rung ${r<round?"done":r===round?"now":""} ${isBoss(r)?"boss":""}">Round ${r+1}<small>${isBoss(r)?"BOSS":oppNameFor(r)}</small></div>`).join("");
  $("roundLabel").textContent=`Round ${round+1} · ${MODES[mode].label}${isBoss(round)?" · BOSS":""}`;
  $("oppName").textContent=oppNameFor(round);
- $("oppMeta").textContent=oppTagFor(round);
- $("oppNames").innerHTML=opp.map(p=>`<div class="minicard">${portrait(p)}<small>${p.pos} · ${p.club}</small><b>${p.name}</b></div>`).join("");
+ $("oppMeta").textContent=oppTagFor(round)+` Avg overall ${Math.round(opp.reduce((s,p)=>s+p.rating,0)/opp.length)}. Press any card to flip it.`;
+ $("oppNames").innerHTML=opp.map(p=>`<div class="minicard futwrap" title="Press to flip">${futCard(p)}</div>`).join("");
+ document.querySelectorAll("#oppNames .minicard").forEach(c=>c.addEventListener("click",()=>{c.querySelector(".fut").classList.toggle("flipped");sfx("pick")}));
+ bindFlips($("oppNames"));
  const list=[...picked].map(i=>pool[i]);
  $("pickCount").textContent=picked.size;
  $("yourName").textContent=list.length?list[0].name+" + Friends":"Unpicked FC";
  $("yourMeta").textContent=list.length===5
-   ?(list.some(p=>p.pos==="GK")?"Match sim decides it. Shape, links and feuds all feed the engine.":"No goalkeeper. You will concede more and score less. Brave.")
+   ?`Avg overall ${Math.round(list.reduce((s,p)=>s+p.rating,0)/5)}. Playstyles: ${list.map(p=>cardMeta(p).style).join(", ")}.${list.some(p=>p.pos==="GK")?"":" No goalkeeper: you will concede more and score less."}`
    :`Tap ${5-list.length} more. Balance and chemistry matter.`;
  $("breakdown").innerHTML=list.length?synBadges(list)||"No famous links in this five yet. Same club and same nation still help."
    :"Brothers and iconic duos lift a team. Feuds drag it down.";
  $("slots").innerHTML=pool.map((p,i)=>
-  `<button class="card ${picked.has(i)?"picked":picked.size>=5?"dim":""}" data-i="${i}" aria-pressed="${picked.has(i)}">
+  `<div class="card futwrap ${picked.has(i)?"picked":picked.size>=5?"dim":""}" data-i="${i}" role="button" tabindex="0" aria-pressed="${picked.has(i)}" aria-label="Pick ${p.name}, ${p.rating} ${p.pos}">
    <span class="slotno">SLOT ${i+1}</span>
-   <div class="portrait">${portrait(p)}</div>
-   <span class="pos">${p.pos}</span><span class="era">${p.era}</span>
-   <div class="pname">${p.name}</div>
-   <div class="tags">${p.nation} · ${p.club}</div>
-   <span class="check">PICKED</span></button>`).join("");
- document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>{
-   const i=+c.dataset.i;
+   ${futCard(p)}
+   <span class="check">PICKED</span></div>`).join("");
+ bindFlips($("slots"));
+ document.querySelectorAll(".card").forEach(c=>{
+  const toggle=()=>{const i=+c.dataset.i;
    if(picked.has(i)){picked.delete(i);sfx("drop")}
    else if(picked.size<5){picked.add(i);sfx("pick")}
    else{buzz(60);return}
-   render();
- }));
+   render();};
+  c.addEventListener("click",toggle);
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}
+   if(e.key.toLowerCase()==="f"){c.querySelector(".fut").classList.toggle("flipped");sfx("pick")}});
+ });
  const order=["GK","DF","MF","MF","FW"];
  const sorted=list.slice().sort((a,b)=>order.indexOf(a.pos)-order.indexOf(b.pos));
  $("formation").innerHTML=order.map((pos,i)=>{const p=sorted[i];
@@ -1619,10 +1806,12 @@ function showNext(){
  $("nextBoss").innerHTML=boss?`<span class="bosstag">Boss fight</span>`:"";
  $("nextTitle").textContent=oppNameFor(round);
  $("nextTag").textContent=oppTagFor(round);
- $("nextFive").innerHTML=opp.map(p=>`<div class="nextcard">${portrait(p)}<small>${p.pos} · ${p.nation} · ${p.club}</small><b>${p.name}</b></div>`).join("");
+ $("nextFive").innerHTML=opp.map(p=>`<div class="nextcard futwrap" title="Press to flip">${futCard(p)}</div>`).join("");
+ document.querySelectorAll("#nextFive .nextcard").forEach(c=>c.addEventListener("click",()=>{c.querySelector(".fut").classList.toggle("flipped");sfx("pick")}));
+ bindFlips($("nextFive"));
  $("nextHint").textContent=boss?"This is the wall. Pick links, pick a real goalkeeper, and pray a little."
    :round===0?"Here is who is coming first. Then you get 8 slots. Tap 5."
-   :"Here is who is coming next. Your 8 slots are waiting.";
+   :"Here is who is coming next. Press a card to flip it. Your 8 slots are waiting.";
  $("nextBtn").textContent="Pick your five";
  $("nextOverlay").classList.add("show");
  if(boss)setTimeout(()=>sfx("boss"),200);
