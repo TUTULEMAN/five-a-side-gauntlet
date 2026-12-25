@@ -27,4 +27,4 @@ Play: https://tutuleman.github.io/five-a-side-gauntlet/
 
 Single static `index.html`, no build step. Open it in a browser or serve the folder.
 
-Fan-made game. Cards are FIFA 18-inspired; portraits are stylised recreations with varied face shape, hair, beard, accessories and known shirt numbers, not photos. Not affiliated with EA, FIFA, any club, league or player.
+Fan-made game. Cards are FIFA 18-inspired; portraits and club crests are original stylised recreations (audited skin/hair/beard/accessories for recognizable players, correlated nation-pool fallback for the rest; crest colours, shapes, patterns, motifs and abbreviations recreated for all 225 clubs), not photos or official logo artwork. Not affiliated with EA, FIFA, any club, league or player.
