@@ -15,7 +15,7 @@ Play: https://tutuleman.github.io/five-a-side-gauntlet/
 - Start screen: pick a mode, enter a leaderboard name, press Play.
 - Every round first shows who is coming next: the opponent five as player cards. Boss rounds are flagged.
 - Cards show overall and position top-left, nationality flag, club crest, recreated face in the shirt they are known for, name, and six ratings underneath (PAC/SHO/PAS/DRI/DEF/PHY, GK cards DIV/HAN/KIC/REF/SPD/POS). Shine scales with rating: bronze under 65 with no shine, silver 65-74 with a light sheen, gold 75-84, animated shine sweep at 85+, strongest glow and sweep at 90+. Icon-style cream for legends. Ratings are always on show, no hide mode.
-- Then 8 slots are dealt in one row (1 GK, 2 DF, 2 MF, 3 FW). Tap a card to pick it; your five appears in the left box, with Kick off under it. The next 3 rounds are layered translucent above the current row, furthest round faintest at the back, boss rounds flagged, so you can see who is coming. When you advance, the layers slide down and the next pool turns opaque as the current row disappears.
+- Then 8 slots are dealt in one row (1 GK, 2 DF, 2 MF, 3 FW). Tap a card to pick it; your five appears in the left box, with Kick off under it. Carryover rule: the 5 you pick are replaced next round, and the 3 you did not pick stay in their slots (marked STAYS once your five is set), so leaving a star out is a real trade-off. The translucent layers above the row preview the 5 incoming replacement cards for each of the next 3 rounds, furthest round faintest at the back, boss rounds flagged.
 - Press Flip on your cards, or press any opponent card, and it flips over: playstyle (Finesse Shot, Rapid, Trickster, Incisive Pass, Bruiser, Far Reach and more), weak-foot stars, skill-move stars, preferred foot and work rates.
 - Playstyle, weak foot and skill moves feed the sim: style mix lifts attack/creativity/defence, skill moves and weak foot raise scoring and assist odds, weak foot improves pass accuracy and penalties, GK styles raise saves.
 - Synergies: 344 specific pairs (223 positive, 121 feuds). Brothers and family (Williams, Toure, Bellingham, Haaland father-son), iconic partnerships (Messi-Suarez, Son-Kane, Xavi-Iniesta, Ferdinand-Vidic), and feuds that drag a team down (Icardi-Maxi Lopez, De Bruyne-Courtois, Terry-Bridge, Benzema-Valbuena, Keane-Vieira). New links include the Vietnam engine, Thai combination, Garuda wall and Super Eagles flank. Same-club and same-nation links help too. Active links glow over your five: green arcs for synergies, red cracked lines for feuds, dotted gold/sky for same-club/same-nation. Forming a link pops a SYNERGY/FEUD banner with particles and its own sound; hovering a card previews the links it would form, and unpicked cards that would link pulse with a green or red outline.
@@ -44,10 +44,16 @@ ratings-recalibration-dec25.py. Evidence corrections before transform:
 Sunil Chhetri (157 caps, 95 India goals) now 78, above Le Cong Vinh
 (83 caps, 51 goals) 77; Mokhtar Dahari 79, Kiatisuk 78, and other
 SE/South Asia regional icons dropped out of the top-5-league tier.
-Match sim lambda divisor 17 -> 14.5 so compressed gaps keep upset rates:
-a team 3 rating points weaker wins about 32% incl. penalties, 5 weaker
-about 22%, 8 weaker about 10%, 10 weaker about 5.5%. Weaker can win,
-bosses stay scary.
+Match sim (retuned Dec 25 late, Max: underdogs were winning too much):
+lambda base 2.9, divisor 11 (was 2.7 / 14.5). Audited with 30,000 random
+fives through the real simulate(): +2 rating wins about 68%, +3 about
+77%, +5 about 89%; a team 3 weaker still wins about 21%, 5 weaker about
+9%. Higher rated is a much stronger favourite, upsets still happen.
+Carryover audit: 0 failures over 40 rounds x 3 modes (unpicked 3 stay in
+slot, picked 5 replaced by the previewed incoming five, no duplicates
+across pool/opponent/upcoming). Best-five minus opponent with carryover:
+about +2 to +3.5 in normal rounds, about +1.0 at the round 5/10 bosses,
+about 0 at round 15.
 Deal curve recalibrated to new scale: bases Current 71 / Legends 78 /
 All-Time 73, slope 0.85 then 0.4 after round 10, boss bump +2.0 (was
 +3.4 triple-stack), boss opponent target +0.5 (was +1.8), caps per mode

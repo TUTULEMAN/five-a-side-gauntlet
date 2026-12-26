@@ -333,7 +333,10 @@ h1{letter-spacing:-.01em}
 .uprow .qlabel{margin:8px 0 4px;display:flex;gap:8px;align-items:center}
 .uprow .qlabel .upchip{background:rgba(242,234,216,.14);border:1px solid var(--line);padding:2px 9px;color:var(--paper)}
 .uprow .qlabel .upchip.boss{background:var(--red);color:#fff;border-color:#fff}
-.uprow .cardrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;overflow:hidden;padding:4px 2px 0}
+.uprow .cardrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;overflow:hidden;padding:4px 2px 0;width:min(660px,80%);margin:0 auto}
+#slots .card{position:relative}
+.card.stays{outline:3px solid #c8f169;outline-offset:-3px}
+.card.stays::after{content:"STAYS";position:absolute;left:6px;bottom:6px;z-index:6;background:#c8f169;color:#191713;font-weight:900;font-size:10px;letter-spacing:.08em;padding:2px 6px;border:1.5px solid #191713}
 .uprow .ghostcard{width:100%;min-width:0;transform-origin:center bottom;outline:1.5px dashed rgba(242,234,216,.45);outline-offset:-1px}
 .uprow .ghostcard .flipbtn{display:none}
 .uprow.d3{z-index:1;opacity:.30;transform:scale(.955)}
@@ -537,7 +540,7 @@ footer{margin-top:16px;font-size:12px}
 <header class="album">
 <div class="kicker">Global sticker album · 190 nations · Boss every 5</div>
 <h1>Pick your<br><span class="outline">five.</span> Fill<br>the album.</h1>
-<p class="sub">8 cards. Pick 5. One loss ends the run.</p>
+<p class="sub">8 cards. Pick 5. The 3 you leave stay next round.</p>
 <div class="albumslots"><div class="slot"><small>01</small>GK</div><div class="slot"><small>02</small>DF</div><div class="slot"><small>03</small>MF</div><div class="slot"><small>04</small>FW</div><div class="slot"><small>05</small>?</div></div>
 <div class="qlabel" style="color:#191713">Featured stickers from around the world</div>
 <div class="featured" id="featuredStickers"></div>
@@ -4615,9 +4618,33 @@ function targetFor(r){
  return Math.min(MODES[mode].cap||94.5,t);
 }
 function target(){return targetFor(round)}
+function dealFive(r,exclude,aim){
+ /* One five (GK DF MF MF FW) dealt near a rating aim, for opponents and incoming packs. */
+ const db=DB[mode].filter(p=>!(exclude&&exclude.has(p.name)));
+ const shape=["GK","DF","MF","MF","FW"],taken=new Set();
+ const spread=shuffle([-2.5,-1,.5,1.5,2.5]);
+ return shape.map((pos,si)=>{
+   let best=null,bd=1e9;
+   for(const p of shuffle(db.filter(x=>x.pos===pos))){
+     if(taken.has(p.name))continue;
+     const d=Math.abs(p.rating-(aim+spread[si]))+(isBoss(r)?-p.rating*.03:Math.random()*2.5);
+     if(d<bd){bd=d;best=p}
+   }
+   taken.add(best.name);return best;
+ });
+}
 function dealFor(r,exclude){
- const t=targetFor(r),db=DB[mode].filter(p=>!(exclude&&exclude.has(p.name))),boss=isBoss(r);
- const hi=Math.min(99,t+(boss?4:5));
+ /* Round r entry: the 5 incoming replacement cards plus the opponent five.
+    The other 3 slots next round are the cards you did not pick this round. */
+ const t=targetFor(r),boss=isBoss(r);
+ const incoming=dealFive(r,exclude,t+1.2);
+ const excl2=new Set(exclude||[]);incoming.forEach(p=>excl2.add(p.name));
+ const dealtOpp=dealFive(r,excl2,boss?t+0.5:t-Math.max(0,1.5-r*0.1));
+ return{incoming,opp:dealtOpp};
+}
+function dealOpening(r){
+ const t=targetFor(r),boss=isBoss(r);
+ const db=DB[mode],hi=Math.min(99,t+(boss?4:5));
  let cand=db.filter(p=>p.rating>=t-8&&p.rating<=hi);
  if(cand.length<40)cand=db.filter(p=>p.rating>=t-16&&p.rating<=hi+1);
  if(cand.length<20)cand=db.slice().sort((a,b)=>b.rating-a.rating).slice(0,120);
@@ -4627,34 +4654,29 @@ function dealFor(r,exclude){
  for(const[pos,n]of Object.entries(quota))for(const p of byPos[pos]){if(chosen.filter(x=>x.pos===pos).length>=n)break;if(!used.has(p.name)){chosen.push(p);used.add(p.name)}}
  for(const p of shuffle(cand.slice())){if(chosen.length>=8)break;if(p.pos==="GK"&&chosen.some(x=>x.pos==="GK"))continue;if(!used.has(p.name)){chosen.push(p);used.add(p.name)}}
  const dealtPool=shuffle(chosen);
- const shape=["GK","DF","MF","MF","FW"],taken=new Set(used);
- const dealtOpp=shape.map(pos=>{
-   let best=null,bd=1e9;
-   for(const p of shuffle(db.filter(x=>x.pos===pos))){
-     if(taken.has(p.name))continue;
-     const ot=boss?t+0.5:t-Math.max(0,1.5-r*0.1);
-     const d=Math.abs(p.rating-ot)+(boss?-p.rating*.03:Math.random()*2.5);
-     if(d<bd){bd=d;best=p}
-   }
-   taken.add(best.name);return best;
- });
+ const dealtOpp=dealFive(r,used,boss?t+0.5:t-Math.max(0,1.5-r*0.1));
  return{pool:dealtPool,opp:dealtOpp};
 }
 function dealChain(fromRound,baseNames){
  let excl=new Set(baseNames);const arr=[];
  for(let k=1;k<=3;k++){const d=dealFor(fromRound+k,excl);arr.push(d);
-  [...d.pool,...d.opp].forEach(p=>excl.add(p.name));}
+  [...d.incoming,...d.opp].forEach(p=>excl.add(p.name));}
  return arr;
 }
 function dealPool(){
- const cur=dealFor(round);pool=cur.pool;opp=cur.opp;picked=new Set();
+ const cur=dealOpening(round);pool=cur.pool;opp=cur.opp;picked=new Set();
  upcoming=dealChain(round,[...pool,...opp].map(p=>p.name));
 }
 function advanceRound(){
  const q=$("queue");q.classList.add("advancing");sfx("kick");
+ const carryIdx=pool.map((p,i)=>i).filter(i=>!picked.has(i));
  setTimeout(()=>{
-  round++;const cur=upcoming.shift();pool=cur.pool;opp=cur.opp;picked=new Set();
-  const excl=new Set([...pool,...opp,...upcoming.flatMap(d=>[...d.pool,...d.opp])].map(p=>p.name));
+  round++;const cur=upcoming.shift();
+  const incoming=cur.incoming.slice();
+  /* Picked 5 are replaced in their slots; the unpicked 3 stay exactly where they were. */
+  pool=pool.map((p,i)=>picked.has(i)?incoming.shift():p);
+  opp=cur.opp;picked=new Set();
+  const excl=new Set([...pool,...opp,...upcoming.flatMap(d=>[...d.incoming,...d.opp])].map(p=>p.name));
   upcoming.push(dealFor(round+3,excl));
   q.classList.remove("advancing");
   render();showNext();window.scrollTo({top:0,behavior:"smooth"});
@@ -4774,8 +4796,8 @@ function poisson(l){let n=0,p=Math.exp(-l),s=p;const u=Math.random();while(u>s){
 function pickWeighted(list,weightFn){let tot=0;const ws=list.map(p=>{const w=Math.max(.01,weightFn(p));tot+=w;return w});let u=Math.random()*tot;for(let i=0;i<list.length;i++){u-=ws[i];if(u<=0)return list[i]}return list[list.length-1]}
 function simulate(you,oppTeam){
  const my=metrics(you),op=metrics(oppTeam);
- const lamYou=Math.max(.25,Math.min(7.5,2.7*Math.exp((my.att-op.def)/14.5+(my.cre-op.cre)/60)));
- const lamOpp=Math.max(.25,Math.min(7.5,2.7*Math.exp((op.att-my.def)/14.5+(op.cre-my.cre)/60)));
+ const lamYou=Math.max(.2,Math.min(8,2.9*Math.exp((my.att-op.def)/11+(my.cre-op.cre)/45)));
+ const lamOpp=Math.max(.2,Math.min(8,2.9*Math.exp((op.att-my.def)/11+(op.cre-my.cre)/45)));
  const goalsYou=poisson(lamYou),goalsOpp=poisson(lamOpp);
  const stats=new Map();
  const init=list=>list.forEach(p=>stats.set(p,{p,goals:0,assists:0,keyPasses:0,passes:0,completed:0,saves:0,rating:0}));
@@ -4812,7 +4834,7 @@ function simulate(you,oppTeam){
  if(goalsYou!==goalsOpp)won=goalsYou>goalsOpp;
  else{
    let py=0,po=0;
-   const penProb=(list,oppList)=>{const gk=oppList.find(p=>p.pos==="GK");const sho=list.reduce((s,p)=>s+attrs(p).SHO,0)/list.length;const starsAvg=list.reduce((s,p)=>s+cardMeta(p).wf+cardMeta(p).sm,0)/list.length;const gkBonus=gk&&cardMeta(gk).style==="Far Reach"?.02:0;return Math.max(.45,Math.min(.92,.74+(sho-(gk?attrs(gk).DEF:62))*.008+(starsAvg-6)*.008-gkBonus))};
+   const penProb=(list,oppList)=>{const gk=oppList.find(p=>p.pos==="GK");const sho=list.reduce((s,p)=>s+attrs(p).SHO,0)/list.length;const starsAvg=list.reduce((s,p)=>s+cardMeta(p).wf+cardMeta(p).sm,0)/list.length;const gkBonus=gk&&cardMeta(gk).style==="Far Reach"?.02:0;return Math.max(.42,Math.min(.93,.74+(sho-(gk?attrs(gk).DEF:62))*.011+(starsAvg-6)*.01-gkBonus))};
    for(let i=0;i<5;i++){if(Math.random()<penProb(you,oppTeam))py++;if(Math.random()<penProb(oppTeam,you))po++}
    while(py===po){if(Math.random()<penProb(you,oppTeam))py++;if(Math.random()<penProb(oppTeam,you))po++}
    pens={py,po};won=py>po;
@@ -5149,7 +5171,7 @@ function render(){
      if(sp)h=sp.v<0?"synhint-neg":(h==="synhint-neg"?h:"synhint-pos")});
    return h};
  $("slots").innerHTML=pool.map((p,i)=>
-  `<div class="card futwrap ${picked.has(i)?"picked":picked.size>=5?"dim":""} ${picked.has(i)?(inNeg.has(p.name)?"synneg":inPos.has(p.name)?"synpos":""):hintFor(p)}" data-i="${i}" role="button" tabindex="0" aria-pressed="${picked.has(i)}" aria-label="Pick ${p.name}, ${p.rating} ${p.pos}">
+  `<div class="card futwrap ${picked.has(i)?"picked":picked.size>=5?"dim stays":""} ${picked.has(i)?(inNeg.has(p.name)?"synneg":inPos.has(p.name)?"synpos":""):hintFor(p)}" data-i="${i}" role="button" tabindex="0" aria-pressed="${picked.has(i)}" aria-label="Pick ${p.name}, ${p.rating} ${p.pos}${picked.size>=5&&!picked.has(i)?", stays next round":""}">
    ${futCard(p)}
    </div>`).join("");
  bindFlips($("slots"));
@@ -5174,8 +5196,8 @@ function render(){
  $("upcoming").innerHTML=[2,1,0].map(k=>{
    const d=upcoming[k];if(!d)return "";
    const r=round+k+1,boss=isBoss(r);
-   return `<div class="uprow d${k+1}"><div class="qlabel"><span class="upchip ${boss?"boss":""}">Coming · Round ${r+1}${boss?" · BOSS":""}</span></div>
-   <div class="cardrow">${d.pool.map(p=>`<div class="ghostcard futwrap">${futCard(p)}</div>`).join("")}</div></div>`;
+   return `<div class="uprow d${k+1}"><div class="qlabel"><span class="upchip ${boss?"boss":""}">Coming in · Round ${r+1}${boss?" · BOSS":""}${k===0?" · your unpicked 3 stay":""}</span></div>
+   <div class="cardrow">${d.incoming.map(p=>`<div class="ghostcard futwrap">${futCard(p)}</div>`).join("")}</div></div>`;
   }).join("");
  const order=["GK","DF","MF","MF","FW"];
  const sorted=list.slice().sort((a,b)=>order.indexOf(a.pos)-order.indexOf(b.pos));
@@ -5215,8 +5237,8 @@ function showNext(){
  document.querySelectorAll("#nextFive .nextcard").forEach(c=>c.addEventListener("click",()=>{c.querySelector(".fut").classList.toggle("flipped");sfx("flip")}));
  bindFlips($("nextFive"));
  $("nextHint").textContent=boss?"This is the wall. Pick links, pick a real goalkeeper, and pray a little."
-   :round===0?"Here is who is coming first. Then you get 8 slots. Tap 5."
-   :"Here is who is coming next. Press a card to flip it. Your 8 slots are waiting.";
+   :round===0?"Here is who is coming first. Then you get 8 slots. Tap 5; the 3 you leave stay next round."
+   :"Here is who is coming next. Your unpicked 3 stayed; 5 new cards replaced your five.";
  $("nextBtn").textContent="Pick your five";
  $("nextOverlay").classList.add("show");
  if(boss)setTimeout(()=>sfx("boss"),200);
