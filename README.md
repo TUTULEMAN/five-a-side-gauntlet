@@ -53,3 +53,6 @@ All-Time 73, slope 0.85 then 0.4 after round 10, boss bump +2.0 (was
 +3.4 triple-stack), boss opponent target +0.5 (was +1.8), caps per mode
 92.5/95.5/94.5. Simulated best-five minus opponent: R1 about +3 to +4.6,
 R5 boss about -0.7 to -0.1, R15 boss about -2.4 to -1.4.
+
+## Avatars v4 (Dec 25, 2026)
+Preset system expanded append-only: 37 hair colours (natural, grey, dyed with dark roots), 16 finishes (balayage, ombre, frosted tips, money piece, split dye, grey temples...), 12 textures (straight/wavy/curly/coily/locs/braids/twists/slick), 20 beard/moustache shapes (stubble to walrus, chin strap, patchy, mutton chops) with 8 tones incl. salt-and-pepper, iris codes to 12 plus eye detail, brow shapes to 23 plus brow detail, skin undertones and marks. Fallback rolls are deterministic and conditioned on era/pool/skin/style; impossible combos are coerced. Likeness audit applied for 82 current stars and 89 legends/global icons; prime/current twins are era-keyed so prime Messi and current Messi differ. Audit harness: `avatar-swarm-dec25/04-avatar-audit.mjs` (1,554/1,554 render clean). Match start plays one ElevenLabs referee whistle, full time plays two.

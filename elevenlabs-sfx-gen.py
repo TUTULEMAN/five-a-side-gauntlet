@@ -20,6 +20,8 @@ JOBS = [
     ("goal",   "Football goal celebration, crowd roar eruption with air horn, stadium, no commentary, no voices speaking", 2.2, "mp3_44100_64"),
     ("win",    "Victory crowd cheer with confetti pop and uplifting chime, football stadium celebration, no speech", 2.4, "mp3_44100_64"),
     ("lose",   "Disappointed crowd groan fading out with a sad low whistle, football stadium, no speech", 2.0, "mp3_44100_64"),
+    ("whistle1", "Single sharp referee whistle blow to start a football match, stadium ambience, clean, no voices", 0.8, "mp3_44100_64"),
+    ("whistle2", "Two sharp referee whistle blows to end a football match, stadium ambience, clean, no voices", 1.2, "mp3_44100_64"),
     ("boss",   "Ominous boss fight sting, deep war drum hits and dark brass swell, dramatic game UI, no voices", 2.0, "mp3_44100_64"),
 ]
 
