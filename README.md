@@ -33,3 +33,18 @@ Play: https://tutuleman.github.io/five-a-side-gauntlet/
 Single static `index.html`, no build step. Open it in a browser or serve the folder.
 
 Portraits and club crests are original stylised recreations, not photos or official logo artwork.
+
+## Ratings model (recalibrated Dec 25, 2026)
+Old ratings were inflated (mean 81, 263 players 90+). All 1,554 cards were
+recalculated with a piecewise-linear compression (anchors old->new:
+60->58, 70->68, 75->72, 80->76, 84->80, 88->84, 90->86, 92->89, 95->93,
+98->98), preserving order, keeping GOATs at 98 and minnows near the floor,
+making 88+ elite rare for current players (19 of 926). Script:
+ratings-recalibration-dec25.py. Evidence corrections before transform:
+Sunil Chhetri (157 caps, 95 India goals) now 78, above Le Cong Vinh
+(83 caps, 51 goals) 77; Mokhtar Dahari 79, Kiatisuk 78, and other
+SE/South Asia regional icons dropped out of the top-5-league tier.
+Match sim lambda divisor 17 -> 14.5 so compressed gaps keep upset rates:
+a team 3 rating points weaker wins about 32% incl. penalties, 5 weaker
+about 22%, 8 weaker about 10%, 10 weaker about 5.5%. Weaker can win,
+bosses stay scary.

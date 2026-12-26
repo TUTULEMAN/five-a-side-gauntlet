@@ -515,1561 +515,1561 @@ footer{margin-top:16px;font-size:12px}
 <script>
 "use strict";
 /* name|pos|overall|nation|club, one per line. Overall renders top-left. */
-const CURRENT=`Thibaut Courtois|GK|92|Belgium|Real Madrid
-Alisson Becker|GK|91|Brazil|Liverpool
-Gianluigi Donnarumma|GK|90|Italy|Man City
-Marc-Andre ter Stegen|GK|90|Germany|Barcelona
-Ederson|GK|89|Brazil|Fenerbahce
-Manuel Neuer|GK|88|Germany|Bayern
-Jan Oblak|GK|90|Slovenia|Atletico Madrid
-David Raya|GK|88|Spain|Arsenal
-Emiliano Martinez|GK|89|Argentina|Aston Villa
-Mike Maignan|GK|89|France|AC Milan
-Yann Sommer|GK|87|Switzerland|Inter
-Gregor Kobel|GK|88|Switzerland|Dortmund
-Andre Onana|GK|84|Cameroon|Trabzonspor
-Jordan Pickford|GK|86|England|Everton
-Nick Pope|GK|84|England|Newcastle
-Robert Sanchez|GK|82|Spain|Chelsea
-Guglielmo Vicario|GK|84|Italy|Tottenham
-Giorgi Mamardashvili|GK|86|Georgia|Liverpool
-Diogo Costa|GK|88|Portugal|Porto
-Anatoliy Trubin|GK|84|Ukraine|Benfica
-Wojciech Szczesny|GK|85|Poland|Barcelona
-Kasper Schmeichel|GK|83|Denmark|Celtic
-Keylor Navas|GK|84|Costa Rica|Pumas
-Guillermo Ochoa|GK|82|Mexico|AEL Limassol
-Andre Blake|GK|78|Jamaica|Philadelphia Union
-Matt Turner|GK|80|USA|New England
-Yassine Bounou|GK|87|Morocco|Al-Hilal
-Edouard Mendy|GK|85|Senegal|Al-Ahli
-Mathew Ryan|GK|80|Australia|Levante
-Zion Suzuki|GK|82|Japan|Parma
-Unai Simon|GK|86|Spain|Athletic Club
-Lucas Chevalier|GK|86|France|PSG
-Dominik Livakovic|GK|84|Croatia|Girona
-Andriy Lunin|GK|84|Ukraine|Real Madrid
-Mert Gunok|GK|83|Turkey|Besiktas
-Altay Bayindir|GK|80|Turkey|Man United
-Caoimhin Kelleher|GK|84|Ireland|Brentford
-Gavin Bazunu|GK|78|Ireland|Southampton
-Mads Hermansen|GK|82|Denmark|West Ham
-Robin Olsen|GK|80|Sweden|Malmo
-Viktor Johansson|GK|82|Sweden|Stoke
-Orjan Nyland|GK|80|Norway|Sevilla
-Lukas Hradecky|GK|85|Finland|Monaco
-Joe Gauci|GK|74|Australia|Port Vale
-Max Crocombe|GK|74|New Zealand|Millwall
-Alex Paulsen|GK|76|New Zealand|Lechia Gdansk
-Keisuke Osako|GK|78|Japan|Sanfrecce
-Kim Seung-gyu|GK|80|South Korea|FC Tokyo
-Jo Hyeon-woo|GK|81|South Korea|Ulsan
-Stanley Nwabali|GK|78|Nigeria|Chippa United
-Ronwen Williams|GK|82|South Africa|Mamelodi Sundowns
-Yahia Fofana|GK|82|Ivory Coast|Rizespor
-Zack Steffen|GK|80|USA|Colorado
-Dayne St. Clair|GK|80|Canada|Inter Miami
-Maxime Crepeau|GK|79|Canada|Orlando City
-Luis Malagon|GK|83|Mexico|America
-Patrick Sequeira|GK|78|Costa Rica|Casa Pia
-Sergio Rochet|GK|82|Uruguay|Internacional
-Fernando Muslera|GK|82|Uruguay|Estudiantes
-Brayan Cortes|GK|80|Chile|Penarol
-Pedro Gallese|GK|82|Peru|Orlando City
-Rafael Romo|GK|79|Venezuela|Universidad Catolica
-Hernan Galindez|GK|80|Ecuador|Huracan
-Carlos Lampe|GK|78|Bolivia|Bolivar
-Roberto Fernandez|GK|80|Paraguay|Cerro Porteno
-Franco Armani|GK|84|Argentina|River Plate
-Walter Benitez|GK|84|Argentina|Crystal Palace
-Bento|GK|84|Brazil|Al-Nassr
-Hugo Souza|GK|83|Brazil|Corinthians
-John Victor|GK|83|Brazil|Nottingham Forest
-Stefan Ortega|GK|83|Germany|Man City
-James Trafford|GK|82|England|Man City
-Dean Henderson|GK|84|England|Crystal Palace
-Aaron Ramsdale|GK|82|England|Newcastle
-Rui Patricio|GK|82|Portugal|Al-Ain
-Lukasz Fabianski|GK|80|Poland|West Ham
-Virgil van Dijk|DF|92|Netherlands|Liverpool
-William Saliba|DF|89|France|Arsenal
-Gabriel Magalhaes|DF|89|Brazil|Arsenal
-Ruben Dias|DF|90|Portugal|Man City
-Josko Gvardiol|DF|88|Croatia|Man City
-Antonio Rudiger|DF|88|Germany|Real Madrid
-Eder Militao|DF|88|Brazil|Real Madrid
-Trent Alexander-Arnold|DF|89|England|Real Madrid
-Achraf Hakimi|DF|90|Morocco|PSG
-Nuno Mendes|DF|89|Portugal|PSG
-Marquinhos|DF|88|Brazil|PSG
-Alessandro Bastoni|DF|88|Italy|Inter
-Federico Dimarco|DF|86|Italy|Inter
-Denzel Dumfries|DF|86|Netherlands|Inter
-Dayot Upamecano|DF|87|France|Bayern
-Alphonso Davies|DF|88|Canada|Bayern
-Kim Min-jae|DF|87|South Korea|Bayern
-Jonathan Tah|DF|85|Germany|Bayern
-Ibrahima Konate|DF|87|France|Liverpool
-Andy Robertson|DF|86|Scotland|Liverpool
-Jeremie Frimpong|DF|85|Netherlands|Liverpool
-Milos Kerkez|DF|82|Hungary|Liverpool
-Cristian Romero|DF|87|Argentina|Tottenham
-Micky van de Ven|DF|85|Netherlands|Tottenham
-Pedro Porro|DF|84|Spain|Tottenham
-Destiny Udogie|DF|82|Italy|Tottenham
-Reece James|DF|85|England|Chelsea
-Marc Cucurella|DF|85|Spain|Chelsea
-Wesley Fofana|DF|82|France|Chelsea
-Levi Colwill|DF|83|England|Chelsea
-John Stones|DF|87|England|Man City
-Nathan Ake|DF|83|Netherlands|Man City
-Rico Lewis|DF|80|England|Man City
-Lisandro Martinez|DF|84|Argentina|Man United
-Harry Maguire|DF|82|England|Man United
-Matthijs de Ligt|DF|84|Netherlands|Man United
-Leny Yoro|DF|81|France|Man United
-Noussair Mazraoui|DF|83|Morocco|Man United
-Luke Shaw|DF|80|England|Man United
-Kieran Trippier|DF|83|England|Newcastle
-Sven Botman|DF|83|Netherlands|Newcastle
-Fabian Schar|DF|83|Switzerland|Newcastle
-Lewis Hall|DF|81|England|Newcastle
-Tino Livramento|DF|82|England|Newcastle
-Ezri Konsa|DF|84|England|Aston Villa
-Pau Torres|DF|83|Spain|Aston Villa
-Lucas Digne|DF|82|France|Aston Villa
-Matty Cash|DF|81|Poland|Aston Villa
-Jules Kounde|DF|88|France|Barcelona
-Ronald Araujo|DF|86|Uruguay|Barcelona
-Pau Cubarsi|DF|84|Spain|Barcelona
-Alejandro Balde|DF|83|Spain|Barcelona
-Dani Carvajal|DF|88|Spain|Real Madrid
-Ferland Mendy|DF|83|France|Real Madrid
-Dean Huijsen|DF|83|Spain|Real Madrid
-Jose Maria Gimenez|DF|85|Uruguay|Atletico Madrid
-Robin Le Normand|DF|84|Spain|Atletico Madrid
-David Hancko|DF|83|Slovakia|Atletico Madrid
-Theo Hernandez|DF|88|France|Al-Hilal
-Fikayo Tomori|DF|83|England|AC Milan
-Strahinja Pavlovic|DF|82|Serbia|AC Milan
-Pervis Estupinan|DF|83|Ecuador|AC Milan
-Antonio Silva|DF|83|Portugal|Benfica
-Nicolas Otamendi|DF|82|Argentina|Benfica
-Ousmane Diomande|DF|82|Ivory Coast|Sporting CP
-Goncalo Inacio|DF|83|Portugal|Sporting CP
-Hiroki Ito|DF|81|Japan|Bayern
-Ko Itakura|DF|80|Japan|Ajax
-Alistair Johnston|DF|79|Canada|Celtic
-Cameron Carter-Vickers|DF|79|USA|Celtic
-Antonee Robinson|DF|82|USA|Fulham
-Edson Alvarez|DF|82|Mexico|Fenerbahce
-Piero Hincapie|DF|84|Ecuador|Arsenal
-Willian Pacho|DF|87|Ecuador|PSG
-Bremer|DF|86|Brazil|Juventus
-Kalidou Koulibaly|DF|84|Senegal|Al-Hilal
-Edmond Tapsoba|DF|84|Burkina Faso|Leverkusen
-Evan Ndicka|DF|83|Ivory Coast|Roma
-Rayan Ait-Nouri|DF|83|Algeria|Man City
-Harry Souttar|DF|76|Australia|Leicester
-Liberato Cacace|DF|76|New Zealand|Wrexham
-Trent Sainsbury|DF|76|Australia|Central Coast
-Richie Laryea|DF|78|Canada|Toronto FC
-Kieran Tierney|DF|82|Scotland|Celtic
-Aaron Hickey|DF|80|Scotland|Brentford
-Kyle Walker|DF|85|England|Burnley
-Alejandro Grimaldo|DF|87|Spain|Leverkusen
-Ben White|DF|84|England|Arsenal
-Jurrien Timber|DF|85|Netherlands|Arsenal
-Riccardo Calafiori|DF|84|Italy|Arsenal
-Malo Gusto|DF|82|France|Chelsea
-Trevoh Chalobah|DF|82|England|Chelsea
-Dan Burn|DF|81|England|Newcastle
-Malick Thiaw|DF|83|Germany|Newcastle
-Murillo|DF|84|Brazil|Nottingham Forest
-Nikola Milenkovic|DF|83|Serbia|Nottingham Forest
-Marc Guehi|DF|85|England|Crystal Palace
-Maxence Lacroix|DF|83|France|Crystal Palace
-Daniel Munoz|DF|83|Colombia|Crystal Palace
-Jarrad Branthwaite|DF|83|England|Everton
-James Tarkowski|DF|82|England|Everton
-Vitalii Mykolenko|DF|80|Ukraine|Everton
-Nathan Collins|DF|81|Ireland|Brentford
-Sepp van den Berg|DF|81|Netherlands|Brentford
-Joachim Andersen|DF|82|Denmark|Fulham
-Calvin Bassey|DF|82|Nigeria|Fulham
-Kenny Tete|DF|80|Netherlands|Fulham
-Lewis Dunk|DF|81|England|Brighton
-Jan Paul van Hecke|DF|82|Netherlands|Brighton
-Ferdi Kadioglu|DF|82|Turkey|Brighton
-Max Kilman|DF|81|England|West Ham
-Aaron Wan-Bissaka|DF|81|England|West Ham
-Ladislav Krejci|DF|80|Czechia|Wolves
-Emmanuel Agbadou|DF|80|Ivory Coast|Wolves
-Joe Rodon|DF|79|Wales|Leeds
-Ethan Ampadu|DF|79|Wales|Leeds
-Pascal Struijk|DF|78|Netherlands|Leeds
-Jayden Bogle|DF|78|England|Leeds
-Hjalmar Ekdal|DF|77|Sweden|Burnley
-Axel Tuanzebe|DF|77|DR Congo|Burnley
-Anel Ahmedhodzic|DF|78|Bosnia|Sheffield United
-Alfie Gilchrist|DF|76|England|West Brom
-Callum Styles|DF|75|Hungary|West Brom
-Luke Woolfenden|DF|75|England|Coventry
-Bobby Thomas|DF|75|England|Coventry
-Milan van Ewijk|DF|76|Netherlands|Coventry
-Ben Cabango|DF|75|Wales|Swansea
-Harry Darling|DF|75|England|Norwich
-Shane Duffy|DF|74|Ireland|Norwich
-Ciaron Brown|DF|74|Northern Ireland|Oxford
-Michal Helik|DF|74|Poland|Oxford
-Sean McLoughlin|DF|74|Ireland|Blackburn
-Dominic Hyam|DF|75|Scotland|Wrexham
-Max Cleworth|DF|74|Wales|Wrexham
-Callum Doyle|DF|75|England|Wrexham
-Eoghan O'Connell|DF|73|Ireland|Wrexham
-Tommy Smith|DF|73|New Zealand|Middlesbrough
-Dael Fry|DF|76|England|Middlesbrough
-Luke Ayling|DF|75|England|Middlesbrough
-Darragh Lenihan|DF|75|Ireland|Middlesbrough
-Rodri|MF|93|Spain|Man City
-Jude Bellingham|MF|92|England|Real Madrid
-Federico Valverde|MF|90|Uruguay|Real Madrid
-Aurelien Tchouameni|MF|87|France|Real Madrid
-Arda Guler|MF|86|Turkey|Real Madrid
-Pedri|MF|90|Spain|Barcelona
-Frenkie de Jong|MF|88|Netherlands|Barcelona
-Dani Olmo|MF|87|Spain|Barcelona
-Vitinha|MF|90|Portugal|PSG
-Joao Neves|MF|87|Portugal|PSG
-Fabian Ruiz|MF|87|Spain|PSG
-Declan Rice|MF|89|England|Arsenal
-Martin Odegaard|MF|90|Norway|Arsenal
-Martin Zubimendi|MF|87|Spain|Arsenal
-Eberechi Eze|MF|86|England|Arsenal
-Alexis Mac Allister|MF|89|Argentina|Liverpool
-Dominik Szoboszlai|MF|88|Hungary|Liverpool
-Ryan Gravenberch|MF|87|Netherlands|Liverpool
-Florian Wirtz|MF|91|Germany|Liverpool
-Bruno Fernandes|MF|88|Portugal|Man United
-Casemiro|MF|86|Brazil|Man United
-Bernardo Silva|MF|89|Portugal|Man City
-Phil Foden|MF|89|England|Man City
-Tijjani Reijnders|MF|87|Netherlands|Man City
-Cole Palmer|MF|90|England|Chelsea
-Enzo Fernandez|MF|86|Argentina|Chelsea
-Moises Caicedo|MF|87|Ecuador|Chelsea
-James Maddison|MF|86|England|Tottenham
-Dejan Kulusevski|MF|85|Sweden|Tottenham
-Bruno Guimaraes|MF|87|Brazil|Newcastle
-Sandro Tonali|MF|87|Italy|Newcastle
-Youri Tielemans|MF|85|Belgium|Aston Villa
-John McGinn|MF|84|Scotland|Aston Villa
-Morgan Rogers|MF|84|England|Aston Villa
-Jamal Musiala|MF|91|Germany|Bayern
-Joshua Kimmich|MF|90|Germany|Bayern
-Nicolo Barella|MF|89|Italy|Inter
-Hakan Calhanoglu|MF|87|Turkey|Inter
-Luka Modric|MF|86|Croatia|AC Milan
-Kevin De Bruyne|MF|89|Belgium|Napoli
-Scott McTominay|MF|86|Scotland|Napoli
-Stanislav Lobotka|MF|84|Slovakia|Napoli
-Andre-Frank Zambo Anguissa|MF|83|Cameroon|Napoli
-Khephren Thuram|MF|83|France|Juventus
-Charles De Ketelaere|MF|84|Belgium|Atalanta
-Manu Kone|MF|83|France|Roma
-Sofyan Amrabat|MF|80|Morocco|Real Betis
-Ismael Saibari|MF|82|Morocco|PSV
-Thomas Partey|MF|82|Ghana|Villarreal
-Mohammed Kudus|MF|85|Ghana|Tottenham
-Idrissa Gueye|MF|81|Senegal|Everton
-Wilfred Ndidi|MF|80|Nigeria|Besiktas
-Alex Iwobi|MF|81|Nigeria|Fulham
-Yves Bissouma|MF|80|Mali|Tottenham
-Takefusa Kubo|MF|84|Japan|Real Sociedad
-Kaoru Mitoma|MF|85|Japan|Brighton
-Lee Kang-in|MF|82|South Korea|PSG
-Christian Pulisic|MF|87|USA|AC Milan
-Weston McKennie|MF|81|USA|Juventus
-Tyler Adams|MF|80|USA|Bournemouth
-Stephen Eustaquio|MF|78|Canada|Porto
-Hirving Lozano|MF|80|Mexico|San Diego FC
-Richard Rios|MF|81|Colombia|Benfica
-Kendry Paez|MF|77|Ecuador|Strasbourg
-Rodrigo De Paul|MF|84|Argentina|Inter Miami
-Leandro Paredes|MF|82|Argentina|Boca Juniors
-Giorgian De Arrascaeta|MF|84|Uruguay|Flamengo
-Lucas Torreira|MF|81|Uruguay|Galatasaray
-Arturo Vidal|MF|78|Chile|Colo-Colo
-Miguel Almiron|MF|80|Paraguay|Atlanta United
-Julio Enciso|MF|80|Paraguay|Strasbourg
-Ritsu Doan|MF|81|Japan|Frankfurt
-Jackson Irvine|MF|77|Australia|St Pauli
-Salem Al-Dawsari|MF|83|Saudi Arabia|Al-Hilal
-Sergej Milinkovic-Savic|MF|84|Serbia|Al-Hilal
-Ruben Neves|MF|84|Portugal|Al-Hilal
-N'Golo Kante|MF|84|France|Al-Ittihad
-Riyad Mahrez|MF|84|Algeria|Al-Ahli
-Franck Kessie|MF|83|Ivory Coast|Al-Ahli
-Ilkay Gundogan|MF|87|Germany|Galatasaray
-Mikel Merino|MF|85|Spain|Arsenal
-Noni Madueke|FW|84|England|Arsenal
-Callum McGregor|MF|82|Scotland|Celtic
-Reo Hatate|MF|79|Japan|Celtic
-Arne Engels|MF|78|Belgium|Celtic
-Nicolas Raskin|MF|79|Belgium|Rangers
-Connor Barron|MF|75|Scotland|Rangers
-Mohamed Diomande|MF|76|Ivory Coast|Rangers
-Lyall Cameron|MF|74|Scotland|Rangers
-Lennon Miller|MF|76|Scotland|Udinese
-David Watson|MF|74|Scotland|Kilmarnock
-Cammy Devlin|MF|75|Australia|Hearts
-Beni Baningime|MF|74|DR Congo|Hearts
-Ajdin Hrustic|MF|76|Australia|Salernitana
-Riley McGree|MF|76|Australia|Middlesbrough
-Aiden O'Neill|MF|75|Australia|New York City
-Keanu Baccus|MF|74|Australia|Mansfield
-Marko Stamenic|MF|74|New Zealand|Swansea
-Joe Bell|MF|74|New Zealand|Viking
-Matthew Garbett|MF|73|New Zealand|Peterborough
-Sarpreet Singh|MF|73|New Zealand|TSC Backa Topola
-Elijah Just|MF|73|New Zealand|Motherwell
-Callum McCowatt|MF|73|New Zealand|Silkeborg
-Kylian Mbappe|FW|95|France|Real Madrid
-Vinicius Junior|FW|92|Brazil|Real Madrid
-Rodrygo|FW|87|Brazil|Real Madrid
-Lamine Yamal|FW|93|Spain|Barcelona
-Raphinha|FW|91|Brazil|Barcelona
-Robert Lewandowski|FW|89|Poland|Barcelona
-Marcus Rashford|FW|86|England|Barcelona
-Ousmane Dembele|FW|91|France|PSG
-Khvicha Kvaratskhelia|FW|90|Georgia|PSG
-Desire Doue|FW|87|France|PSG
-Erling Haaland|FW|95|Norway|Man City
-Omar Marmoush|FW|85|Egypt|Man City
-Jeremy Doku|FW|84|Belgium|Man City
-Bukayo Saka|FW|90|England|Arsenal
-Viktor Gyokeres|FW|88|Sweden|Arsenal
-Gabriel Martinelli|FW|84|Brazil|Arsenal
-Mohamed Salah|FW|93|Egypt|Liverpool
-Alexander Isak|FW|91|Sweden|Liverpool
-Hugo Ekitike|FW|85|France|Liverpool
-Cody Gakpo|FW|85|Netherlands|Liverpool
-Joao Pedro|FW|85|Brazil|Chelsea
-Pedro Neto|FW|83|Portugal|Chelsea
-Estevao|FW|84|Brazil|Chelsea
-Alejandro Garnacho|FW|82|Argentina|Chelsea
-Son Heung-min|FW|87|South Korea|LAFC
-Richarlison|FW|81|Brazil|Tottenham
-Dominic Solanke|FW|83|England|Tottenham
-Anthony Gordon|FW|85|England|Newcastle
-Nick Woltemade|FW|84|Germany|Newcastle
-Yoane Wissa|FW|82|DR Congo|Newcastle
-Ollie Watkins|FW|86|England|Aston Villa
-Matheus Cunha|FW|85|Brazil|Man United
-Bryan Mbeumo|FW|86|Cameroon|Man United
-Benjamin Sesko|FW|83|Slovenia|Man United
-Amad Diallo|FW|83|Ivory Coast|Man United
-Harry Kane|FW|93|England|Bayern
-Luis Diaz|FW|88|Colombia|Bayern
-Michael Olise|FW|88|France|Bayern
-Serge Gnabry|FW|83|Germany|Bayern
-Lautaro Martinez|FW|91|Argentina|Inter
-Marcus Thuram|FW|87|France|Inter
-Rafael Leao|FW|87|Portugal|AC Milan
-Christopher Nkunku|FW|83|France|AC Milan
-Santiago Gimenez|FW|82|Mexico|AC Milan
-Victor Osimhen|FW|91|Nigeria|Galatasaray
-Mauro Icardi|FW|83|Argentina|Galatasaray
-Leroy Sane|FW|84|Germany|Galatasaray
-Romelu Lukaku|FW|83|Belgium|Napoli
-Rasmus Hojlund|FW|82|Denmark|Napoli
-Kenan Yildiz|FW|86|Turkey|Juventus
-Dusan Vlahovic|FW|84|Serbia|Juventus
-Jonathan David|FW|86|Canada|Juventus
-Ademola Lookman|FW|85|Nigeria|Atalanta
-Paulo Dybala|FW|85|Argentina|Roma
-Julian Alvarez|FW|90|Argentina|Atletico Madrid
-Antoine Griezmann|FW|86|France|Atletico Madrid
-Alexander Sorloth|FW|83|Norway|Atletico Madrid
-Vangelis Pavlidis|FW|83|Greece|Benfica
-Serhou Guirassy|FW|87|Guinea|Dortmund
-Karim Adeyemi|FW|83|Germany|Dortmund
-Patrik Schick|FW|84|Czechia|Leverkusen
-Cristiano Ronaldo|FW|89|Portugal|Al-Nassr
-Lionel Messi|FW|91|Argentina|Inter Miami
-Neymar|FW|85|Brazil|Santos
-Memphis Depay|FW|82|Netherlands|Corinthians
-Darwin Nunez|FW|83|Uruguay|Al-Hilal
-Edinson Cavani|FW|79|Uruguay|Boca Juniors
-Alexis Sanchez|FW|79|Chile|Sevilla
-Enner Valencia|FW|78|Ecuador|Pachuca
-Jhon Cordoba|FW|81|Colombia|Krasnodar
-Raul Jimenez|FW|80|Mexico|Fulham
-Alexis Vega|FW|81|Mexico|Toluca
-Cyle Larin|FW|77|Canada|Feyenoord
-Folarin Balogun|FW|80|USA|Monaco
-Ricardo Pepi|FW|80|USA|PSV
-Leon Bailey|FW|80|Jamaica|Roma
-Chris Wood|FW|82|New Zealand|Nottingham Forest
-Nestory Irankunda|FW|76|Australia|Watford
-Daizen Maeda|FW|80|Japan|Celtic
-Ayase Ueda|FW|80|Japan|Feyenoord
-Hwang Hee-chan|FW|79|South Korea|Wolves
-Mehdi Taremi|FW|81|Iran|Olympiacos
-Akram Afif|FW|82|Qatar|Al-Sadd
-Sadio Mane|FW|85|Senegal|Al-Nassr
-Pierre-Emerick Aubameyang|FW|83|Gabon|Marseille
-Denis Bouanga|FW|82|Gabon|LAFC
-Inaki Williams|FW|82|Ghana|Athletic Club
-Antoine Semenyo|FW|84|Ghana|Bournemouth
-Ismaila Sarr|FW|81|Senegal|Crystal Palace
-Patson Daka|FW|77|Zambia|Leicester
-Lyle Foster|FW|77|South Africa|Burnley
-Bradley Barcola|FW|86|France|PSG
-Kai Havertz|FW|84|Germany|Arsenal
-Brennan Johnson|FW|82|Wales|Tottenham
-Endrick|FW|82|Brazil|Real Madrid
-Luis Suarez|FW|81|Uruguay|Inter Miami
-Gabriel Barbosa|FW|80|Brazil|Cruzeiro
-Eric Maxim Choupo-Moting|FW|78|Cameroon|New York Red Bulls
-Jack Grealish|FW|85|England|Everton
-Jarrod Bowen|FW|86|England|West Ham
-Nico Williams|FW|88|Spain|Athletic Club
-Ferran Torres|FW|85|Spain|Barcelona
-Alvaro Morata|FW|82|Spain|Como
-Yeremy Pino|FW|82|Spain|Crystal Palace
-Troy Parrott|FW|78|Ireland|AZ Alkmaar
-Evan Ferguson|FW|78|Ireland|Roma
-Adam Idah|FW|76|Ireland|Swansea
-Sammie Szmodics|FW|77|Ireland|Ipswich
-Kasey McAteer|FW|75|Ireland|Ipswich
-Finn Azaz|FW|76|Ireland|Southampton
-Ryan Manning|DF|75|Ireland|Southampton
-Nathan Fraser|FW|73|Ireland|Wolves
-Johnny Kenny|FW|74|Ireland|Celtic
-Lawrence Shankland|FW|77|Scotland|Hearts
-Che Adams|FW|78|Scotland|Torino
-Lyndon Dykes|FW|75|Scotland|Birmingham
-Ben Gannon-Doak|FW|77|Scotland|Bournemouth
-Lewis Ferguson|MF|79|Scotland|Bologna
-Billy Gilmour|MF|79|Scotland|Napoli
-Ryan Christie|MF|78|Scotland|Bournemouth
-Kenny McLean|MF|76|Scotland|Norwich
-Grant Hanley|DF|75|Scotland|Hibernian
-Jack Hendry|DF|76|Scotland|Al-Ettifaq
-Scott McKenna|DF|76|Scotland|Dinamo Zagreb
-Anthony Ralston|DF|74|Scotland|Celtic
-Greg Taylor|DF|74|Scotland|PAOK
-Angus Gunn|GK|77|Scotland|Nottingham Forest
-Craig Gordon|GK|76|Scotland|Hearts
-Zander Clark|GK|74|Scotland|Hearts
-Liam Kelly|GK|73|Scotland|Rangers
-Maxi Lopez|FW|82|Argentina|Catania
-Wayne Bridge|DF|82|England|Chelsea
-Anton Ferdinand|DF|80|England|West Ham
-Mathieu Valbuena|MF|84|France|Marseille
-Ivan Perisic|FW|86|Croatia|Inter
-Thorgan Hazard|MF|83|Belgium|Dortmund
-Lucas Hernandez|DF|86|France|PSG
-Jobe Bellingham|MF|80|England|Dortmund
-Ethan Mbappe|MF|76|France|Lille
-Kevin Mac Allister|DF|79|Argentina|Union SG
-Daniel Maldini|MF|78|Italy|Milan
-Federico Chiesa|FW|86|Italy|Liverpool
-Justin Kluivert|FW|82|Netherlands|Bournemouth
-Timothy Weah|FW|81|USA|Marseille
-Alexandre Lacazette|FW|85|France|Lyon
-Leon Goretzka|MF|86|Germany|Bayern
-Olivier Giroud|FW|86|France|Lille
-Gabriel Paulista|DF|82|Brazil|Besiktas
-Jorginho|MF|86|Italy|Flamengo
-Jordi Alba|DF|87|Spain|Inter Miami
-Roberto Firmino|FW|87|Brazil|Al Ahli
-Thomas Muller|FW|85|Germany|Vancouver Whitecaps
-Marco Reus|MF|87|Germany|LA Galaxy
-Mario Gotze|MF|84|Germany|Frankfurt
-Paul Pogba|MF|87|France|Monaco
-Mathias Pogba|DF|76|Guinea|Tours
-Jamie Vardy|FW|85|England|Leicester
-Filip Nguyen|GK|74|Vietnam|Cong An Ha Noi
-Doan Van Hau|DF|73|Vietnam|Cong An Ha Noi
-Bui Hoang Viet Anh|DF|71|Vietnam|Cong An Ha Noi
-Do Duy Manh|DF|72|Vietnam|Ha Noi FC
-Nguyen Hoang Duc|MF|75|Vietnam|Ninh Binh
-Nguyen Quang Hai|MF|76|Vietnam|Cong An Ha Noi
-Khuat Van Khang|MF|70|Vietnam|The Cong-Viettel
-Pham Tuan Hai|FW|73|Vietnam|Ha Noi FC
-Nguyen Tien Linh|FW|74|Vietnam|Cong An Ho Chi Minh City
-Nguyen Xuan Son|FW|75|Vietnam|Nam Dinh
-Nguyen Van Quyet|FW|73|Vietnam|Ha Noi FC
-Gurpreet Singh Sandhu|GK|72|India|Bengaluru
-Sandesh Jhingan|DF|71|India|FC Goa
-Rahul Bheke|DF|69|India|Bengaluru
-Anirudh Thapa|MF|70|India|Mohun Bagan
-Lalengmawia Ralte|MF|70|India|Mohun Bagan
-Liston Colaco|FW|72|India|Mohun Bagan
-Lallianzuala Chhangte|FW|72|India|Mumbai City
-Manvir Singh|FW|69|India|Mohun Bagan
-Emil Audero|GK|78|Indonesia|Cremonese
-Maarten Paes|GK|76|Indonesia|FC Dallas
-Jay Idzes|DF|78|Indonesia|Sassuolo
-Kevin Diks|DF|77|Indonesia|Monchengladbach
-Mees Hilgers|DF|75|Indonesia|Twente
-Calvin Verdonk|DF|75|Indonesia|Lille
-Justin Hubner|DF|72|Indonesia|Fortuna Sittard
-Rizky Ridho|DF|71|Indonesia|Persija
-Thom Haye|MF|74|Indonesia|Persib Bandung
-Ivar Jenner|MF|71|Indonesia|Utrecht
-Marselino Ferdinan|MF|71|Indonesia|Oxford
-Egy Maulana Vikri|FW|72|Indonesia|Dewa United
-Ragnar Oratmangoen|FW|73|Indonesia|Dender
-Neil Etheridge|GK|74|Philippines|Buriram United
-Kevin Ray Mendoza|GK|71|Philippines|Chonburi
-Jefferson Tabinas|DF|72|Philippines|Selangor
-Paul Tabinas|DF|70|Philippines|Dinamo Zagreb
-Raphael Obermair|MF|73|Philippines|Paderborn
-Manny Ott|MF|70|Philippines|Terengganu
-Gerrit Holtmann|FW|75|Philippines|Bochum
-Jarvey Gayoso|FW|69|Philippines|Penang
-Patiwat Khammai|GK|71|Thailand|Bangkok United
-Nicholas Mickelson|DF|72|Thailand|Elversberg
-Theerathon Bunmathan|DF|74|Thailand|Buriram United
-Sarach Yooyen|MF|72|Thailand|BG Pathum United
-Chanathip Songkrasin|MF|77|Thailand|BG Pathum United
-Supachok Sarachat|MF|74|Thailand|Consadole Sapporo
-Ekanit Panya|MF|71|Thailand|Muangthong United
-Supachai Chaided|FW|72|Thailand|Buriram United
-Teerasil Dangda|FW|73|Thailand|Bangkok United
-Patrick Gustavsson|FW|70|Thailand|BG Pathum United
-Syihan Hazmi|GK|71|Malaysia|Johor Darul Ta'zim
-Matthew Davies|DF|70|Malaysia|Johor Darul Ta'zim
-La'Vere Corbin-Ong|DF|71|Malaysia|Johor Darul Ta'zim
-Dion Cools|DF|73|Malaysia|Cerezo Osaka
-Stuart Wilkin|MF|70|Malaysia|Sabah
-Arif Aiman|FW|76|Malaysia|Johor Darul Ta'zim
-Safawi Rasid|FW|73|Malaysia|Kuala Lumpur City
-Faisal Halim|FW|72|Malaysia|Selangor
-Romel Morales|FW|71|Malaysia|Johor Darul Ta'zim
-Yan Junling|GK|72|China|Shanghai Port
-Jiang Guangtai|DF|73|China|Shanghai Port
-Zhu Chenjie|DF|72|China|Shanghai Shenhua
-Li Lei|DF|70|China|Beijing Guoan
-Wang Shangyuan|MF|71|China|Henan
-Xie Pengfei|MF|71|China|Shanghai Shenhua
-Wei Shihao|FW|73|China|Chengdu Rongcheng
-Wu Lei|FW|75|China|Shanghai Port
-Zhang Yuning|FW|72|China|Beijing Guoan
-Lin Liangming|FW|71|China|Beijing Guoan
-Easah Suliman|DF|71|Pakistan|Sumqayit
-Abdullah Iqbal|DF|69|Pakistan|Mjallby
-Otis Khan|MF|70|Pakistan|Altrincham
-Harun Hamid|MF|68|Pakistan|St Albans City
-Mitul Marma|GK|68|Bangladesh|Bashundhara Kings
-Topu Barman|DF|68|Bangladesh|Bashundhara Kings
-Tariq Kazi|DF|69|Bangladesh|Bashundhara Kings
-Hamza Choudhury|MF|76|Bangladesh|Sheffield United
-Jamal Bhuyan|MF|70|Bangladesh|Brothers Union
-Rakib Hossain|FW|68|Bangladesh|Bashundhara Kings
-Maduka Okoye|GK|77|Nigeria|Udinese
-Ola Aina|DF|80|Nigeria|Nottingham Forest
-William Ekong|DF|77|Nigeria|Al-Kholood
-Semi Ajayi|DF|76|Nigeria|Hull City
-Zaidu Sanusi|DF|76|Nigeria|Porto
-Frank Onyeka|MF|78|Nigeria|Brentford
-Raphael Onyedika|MF|79|Nigeria|Club Brugge
-Samuel Chukwueze|FW|81|Nigeria|Fulham
-Moses Simon|FW|80|Nigeria|Paris FC
-Victor Boniface|FW|82|Nigeria|Werder Bremen
-Tolu Arokodare|FW|79|Nigeria|Wolves
-Paul Onuachu|FW|79|Nigeria|Trabzonspor
-Nathan Tella|MF|78|Nigeria|Leverkusen
-Daniel Anyembe|DF|72|Kenya|Viborg
-Collins Sichenje|DF|71|Kenya|Vojvodina
-Eric Ouma|DF|71|Kenya|Rakow Czestochowa
-Richard Odada|MF|72|Kenya|Dundee United
-Timothy Ouma|MF|71|Kenya|Lech Poznan
-Michael Olunga|FW|77|Kenya|Al-Arabi
-Jonah Ayunga|FW|70|Kenya|St Mirren
-Yared Bayeh|DF|68|Ethiopia|Saint George
-Chernet Gugsa|MF|68|Ethiopia|Bahir Dar Kenema
-Amanuel Gebremichael|FW|68|Ethiopia|Saint George
-Abubeker Nasir|FW|70|Ethiopia|Mamelodi Sundowns
-Yakoub Suleiman|GK|69|Tanzania|Simba
-Dickson Job|DF|70|Tanzania|Young Africans
-Haji Mnoga|DF|69|Tanzania|Salford City
-Novatus Miroshi|MF|72|Tanzania|Goztepe
-Feisal Salum|MF|71|Tanzania|Azam
-Simon Msuva|FW|71|Tanzania|Al-Talaba
-Mbwana Samatta|FW|74|Tanzania|Le Havre
-Clement Mzize|FW|70|Tanzania|Young Africans
-Denis Onyango|GK|76|Uganda|Mamelodi Sundowns
-Jordan Obita|DF|72|Uganda|Hibernian
-Toby Sibbick|DF|71|Uganda|Burton Albion
-Elio Capradossi|DF|71|Uganda|Universitatea Cluj
-Khalid Aucho|MF|71|Uganda|Singida Black Stars
-Bobosi Byaruhanga|MF|70|Uganda|Oakland Roots
-Allan Okello|MF|72|Uganda|Vipers
-Travis Mutyaba|FW|70|Uganda|CS Sfaxien
-Utkir Yusupov|GK|73|Uzbekistan|Navbahor
-Abdukodir Khusanov|DF|82|Uzbekistan|Man City
-Rustam Ashurmatov|DF|73|Uzbekistan|Esteghlal
-Otabek Shukurov|MF|75|Uzbekistan|Al-Fayha
-Abbosbek Fayzullaev|MF|77|Uzbekistan|Basaksehir
-Jaloliddin Masharipov|MF|76|Uzbekistan|Esteghlal
-Eldor Shomurodov|FW|78|Uzbekistan|Basaksehir
-Neblu|GK|71|Angola|1 de Agosto
-David Carmo|DF|76|Angola|Real Oviedo
-Clinton Mata|DF|76|Angola|Lyon
-Fredy Ribeiro|MF|74|Angola|Antalyaspor
-Gelson Dala|FW|76|Angola|Al-Wakrah
-M'Bala Nzola|FW|77|Angola|Pisa
-Ernan Siluane|GK|70|Mozambique|Black Bulls
-Reinildo Mandava|DF|79|Mozambique|Sunderland
-Geny Catamo|FW|78|Mozambique|Sporting CP
-Stanley Ratifo|FW|71|Mozambique|Chemie Leipzig
-Lionel Mpasi|GK|73|DR Congo|Le Havre
-Chancel Mbemba|DF|79|DR Congo|Lille
-Rocky Bushiri|DF|76|DR Congo|Hibernian
-Arthur Masuaku|DF|76|DR Congo|Lens
-Noah Sadiki|MF|78|DR Congo|Sunderland
-Ngal'ayel Mukau|MF|77|DR Congo|Lille
-Cedric Bakambu|FW|78|DR Congo|Real Betis
-Fiston Mayele|FW|77|DR Congo|Pyramids
-Yordan Osorio|DF|74|Venezuela|Parma
-Nahuel Ferraresi|DF|73|Venezuela|Sao Paulo
-Yangel Herrera|MF|78|Venezuela|Real Sociedad
-Jefferson Savarino|MF|79|Venezuela|Botafogo
-Salomon Rondon|FW|77|Venezuela|Real Oviedo
-Josef Martinez|FW|76|Venezuela|San Jose Earthquakes
-Nicholas Hagen|GK|72|Guatemala|Columbus Crew
-Aaron Herrera|DF|73|Guatemala|DC United
-Nathaniel Mendez-Laing|FW|72|Guatemala|MK Dons
-Rubio Rubin|FW|71|Guatemala|Charleston Battery
-Oscar Santis|FW|70|Guatemala|Antigua GFC
-Maung Maung Lwin|MF|69|Myanmar|Lamphun Warriors
-Lwin Moe Aung|MF|68|Myanmar|Rayong
-Chan Vathanaka|FW|69|Cambodia|Boeung Ket
-Sieng Chanthea|FW|68|Cambodia|Boeung Ket
-Berat Djimsiti|DF|79|Albania|Atalanta
-Kristjan Asllani|MF|76|Albania|Torino
-Armando Broja|FW|74|Albania|Burnley
-Iker Alvarez|GK|63|Andorra|Cordoba
-Marc Vales|DF|62|Andorra|UE Santa Coloma
-Albert Rosas|FW|60|Andorra|Atletico Paso
-Henrikh Mkhitaryan|MF|81|Armenia|Inter
-Eduard Spertsyan|MF|78|Armenia|Krasnodar
-Tigran Barseghyan|FW|73|Armenia|Slovan Bratislava
-David Alaba|DF|82|Austria|Real Madrid
-Marcel Sabitzer|MF|82|Austria|Borussia Dortmund
-Marko Arnautovic|FW|77|Austria|Red Star Belgrade
-Bahlul Mustafazade|DF|68|Azerbaijan|Qarabag
-Elvin Cafarquliyev|DF|67|Azerbaijan|Qarabag
-Mahir Emreli|FW|68|Azerbaijan|Kaiserslautern
-Max Ebong|MF|68|Belarus|CSKA Sofia
-Valery Gromyko|MF|67|Belarus|Kairat
-German Barkovsky|FW|66|Belarus|Piast Gliwice
-Anton Nedyalkov|DF|70|Bulgaria|Ludogorets
-Ilia Gruev|MF|75|Bulgaria|Leeds United
-Kiril Despodov|FW|76|Bulgaria|PAOK
-Grigoris Kastanos|MF|71|Cyprus|Salernitana
-Charalampos Charalampous|MF|68|Cyprus|Apollon Limassol
-Pieros Sotiriou|FW|69|Cyprus|APOEL
-Karol Mets|DF|70|Estonia|St Pauli
-Mattias Kait|MF|67|Estonia|Thun
-Rauno Sappinen|FW|66|Estonia|Flora Tallinn
-Odmar Faero|DF|63|Faroe Islands|KI Klaksvik
-Arni Frederiksberg|MF|65|Faroe Islands|KI Klaksvik
-Joan Edmundsson|FW|62|Faroe Islands|B36 Torshavn
-Hakon Valdimarsson|GK|74|Iceland|Brentford
-Albert Gudmundsson|FW|80|Iceland|Fiorentina
-Orri Oskarsson|FW|76|Iceland|Real Sociedad
-Daniel Peretz|GK|72|Israel|Hamburg
-Oscar Gloukh|MF|78|Israel|Ajax
-Manor Solomon|FW|77|Israel|Villarreal
-Nuraly Alip|DF|70|Kazakhstan|Zenit St Petersburg
-Bakhtiyar Zaynutdinov|MF|73|Kazakhstan|Dynamo Moscow
-Abat Aimbetov|FW|69|Kazakhstan|Adana Demirspor
-Amir Rrahmani|DF|81|Kosovo|Napoli
-Edon Zhegrova|FW|79|Kosovo|Juventus
-Vedat Muriqi|FW|78|Kosovo|Mallorca
-Antonijs Cernomordijs|DF|66|Latvia|Riga FC
-Janis Ikaunieks|MF|66|Latvia|Riga FC
-Roberts Uldrikis|FW|67|Latvia|Arminia Bielefeld
-Edgaras Utkus|DF|68|Lithuania|Cercle Brugge
-Gvidas Gineitis|MF|73|Lithuania|Torino
-Armandas Kucys|FW|68|Lithuania|Celje
-Leandro Barreiro|MF|77|Luxembourg|Benfica
-Christopher Martins|MF|72|Luxembourg|Spartak Moscow
-Danel Sinani|FW|72|Luxembourg|St Pauli
-Enrico Pepe|DF|64|Malta|Birkirkara
-Teddy Teuma|MF|69|Malta|Reims
-Joseph Mbong|FW|65|Malta|Hamrun Spartans
-Oleg Reabciuk|DF|68|Moldova|Spartak Moscow
-Vadim Rata|MF|66|Moldova|Arges Pitesti
-Ion Nicolaescu|FW|70|Moldova|Maccabi Tel Aviv
-Adam Marusic|DF|76|Montenegro|Lazio
-Stevan Jovetic|FW|73|Montenegro|Omonia
-Nikola Krstovic|FW|78|Montenegro|Atalanta
-Ezgjan Alioski|DF|72|North Macedonia|Lugano
-Elif Elmas|MF|77|North Macedonia|Napoli
-Bojan Miovski|FW|74|North Macedonia|Rangers
-Radu Dragusin|DF|78|Romania|Tottenham
-Razvan Marin|MF|76|Romania|AEK Athens
-Dennis Man|FW|77|Romania|PSV
-Dante Rossi|DF|59|San Marino|Virtus
-Alessandro Golinucci|MF|60|San Marino|Virtus
-Nicola Nanni|FW|60|San Marino|Torres
-Benjamin Buchel|GK|63|Liechtenstein|Vaduz
-Nicolas Hasler|MF|62|Liechtenstein|Vaduz
-Fabio Luque Notaro|FW|61|Liechtenstein|Vaduz
-Louie Annesley|DF|62|Gibraltar|Dundalk
-Liam Walker|MF|62|Gibraltar|Lincoln Red Imps
-Tjay De Barr|FW|63|Gibraltar|Lincoln Red Imps
-Mohamed Marhoon|MF|72|Bahrain|Al-Kuwait
-Ali Madan|MF|70|Bahrain|Al-Riffa
-Abdulla Yusuf Helal|FW|71|Bahrain|Bohemians 1905
-Chencho Gyeltshen|FW|64|Bhutan|Paro FC
-Tshering Dorji|DF|60|Bhutan|Paro FC
-Namgyel Tshering|MF|59|Bhutan|Transport United
-Faiq Bolkiah|MF|66|Brunei|Ratchaburi
-Hakeme Yazid Said|FW|61|Brunei|DPMM FC
-Nur Ikhwan Othman|DF|58|Brunei|DPMM FC
-Chen Ting-yang|DF|64|Chinese Taipei|Taichung Futuro
-Wu Chun-ching|MF|65|Chinese Taipei|Taipower
-Yu Yao-hsing|GK|62|Chinese Taipei|Taichung Futuro
-Matthew Orr|FW|68|Hong Kong|Shenzhen Peng City
-Everton Camargo|FW|70|Hong Kong|Lee Man
-Yapp Hung Fai|GK|68|Hong Kong|Eastern
-Musa Al-Taamari|FW|78|Jordan|Rennes
-Yazan Al-Naimat|FW|74|Jordan|Al-Arabi
-Ali Olwan|FW|73|Jordan|Al-Karma
-Mohammad Daham|FW|70|Kuwait|Al-Kuwait
-Ahmad Al-Dhefiri|MF|68|Kuwait|Al-Arabi
-Bader Al-Mutawa|FW|66|Kuwait|Al-Qadsia
-Joel Kojo|FW|71|Kyrgyzstan|Neftchi Fergana
-Valery Kichin|DF|69|Kyrgyzstan|Bars Issyk-Kul
-Kimi Merk|MF|68|Kyrgyzstan|Pakhtakor Tashkent
-Bounphachan Bounkong|FW|65|Laos|Young Elephants
-Soukaphone Vongchiengkham|MF|64|Laos|Young Elephants
-Chanthaphone Waenvongsoth|DF|60|Laos|Ezra FC
-Hassan Maatouk|FW|72|Lebanon|Nejmeh
-Mohamad Haidar|MF|68|Lebanon|Nejmeh
-Daniel Lajud|FW|67|Lebanon|Atlante
-Ali Ashfaq|FW|68|Maldives|Super United
-Hamza Mohamed|MF|64|Maldives|Maziya
-Mohamed Irufaan|DF|61|Maldives|Maziya
-Norjmoogiin Tsedenbal|MF|63|Mongolia|Ulaanbaatar FC
-Ganbayar Ganbold|FW|62|Mongolia|Ulaanbaatar FC
-Enkhbileg Purevdorj|GK|60|Mongolia|Khovd FC
-Kiran Chemjong|GK|66|Nepal|Paro FC
-Anjan Bista|FW|65|Nepal|Church Boys United
-Rohit Chand|DF|64|Nepal|Persik Kediri
-Han Kwang-song|FW|70|North Korea|April 25
-Choe Ju-song|MF|68|North Korea|April 25
-Pak Kwang-ryong|FW|67|North Korea|April 25
-Issam Al-Sabhi|FW|72|Oman|Al-Nahda
-Salah Al-Yahyaei|MF|73|Oman|Al-Seeb
-Ibrahim Al-Mukhaini|GK|70|Oman|Al-Nahda
-Oday Dabbagh|FW|74|Palestine|Zamalek
-Wessam Abou Ali|FW|76|Palestine|Columbus Crew
-Tamer Seyam|MF|71|Palestine|Al-Rayyan
-Ikhsan Fandi|FW|69|Singapore|BG Pathum United
-Safuwan Baharudin|DF|68|Singapore|Selangor
-Song Ui-yong|MF|70|Singapore|Persebaya Surabaya
-Dillon De Silva|MF|64|Sri Lanka|Wealdstone
-Sam Durrant|FW|62|Sri Lanka|Dundalk
-Asikur Rahuman|DF|60|Sri Lanka|Colombo FC
-Omar Khribin|FW|76|Syria|Al-Wahda
-Pablo Sabbag|FW|73|Syria|Suwon FC
-Aiham Ousou|DF|71|Syria|Charleroi
-Parvizdzhon Umarbayev|MF|71|Tajikistan|CSKA Sofia
-Amadoni Kamolov|MF|69|Tajikistan|Gol Gohar
-Rustam Yatimov|GK|70|Tajikistan|Rostov
-Gali Freitas|FW|66|Timor-Leste|Persebaya Surabaya
-Jhon Frith|DF|62|Timor-Leste|ISI Dangkor Senchey
-Mouzinho Barreto|FW|61|Timor-Leste|Angkor Tiger
-Arslanmyrat Amanov|MF|66|Turkmenistan|Arkadag
-Altymyrat Annadurdyyev|FW|67|Turkmenistan|Arkadag
-Didar Durdyyev|FW|65|Turkmenistan|Arkadag
-Fabio Lima|FW|78|UAE|Al Wasl
-Caio Canedo|FW|75|UAE|Al Wasl
-Yahya Al-Ghassani|MF|74|UAE|Shabab Al Ahli
-Abdulwasea Al-Matari|MF|68|Yemen|Al-Nahda
-Ahmed Al-Sarori|MF|66|Yemen|Al-Shorta
-Omar Al-Dahi|MF|65|Yemen|Al-Nahda
-Zohib Islam Amiri|DF|65|Afghanistan|Mumbai City
-Faysal Shayesteh|MF|66|Afghanistan|Persikabo 1973
-Omid Popalzay|MF|67|Afghanistan|Bodrumspor
-Jason Cunliffe|MF|63|Guam|Rovers FC
-Alexander Lee|MF|62|Guam|Guam Shipyard
-Shane Malcolm|FW|64|Guam|Colorado Springs Switchbacks
-Leong Ka Hang|MF|62|Macau|Chao Pak Kei
-Chan Man|FW|60|Macau|Chao Pak Kei
-Filipe Duarte|DF|61|Macau|Benfica Macau
-Steve Mounie|FW|76|Benin|Augsburg
-Olivier Verdon|DF|74|Benin|Ludogorets Razgrad
-Junior Olaitan|MF|71|Benin|Troyes
-Tumisang Orebonye|FW|68|Botswana|Wydad Casablanca
-Kabelo Seakanyeng|FW|67|Botswana|Maghreb Fes
-Thatayaone Ditlhokwe|DF|68|Botswana|Al-Ittihad Tripoli
-Logan Costa|DF|78|Cape Verde|Villarreal
-Ryan Mendes|FW|74|Cape Verde|Kocaelispor
-Jovane Cabral|FW|73|Cape Verde|Estrela Amadora
-Geoffrey Kondogbia|MF|78|Central African Republic|Marseille
-Louis Mafouta|FW|72|Central African Republic|Guingamp
-Hugo Gambor|DF|70|Central African Republic|Gent
-Marius Mouandilmadji|FW|74|Chad|Samsunspor
-Mahamat Thiam|DF|66|Chad|Yverdon Sport
-Djawal Kaiba|MF|65|Chad|FC Wil
-Myziane Maolida|FW|76|Comoros|Al-Kholood
-Faiz Selemani|FW|74|Comoros|Qatar SC
-Youssouf M'Changama|MF|71|Comoros|Al-Batin
-Antoine Makoumbou|MF|74|Congo|Cagliari
-Silvere Ganvoula|FW|72|Congo|Al-Fayha
-Dylan Bahamboula|MF|70|Congo|Livingston
-Gabriel Dadzie|FW|62|Djibouti|Al-Tersana
-Warsama Hassan|MF|61|Djibouti|Akademija Pandev
-Mouad Hassan|FW|60|Djibouti|Kozakken Boys
-Emilio Nsue|FW|72|Equatorial Guinea|Intercity
-Iban Salvador|FW|71|Equatorial Guinea|Wisla Plock
-Carlos Akapo|DF|70|Equatorial Guinea|San Jose Earthquakes
-Ali Sulieman|FW|68|Eritrea|Al-Masry
-Tesfaldet Tekie|MF|69|Eritrea|Hammarby
-Nahom Netabay|MF|65|Eritrea|Degerfors
-Justice Figuareido|FW|66|Eswatini|Chippa United
-Philani Mkhontfo|MF|62|Eswatini|Manzini Sea Birds
-Sabelo Ndzinisa|FW|63|Eswatini|Green Mamba
-Yankuba Minteh|FW|80|Gambia|Brighton
-Musa Barrow|FW|77|Gambia|Al-Taawoun
-Ebrima Darboe|MF|71|Gambia|Frosinone
-Beto|FW|78|Guinea-Bissau|Everton
-Mama Balde|FW|74|Guinea-Bissau|Brest
-Alfa Semedo|MF|71|Guinea-Bissau|Neftchi Baku
-Sekhoane Moerane|GK|66|Lesotho|Orbit College
-Thabo Makhele|DF|65|Lesotho|Siwelele
-Lehlohonolo Fothoane|MF|64|Lesotho|Township Rollers
-Moatasem Al-Musrati|MF|76|Libya|Besiktas
-Hamdou Elhouni|MF|73|Libya|Wydad Casablanca
-Ahmed Ekrawa|FW|68|Libya|Al-Ahli Tripoli
-Rayan Raveloson|MF|74|Madagascar|Auxerre
-Loic Lapoussin|MF|72|Madagascar|Union Saint-Gilloise
-Carolus Andriamatsinoro|FW|68|Madagascar|Al-Adalah
-Gabadinho Mhango|FW|68|Malawi|Marumo Gallants
-Richard Mbulu|FW|65|Malawi|Baroka
-Lloyd Aaron|MF|64|Malawi|Mafra
-Aboubakar Kamara|FW|73|Mauritania|Al-Jazira
-Abdallahi Mahmoud|MF|70|Mauritania|Bellinzona
-Hemeya Tanjy|FW|68|Mauritania|Al-Ittihad Tripoli
-Lindsay Rose|DF|70|Mauritius|Aris Thessaloniki
-Dylan Collard|DF|66|Mauritius|Lusitania Lourosa
-Gabriel Caliste|MF|63|Mauritius|West Ham United U21
-Peter Shalulile|FW|74|Namibia|Mamelodi Sundowns
-Deon Hotto|MF|72|Namibia|Orlando Pirates
-Ryan Nyambe|DF|70|Namibia|Derby County
-Daniel Sosah|FW|70|Niger|Kryvbas Kryvyi Rih
-Youssouf Oumarou|MF|68|Niger|Rodez
-Ousseini Badamassi|MF|67|Niger|TP Mazembe
-Hakim Sahabo|MF|69|Rwanda|Beerschot
-Jojea Kwizera|MF|67|Rwanda|Rhode Island FC
-Innocent Nshuti|FW|65|Rwanda|Sabail
-Ronaldo Lumungo|FW|67|Sao Tome and Principe|Pacos Ferreira
-Luis Leal|FW|65|Sao Tome and Principe|Tacna Heroica
-Pedro Mateus|GK|64|Sao Tome and Principe|Feirense
-Augustus Kargbo|FW|72|Sierra Leone|Blackburn Rovers
-Mustapha Bundu|FW|72|Sierra Leone|Hannover 96
-Juma Bah|DF|71|Sierra Leone|Nice
-Mohamed Omar|MF|66|Somalia|Indy Eleven
-Abdi Sharif|MF|63|Somalia|Connah's Quay Nomads
-Zakaria Hassan|FW|62|Somalia|Dove Athletic
-Tito Okello|FW|66|South Sudan|Al-Sadaqa
-Majak Mawith|GK|62|South Sudan|Jamus
-Yuel Kuach|FW|63|South Sudan|Al-Morooj
-Mohamed Abdelrahman|FW|71|Sudan|Al-Hilal Omdurman
-Bakhit Khamis|DF|67|Sudan|Al-Ahli Tripoli
-Abo Eisa|FW|68|Sudan|Chonburi
-Thierry Gale|FW|70|Barbados|Bolton Wanderers
-Hallam Hope|FW|65|Barbados|Morecambe
-Ricardio Morris|DF|60|Barbados|Weymouth Wales
-Luis Paradela|FW|70|Cuba|Deportivo Saprissa
-Raiko Arozarena|GK|68|Cuba|Las Vegas Lights
-Karel Espino|MF|66|Cuba|Comunicaciones
-Armando Obispo|DF|78|Curacao|PSV Eindhoven
-Tahith Chong|MF|76|Curacao|Sheffield United
-Eloy Room|GK|74|Curacao|Cercle Brugge
-Junior Firpo|DF|78|Dominican Republic|Real Betis
-Pablo Rosario|MF|77|Dominican Republic|FC Porto
-Mariano Diaz|FW|76|Dominican Republic|Deportivo Alaves
-Nathan Ordaz|FW|71|El Salvador|Los Angeles FC
-Mario Gonzalez|GK|70|El Salvador|AD San Carlos
-Brayan Gil|FW|69|El Salvador|Baltika Kaliningrad
-Jean-Ricner Bellegarde|MF|79|Haiti|Wolverhampton Wanderers
-Frantzdy Pierrot|FW|76|Haiti|AEK Athens
-Danley Jean Jacques|MF|74|Haiti|Philadelphia Union
-Luis Palma|FW|76|Honduras|Lech Poznan
-Kervin Arriaga|MF|75|Honduras|Levante UD
-Andy Najar|DF|73|Honduras|Nashville SC
-Michael Murillo|DF|79|Panama|Besiktas
-Adalberto Carrasquilla|MF|78|Panama|Pumas UNAM
-Ismael Diaz|FW|76|Panama|Club Leon
-Harry Panayiotou|FW|64|Saint Kitts and Nevis|Aldershot Town
-Jordan Bowery|DF|63|Saint Kitts and Nevis|Mansfield Town
-Julani Archibald|GK|62|Saint Kitts and Nevis|Valletta FC
-Joel Piroe|FW|80|Suriname|Leeds United
-Sheraldo Becker|FW|77|Suriname|CA Osasuna
-Gyrano Kerk|FW|76|Suriname|Royal Antwerp
-Roy Krishna|FW|72|Fiji|Odisha FC
-Setareki Hughes|MF|63|Fiji|Rewa FC
-Scott Wara|DF|62|Fiji|Stalybridge Celtic
-Jaushua Sotirio|FW|68|New Caledonia|Sydney FC
-Lues Waya|FW|64|New Caledonia|AS Magenta
-Georges Gope-Fenepej|FW|63|New Caledonia|AS Magenta
-Tommy Semmy|FW|66|Papua New Guinea|Melbourne Knights
-Alwin Komolong|DF|62|Papua New Guinea|Lae City
-Raymond Gunemba|FW|61|Papua New Guinea|Lae City
-Michael Tumua Leo|FW|60|Samoa|Lupe o le Soaga
-Dilo Tumua|MF|56|Samoa|Vaipuna SC
-Va'a Taualai|DF|55|Samoa|Lupe o le Soaga
-Raphael Lea'i|FW|67|Solomon Islands|Wollongong Wolves
-Micah Lea'alafa|FW|64|Solomon Islands|Port Moresby Vipers
-Atkin Kaua|MF|61|Solomon Islands|Malaita Kingz
-Teaonui Tehau|FW|66|Tahiti|AS Venus
-Alvin Tehau|MF|63|Tahiti|AS Dragon
-Tauhiti Keck|FW|62|Tahiti|AS Pirae
-Hemaloto Polovili|MF|55|Tonga|Veitongo FC
-David Fifita|DF|54|Tonga|Veitongo FC
-Fineasi Palei|GK|53|Tonga|Veitongo FC
-Brian Kaltak|DF|70|Vanuatu|Perth Glory
-Bong Kalo|MF|62|Vanuatu|ABM Galaxy
-John Wohale|FW|60|Vanuatu|Ifira Black Bird
+const CURRENT=`Thibaut Courtois|GK|89|Belgium|Real Madrid
+Alisson Becker|GK|88|Brazil|Liverpool
+Gianluigi Donnarumma|GK|86|Italy|Man City
+Marc-Andre ter Stegen|GK|86|Germany|Barcelona
+Ederson|GK|85|Brazil|Fenerbahce
+Manuel Neuer|GK|84|Germany|Bayern
+Jan Oblak|GK|86|Slovenia|Atletico Madrid
+David Raya|GK|84|Spain|Arsenal
+Emiliano Martinez|GK|85|Argentina|Aston Villa
+Mike Maignan|GK|85|France|AC Milan
+Yann Sommer|GK|83|Switzerland|Inter
+Gregor Kobel|GK|84|Switzerland|Dortmund
+Andre Onana|GK|80|Cameroon|Trabzonspor
+Jordan Pickford|GK|82|England|Everton
+Nick Pope|GK|80|England|Newcastle
+Robert Sanchez|GK|78|Spain|Chelsea
+Guglielmo Vicario|GK|80|Italy|Tottenham
+Giorgi Mamardashvili|GK|82|Georgia|Liverpool
+Diogo Costa|GK|84|Portugal|Porto
+Anatoliy Trubin|GK|80|Ukraine|Benfica
+Wojciech Szczesny|GK|81|Poland|Barcelona
+Kasper Schmeichel|GK|79|Denmark|Celtic
+Keylor Navas|GK|80|Costa Rica|Pumas
+Guillermo Ochoa|GK|78|Mexico|AEL Limassol
+Andre Blake|GK|74|Jamaica|Philadelphia Union
+Matt Turner|GK|76|USA|New England
+Yassine Bounou|GK|83|Morocco|Al-Hilal
+Edouard Mendy|GK|81|Senegal|Al-Ahli
+Mathew Ryan|GK|76|Australia|Levante
+Zion Suzuki|GK|78|Japan|Parma
+Unai Simon|GK|82|Spain|Athletic Club
+Lucas Chevalier|GK|82|France|PSG
+Dominik Livakovic|GK|80|Croatia|Girona
+Andriy Lunin|GK|80|Ukraine|Real Madrid
+Mert Gunok|GK|79|Turkey|Besiktas
+Altay Bayindir|GK|76|Turkey|Man United
+Caoimhin Kelleher|GK|80|Ireland|Brentford
+Gavin Bazunu|GK|74|Ireland|Southampton
+Mads Hermansen|GK|78|Denmark|West Ham
+Robin Olsen|GK|76|Sweden|Malmo
+Viktor Johansson|GK|78|Sweden|Stoke
+Orjan Nyland|GK|76|Norway|Sevilla
+Lukas Hradecky|GK|81|Finland|Monaco
+Joe Gauci|GK|71|Australia|Port Vale
+Max Crocombe|GK|71|New Zealand|Millwall
+Alex Paulsen|GK|73|New Zealand|Lechia Gdansk
+Keisuke Osako|GK|74|Japan|Sanfrecce
+Kim Seung-gyu|GK|76|South Korea|FC Tokyo
+Jo Hyeon-woo|GK|77|South Korea|Ulsan
+Stanley Nwabali|GK|74|Nigeria|Chippa United
+Ronwen Williams|GK|78|South Africa|Mamelodi Sundowns
+Yahia Fofana|GK|78|Ivory Coast|Rizespor
+Zack Steffen|GK|76|USA|Colorado
+Dayne St. Clair|GK|76|Canada|Inter Miami
+Maxime Crepeau|GK|75|Canada|Orlando City
+Luis Malagon|GK|79|Mexico|America
+Patrick Sequeira|GK|74|Costa Rica|Casa Pia
+Sergio Rochet|GK|78|Uruguay|Internacional
+Fernando Muslera|GK|78|Uruguay|Estudiantes
+Brayan Cortes|GK|76|Chile|Penarol
+Pedro Gallese|GK|78|Peru|Orlando City
+Rafael Romo|GK|75|Venezuela|Universidad Catolica
+Hernan Galindez|GK|76|Ecuador|Huracan
+Carlos Lampe|GK|74|Bolivia|Bolivar
+Roberto Fernandez|GK|76|Paraguay|Cerro Porteno
+Franco Armani|GK|80|Argentina|River Plate
+Walter Benitez|GK|80|Argentina|Crystal Palace
+Bento|GK|80|Brazil|Al-Nassr
+Hugo Souza|GK|79|Brazil|Corinthians
+John Victor|GK|79|Brazil|Nottingham Forest
+Stefan Ortega|GK|79|Germany|Man City
+James Trafford|GK|78|England|Man City
+Dean Henderson|GK|80|England|Crystal Palace
+Aaron Ramsdale|GK|78|England|Newcastle
+Rui Patricio|GK|78|Portugal|Al-Ain
+Lukasz Fabianski|GK|76|Poland|West Ham
+Virgil van Dijk|DF|89|Netherlands|Liverpool
+William Saliba|DF|85|France|Arsenal
+Gabriel Magalhaes|DF|85|Brazil|Arsenal
+Ruben Dias|DF|86|Portugal|Man City
+Josko Gvardiol|DF|84|Croatia|Man City
+Antonio Rudiger|DF|84|Germany|Real Madrid
+Eder Militao|DF|84|Brazil|Real Madrid
+Trent Alexander-Arnold|DF|85|England|Real Madrid
+Achraf Hakimi|DF|86|Morocco|PSG
+Nuno Mendes|DF|85|Portugal|PSG
+Marquinhos|DF|84|Brazil|PSG
+Alessandro Bastoni|DF|84|Italy|Inter
+Federico Dimarco|DF|82|Italy|Inter
+Denzel Dumfries|DF|82|Netherlands|Inter
+Dayot Upamecano|DF|83|France|Bayern
+Alphonso Davies|DF|84|Canada|Bayern
+Kim Min-jae|DF|83|South Korea|Bayern
+Jonathan Tah|DF|81|Germany|Bayern
+Ibrahima Konate|DF|83|France|Liverpool
+Andy Robertson|DF|82|Scotland|Liverpool
+Jeremie Frimpong|DF|81|Netherlands|Liverpool
+Milos Kerkez|DF|78|Hungary|Liverpool
+Cristian Romero|DF|83|Argentina|Tottenham
+Micky van de Ven|DF|81|Netherlands|Tottenham
+Pedro Porro|DF|80|Spain|Tottenham
+Destiny Udogie|DF|78|Italy|Tottenham
+Reece James|DF|81|England|Chelsea
+Marc Cucurella|DF|81|Spain|Chelsea
+Wesley Fofana|DF|78|France|Chelsea
+Levi Colwill|DF|79|England|Chelsea
+John Stones|DF|83|England|Man City
+Nathan Ake|DF|79|Netherlands|Man City
+Rico Lewis|DF|76|England|Man City
+Lisandro Martinez|DF|80|Argentina|Man United
+Harry Maguire|DF|78|England|Man United
+Matthijs de Ligt|DF|80|Netherlands|Man United
+Leny Yoro|DF|77|France|Man United
+Noussair Mazraoui|DF|79|Morocco|Man United
+Luke Shaw|DF|76|England|Man United
+Kieran Trippier|DF|79|England|Newcastle
+Sven Botman|DF|79|Netherlands|Newcastle
+Fabian Schar|DF|79|Switzerland|Newcastle
+Lewis Hall|DF|77|England|Newcastle
+Tino Livramento|DF|78|England|Newcastle
+Ezri Konsa|DF|80|England|Aston Villa
+Pau Torres|DF|79|Spain|Aston Villa
+Lucas Digne|DF|78|France|Aston Villa
+Matty Cash|DF|77|Poland|Aston Villa
+Jules Kounde|DF|84|France|Barcelona
+Ronald Araujo|DF|82|Uruguay|Barcelona
+Pau Cubarsi|DF|80|Spain|Barcelona
+Alejandro Balde|DF|79|Spain|Barcelona
+Dani Carvajal|DF|84|Spain|Real Madrid
+Ferland Mendy|DF|79|France|Real Madrid
+Dean Huijsen|DF|79|Spain|Real Madrid
+Jose Maria Gimenez|DF|81|Uruguay|Atletico Madrid
+Robin Le Normand|DF|80|Spain|Atletico Madrid
+David Hancko|DF|79|Slovakia|Atletico Madrid
+Theo Hernandez|DF|84|France|Al-Hilal
+Fikayo Tomori|DF|79|England|AC Milan
+Strahinja Pavlovic|DF|78|Serbia|AC Milan
+Pervis Estupinan|DF|79|Ecuador|AC Milan
+Antonio Silva|DF|79|Portugal|Benfica
+Nicolas Otamendi|DF|78|Argentina|Benfica
+Ousmane Diomande|DF|78|Ivory Coast|Sporting CP
+Goncalo Inacio|DF|79|Portugal|Sporting CP
+Hiroki Ito|DF|77|Japan|Bayern
+Ko Itakura|DF|76|Japan|Ajax
+Alistair Johnston|DF|75|Canada|Celtic
+Cameron Carter-Vickers|DF|75|USA|Celtic
+Antonee Robinson|DF|78|USA|Fulham
+Edson Alvarez|DF|78|Mexico|Fenerbahce
+Piero Hincapie|DF|80|Ecuador|Arsenal
+Willian Pacho|DF|83|Ecuador|PSG
+Bremer|DF|82|Brazil|Juventus
+Kalidou Koulibaly|DF|80|Senegal|Al-Hilal
+Edmond Tapsoba|DF|80|Burkina Faso|Leverkusen
+Evan Ndicka|DF|79|Ivory Coast|Roma
+Rayan Ait-Nouri|DF|79|Algeria|Man City
+Harry Souttar|DF|73|Australia|Leicester
+Liberato Cacace|DF|73|New Zealand|Wrexham
+Trent Sainsbury|DF|73|Australia|Central Coast
+Richie Laryea|DF|74|Canada|Toronto FC
+Kieran Tierney|DF|78|Scotland|Celtic
+Aaron Hickey|DF|76|Scotland|Brentford
+Kyle Walker|DF|81|England|Burnley
+Alejandro Grimaldo|DF|83|Spain|Leverkusen
+Ben White|DF|80|England|Arsenal
+Jurrien Timber|DF|81|Netherlands|Arsenal
+Riccardo Calafiori|DF|80|Italy|Arsenal
+Malo Gusto|DF|78|France|Chelsea
+Trevoh Chalobah|DF|78|England|Chelsea
+Dan Burn|DF|77|England|Newcastle
+Malick Thiaw|DF|79|Germany|Newcastle
+Murillo|DF|80|Brazil|Nottingham Forest
+Nikola Milenkovic|DF|79|Serbia|Nottingham Forest
+Marc Guehi|DF|81|England|Crystal Palace
+Maxence Lacroix|DF|79|France|Crystal Palace
+Daniel Munoz|DF|79|Colombia|Crystal Palace
+Jarrad Branthwaite|DF|79|England|Everton
+James Tarkowski|DF|78|England|Everton
+Vitalii Mykolenko|DF|76|Ukraine|Everton
+Nathan Collins|DF|77|Ireland|Brentford
+Sepp van den Berg|DF|77|Netherlands|Brentford
+Joachim Andersen|DF|78|Denmark|Fulham
+Calvin Bassey|DF|78|Nigeria|Fulham
+Kenny Tete|DF|76|Netherlands|Fulham
+Lewis Dunk|DF|77|England|Brighton
+Jan Paul van Hecke|DF|78|Netherlands|Brighton
+Ferdi Kadioglu|DF|78|Turkey|Brighton
+Max Kilman|DF|77|England|West Ham
+Aaron Wan-Bissaka|DF|77|England|West Ham
+Ladislav Krejci|DF|76|Czechia|Wolves
+Emmanuel Agbadou|DF|76|Ivory Coast|Wolves
+Joe Rodon|DF|75|Wales|Leeds
+Ethan Ampadu|DF|75|Wales|Leeds
+Pascal Struijk|DF|74|Netherlands|Leeds
+Jayden Bogle|DF|74|England|Leeds
+Hjalmar Ekdal|DF|74|Sweden|Burnley
+Axel Tuanzebe|DF|74|DR Congo|Burnley
+Anel Ahmedhodzic|DF|74|Bosnia|Sheffield United
+Alfie Gilchrist|DF|73|England|West Brom
+Callum Styles|DF|72|Hungary|West Brom
+Luke Woolfenden|DF|72|England|Coventry
+Bobby Thomas|DF|72|England|Coventry
+Milan van Ewijk|DF|73|Netherlands|Coventry
+Ben Cabango|DF|72|Wales|Swansea
+Harry Darling|DF|72|England|Norwich
+Shane Duffy|DF|71|Ireland|Norwich
+Ciaron Brown|DF|71|Northern Ireland|Oxford
+Michal Helik|DF|71|Poland|Oxford
+Sean McLoughlin|DF|71|Ireland|Blackburn
+Dominic Hyam|DF|72|Scotland|Wrexham
+Max Cleworth|DF|71|Wales|Wrexham
+Callum Doyle|DF|72|England|Wrexham
+Eoghan O'Connell|DF|70|Ireland|Wrexham
+Tommy Smith|DF|70|New Zealand|Middlesbrough
+Dael Fry|DF|73|England|Middlesbrough
+Luke Ayling|DF|72|England|Middlesbrough
+Darragh Lenihan|DF|72|Ireland|Middlesbrough
+Rodri|MF|90|Spain|Man City
+Jude Bellingham|MF|89|England|Real Madrid
+Federico Valverde|MF|86|Uruguay|Real Madrid
+Aurelien Tchouameni|MF|83|France|Real Madrid
+Arda Guler|MF|82|Turkey|Real Madrid
+Pedri|MF|86|Spain|Barcelona
+Frenkie de Jong|MF|84|Netherlands|Barcelona
+Dani Olmo|MF|83|Spain|Barcelona
+Vitinha|MF|86|Portugal|PSG
+Joao Neves|MF|83|Portugal|PSG
+Fabian Ruiz|MF|83|Spain|PSG
+Declan Rice|MF|85|England|Arsenal
+Martin Odegaard|MF|86|Norway|Arsenal
+Martin Zubimendi|MF|83|Spain|Arsenal
+Eberechi Eze|MF|82|England|Arsenal
+Alexis Mac Allister|MF|85|Argentina|Liverpool
+Dominik Szoboszlai|MF|84|Hungary|Liverpool
+Ryan Gravenberch|MF|83|Netherlands|Liverpool
+Florian Wirtz|MF|88|Germany|Liverpool
+Bruno Fernandes|MF|84|Portugal|Man United
+Casemiro|MF|82|Brazil|Man United
+Bernardo Silva|MF|85|Portugal|Man City
+Phil Foden|MF|85|England|Man City
+Tijjani Reijnders|MF|83|Netherlands|Man City
+Cole Palmer|MF|86|England|Chelsea
+Enzo Fernandez|MF|82|Argentina|Chelsea
+Moises Caicedo|MF|83|Ecuador|Chelsea
+James Maddison|MF|82|England|Tottenham
+Dejan Kulusevski|MF|81|Sweden|Tottenham
+Bruno Guimaraes|MF|83|Brazil|Newcastle
+Sandro Tonali|MF|83|Italy|Newcastle
+Youri Tielemans|MF|81|Belgium|Aston Villa
+John McGinn|MF|80|Scotland|Aston Villa
+Morgan Rogers|MF|80|England|Aston Villa
+Jamal Musiala|MF|88|Germany|Bayern
+Joshua Kimmich|MF|86|Germany|Bayern
+Nicolo Barella|MF|85|Italy|Inter
+Hakan Calhanoglu|MF|83|Turkey|Inter
+Luka Modric|MF|82|Croatia|AC Milan
+Kevin De Bruyne|MF|85|Belgium|Napoli
+Scott McTominay|MF|82|Scotland|Napoli
+Stanislav Lobotka|MF|80|Slovakia|Napoli
+Andre-Frank Zambo Anguissa|MF|79|Cameroon|Napoli
+Khephren Thuram|MF|79|France|Juventus
+Charles De Ketelaere|MF|80|Belgium|Atalanta
+Manu Kone|MF|79|France|Roma
+Sofyan Amrabat|MF|76|Morocco|Real Betis
+Ismael Saibari|MF|78|Morocco|PSV
+Thomas Partey|MF|78|Ghana|Villarreal
+Mohammed Kudus|MF|81|Ghana|Tottenham
+Idrissa Gueye|MF|77|Senegal|Everton
+Wilfred Ndidi|MF|76|Nigeria|Besiktas
+Alex Iwobi|MF|77|Nigeria|Fulham
+Yves Bissouma|MF|76|Mali|Tottenham
+Takefusa Kubo|MF|80|Japan|Real Sociedad
+Kaoru Mitoma|MF|81|Japan|Brighton
+Lee Kang-in|MF|78|South Korea|PSG
+Christian Pulisic|MF|83|USA|AC Milan
+Weston McKennie|MF|77|USA|Juventus
+Tyler Adams|MF|76|USA|Bournemouth
+Stephen Eustaquio|MF|74|Canada|Porto
+Hirving Lozano|MF|76|Mexico|San Diego FC
+Richard Rios|MF|77|Colombia|Benfica
+Kendry Paez|MF|74|Ecuador|Strasbourg
+Rodrigo De Paul|MF|80|Argentina|Inter Miami
+Leandro Paredes|MF|78|Argentina|Boca Juniors
+Giorgian De Arrascaeta|MF|80|Uruguay|Flamengo
+Lucas Torreira|MF|77|Uruguay|Galatasaray
+Arturo Vidal|MF|74|Chile|Colo-Colo
+Miguel Almiron|MF|76|Paraguay|Atlanta United
+Julio Enciso|MF|76|Paraguay|Strasbourg
+Ritsu Doan|MF|77|Japan|Frankfurt
+Jackson Irvine|MF|74|Australia|St Pauli
+Salem Al-Dawsari|MF|79|Saudi Arabia|Al-Hilal
+Sergej Milinkovic-Savic|MF|80|Serbia|Al-Hilal
+Ruben Neves|MF|80|Portugal|Al-Hilal
+N'Golo Kante|MF|80|France|Al-Ittihad
+Riyad Mahrez|MF|80|Algeria|Al-Ahli
+Franck Kessie|MF|79|Ivory Coast|Al-Ahli
+Ilkay Gundogan|MF|83|Germany|Galatasaray
+Mikel Merino|MF|81|Spain|Arsenal
+Noni Madueke|FW|80|England|Arsenal
+Callum McGregor|MF|78|Scotland|Celtic
+Reo Hatate|MF|75|Japan|Celtic
+Arne Engels|MF|74|Belgium|Celtic
+Nicolas Raskin|MF|75|Belgium|Rangers
+Connor Barron|MF|72|Scotland|Rangers
+Mohamed Diomande|MF|73|Ivory Coast|Rangers
+Lyall Cameron|MF|71|Scotland|Rangers
+Lennon Miller|MF|73|Scotland|Udinese
+David Watson|MF|71|Scotland|Kilmarnock
+Cammy Devlin|MF|72|Australia|Hearts
+Beni Baningime|MF|71|DR Congo|Hearts
+Ajdin Hrustic|MF|73|Australia|Salernitana
+Riley McGree|MF|73|Australia|Middlesbrough
+Aiden O'Neill|MF|72|Australia|New York City
+Keanu Baccus|MF|71|Australia|Mansfield
+Marko Stamenic|MF|71|New Zealand|Swansea
+Joe Bell|MF|71|New Zealand|Viking
+Matthew Garbett|MF|70|New Zealand|Peterborough
+Sarpreet Singh|MF|70|New Zealand|TSC Backa Topola
+Elijah Just|MF|70|New Zealand|Motherwell
+Callum McCowatt|MF|70|New Zealand|Silkeborg
+Kylian Mbappe|FW|93|France|Real Madrid
+Vinicius Junior|FW|89|Brazil|Real Madrid
+Rodrygo|FW|83|Brazil|Real Madrid
+Lamine Yamal|FW|90|Spain|Barcelona
+Raphinha|FW|88|Brazil|Barcelona
+Robert Lewandowski|FW|85|Poland|Barcelona
+Marcus Rashford|FW|82|England|Barcelona
+Ousmane Dembele|FW|88|France|PSG
+Khvicha Kvaratskhelia|FW|86|Georgia|PSG
+Desire Doue|FW|83|France|PSG
+Erling Haaland|FW|93|Norway|Man City
+Omar Marmoush|FW|81|Egypt|Man City
+Jeremy Doku|FW|80|Belgium|Man City
+Bukayo Saka|FW|86|England|Arsenal
+Viktor Gyokeres|FW|84|Sweden|Arsenal
+Gabriel Martinelli|FW|80|Brazil|Arsenal
+Mohamed Salah|FW|90|Egypt|Liverpool
+Alexander Isak|FW|88|Sweden|Liverpool
+Hugo Ekitike|FW|81|France|Liverpool
+Cody Gakpo|FW|81|Netherlands|Liverpool
+Joao Pedro|FW|81|Brazil|Chelsea
+Pedro Neto|FW|79|Portugal|Chelsea
+Estevao|FW|80|Brazil|Chelsea
+Alejandro Garnacho|FW|78|Argentina|Chelsea
+Son Heung-min|FW|83|South Korea|LAFC
+Richarlison|FW|77|Brazil|Tottenham
+Dominic Solanke|FW|79|England|Tottenham
+Anthony Gordon|FW|81|England|Newcastle
+Nick Woltemade|FW|80|Germany|Newcastle
+Yoane Wissa|FW|78|DR Congo|Newcastle
+Ollie Watkins|FW|82|England|Aston Villa
+Matheus Cunha|FW|81|Brazil|Man United
+Bryan Mbeumo|FW|82|Cameroon|Man United
+Benjamin Sesko|FW|79|Slovenia|Man United
+Amad Diallo|FW|79|Ivory Coast|Man United
+Harry Kane|FW|90|England|Bayern
+Luis Diaz|FW|84|Colombia|Bayern
+Michael Olise|FW|84|France|Bayern
+Serge Gnabry|FW|79|Germany|Bayern
+Lautaro Martinez|FW|88|Argentina|Inter
+Marcus Thuram|FW|83|France|Inter
+Rafael Leao|FW|83|Portugal|AC Milan
+Christopher Nkunku|FW|79|France|AC Milan
+Santiago Gimenez|FW|78|Mexico|AC Milan
+Victor Osimhen|FW|88|Nigeria|Galatasaray
+Mauro Icardi|FW|79|Argentina|Galatasaray
+Leroy Sane|FW|80|Germany|Galatasaray
+Romelu Lukaku|FW|79|Belgium|Napoli
+Rasmus Hojlund|FW|78|Denmark|Napoli
+Kenan Yildiz|FW|82|Turkey|Juventus
+Dusan Vlahovic|FW|80|Serbia|Juventus
+Jonathan David|FW|82|Canada|Juventus
+Ademola Lookman|FW|81|Nigeria|Atalanta
+Paulo Dybala|FW|81|Argentina|Roma
+Julian Alvarez|FW|86|Argentina|Atletico Madrid
+Antoine Griezmann|FW|82|France|Atletico Madrid
+Alexander Sorloth|FW|79|Norway|Atletico Madrid
+Vangelis Pavlidis|FW|79|Greece|Benfica
+Serhou Guirassy|FW|83|Guinea|Dortmund
+Karim Adeyemi|FW|79|Germany|Dortmund
+Patrik Schick|FW|80|Czechia|Leverkusen
+Cristiano Ronaldo|FW|85|Portugal|Al-Nassr
+Lionel Messi|FW|88|Argentina|Inter Miami
+Neymar|FW|81|Brazil|Santos
+Memphis Depay|FW|78|Netherlands|Corinthians
+Darwin Nunez|FW|79|Uruguay|Al-Hilal
+Edinson Cavani|FW|75|Uruguay|Boca Juniors
+Alexis Sanchez|FW|75|Chile|Sevilla
+Enner Valencia|FW|74|Ecuador|Pachuca
+Jhon Cordoba|FW|77|Colombia|Krasnodar
+Raul Jimenez|FW|76|Mexico|Fulham
+Alexis Vega|FW|77|Mexico|Toluca
+Cyle Larin|FW|74|Canada|Feyenoord
+Folarin Balogun|FW|76|USA|Monaco
+Ricardo Pepi|FW|76|USA|PSV
+Leon Bailey|FW|76|Jamaica|Roma
+Chris Wood|FW|78|New Zealand|Nottingham Forest
+Nestory Irankunda|FW|73|Australia|Watford
+Daizen Maeda|FW|76|Japan|Celtic
+Ayase Ueda|FW|76|Japan|Feyenoord
+Hwang Hee-chan|FW|75|South Korea|Wolves
+Mehdi Taremi|FW|77|Iran|Olympiacos
+Akram Afif|FW|78|Qatar|Al-Sadd
+Sadio Mane|FW|81|Senegal|Al-Nassr
+Pierre-Emerick Aubameyang|FW|79|Gabon|Marseille
+Denis Bouanga|FW|78|Gabon|LAFC
+Inaki Williams|FW|78|Ghana|Athletic Club
+Antoine Semenyo|FW|80|Ghana|Bournemouth
+Ismaila Sarr|FW|77|Senegal|Crystal Palace
+Patson Daka|FW|74|Zambia|Leicester
+Lyle Foster|FW|74|South Africa|Burnley
+Bradley Barcola|FW|82|France|PSG
+Kai Havertz|FW|80|Germany|Arsenal
+Brennan Johnson|FW|78|Wales|Tottenham
+Endrick|FW|78|Brazil|Real Madrid
+Luis Suarez|FW|77|Uruguay|Inter Miami
+Gabriel Barbosa|FW|76|Brazil|Cruzeiro
+Eric Maxim Choupo-Moting|FW|74|Cameroon|New York Red Bulls
+Jack Grealish|FW|81|England|Everton
+Jarrod Bowen|FW|82|England|West Ham
+Nico Williams|FW|84|Spain|Athletic Club
+Ferran Torres|FW|81|Spain|Barcelona
+Alvaro Morata|FW|78|Spain|Como
+Yeremy Pino|FW|78|Spain|Crystal Palace
+Troy Parrott|FW|74|Ireland|AZ Alkmaar
+Evan Ferguson|FW|74|Ireland|Roma
+Adam Idah|FW|73|Ireland|Swansea
+Sammie Szmodics|FW|74|Ireland|Ipswich
+Kasey McAteer|FW|72|Ireland|Ipswich
+Finn Azaz|FW|73|Ireland|Southampton
+Ryan Manning|DF|72|Ireland|Southampton
+Nathan Fraser|FW|70|Ireland|Wolves
+Johnny Kenny|FW|71|Ireland|Celtic
+Lawrence Shankland|FW|74|Scotland|Hearts
+Che Adams|FW|74|Scotland|Torino
+Lyndon Dykes|FW|72|Scotland|Birmingham
+Ben Gannon-Doak|FW|74|Scotland|Bournemouth
+Lewis Ferguson|MF|75|Scotland|Bologna
+Billy Gilmour|MF|75|Scotland|Napoli
+Ryan Christie|MF|74|Scotland|Bournemouth
+Kenny McLean|MF|73|Scotland|Norwich
+Grant Hanley|DF|72|Scotland|Hibernian
+Jack Hendry|DF|73|Scotland|Al-Ettifaq
+Scott McKenna|DF|73|Scotland|Dinamo Zagreb
+Anthony Ralston|DF|71|Scotland|Celtic
+Greg Taylor|DF|71|Scotland|PAOK
+Angus Gunn|GK|74|Scotland|Nottingham Forest
+Craig Gordon|GK|73|Scotland|Hearts
+Zander Clark|GK|71|Scotland|Hearts
+Liam Kelly|GK|70|Scotland|Rangers
+Maxi Lopez|FW|78|Argentina|Catania
+Wayne Bridge|DF|78|England|Chelsea
+Anton Ferdinand|DF|76|England|West Ham
+Mathieu Valbuena|MF|80|France|Marseille
+Ivan Perisic|FW|82|Croatia|Inter
+Thorgan Hazard|MF|79|Belgium|Dortmund
+Lucas Hernandez|DF|82|France|PSG
+Jobe Bellingham|MF|76|England|Dortmund
+Ethan Mbappe|MF|73|France|Lille
+Kevin Mac Allister|DF|75|Argentina|Union SG
+Daniel Maldini|MF|74|Italy|Milan
+Federico Chiesa|FW|82|Italy|Liverpool
+Justin Kluivert|FW|78|Netherlands|Bournemouth
+Timothy Weah|FW|77|USA|Marseille
+Alexandre Lacazette|FW|81|France|Lyon
+Leon Goretzka|MF|82|Germany|Bayern
+Olivier Giroud|FW|82|France|Lille
+Gabriel Paulista|DF|78|Brazil|Besiktas
+Jorginho|MF|82|Italy|Flamengo
+Jordi Alba|DF|83|Spain|Inter Miami
+Roberto Firmino|FW|83|Brazil|Al Ahli
+Thomas Muller|FW|81|Germany|Vancouver Whitecaps
+Marco Reus|MF|83|Germany|LA Galaxy
+Mario Gotze|MF|80|Germany|Frankfurt
+Paul Pogba|MF|83|France|Monaco
+Mathias Pogba|DF|73|Guinea|Tours
+Jamie Vardy|FW|81|England|Leicester
+Filip Nguyen|GK|71|Vietnam|Cong An Ha Noi
+Doan Van Hau|DF|70|Vietnam|Cong An Ha Noi
+Bui Hoang Viet Anh|DF|69|Vietnam|Cong An Ha Noi
+Do Duy Manh|DF|70|Vietnam|Ha Noi FC
+Nguyen Hoang Duc|MF|72|Vietnam|Ninh Binh
+Nguyen Quang Hai|MF|73|Vietnam|Cong An Ha Noi
+Khuat Van Khang|MF|68|Vietnam|The Cong-Viettel
+Pham Tuan Hai|FW|70|Vietnam|Ha Noi FC
+Nguyen Tien Linh|FW|71|Vietnam|Cong An Ho Chi Minh City
+Nguyen Xuan Son|FW|72|Vietnam|Nam Dinh
+Nguyen Van Quyet|FW|70|Vietnam|Ha Noi FC
+Gurpreet Singh Sandhu|GK|70|India|Bengaluru
+Sandesh Jhingan|DF|69|India|FC Goa
+Rahul Bheke|DF|67|India|Bengaluru
+Anirudh Thapa|MF|68|India|Mohun Bagan
+Lalengmawia Ralte|MF|68|India|Mohun Bagan
+Liston Colaco|FW|70|India|Mohun Bagan
+Lallianzuala Chhangte|FW|70|India|Mumbai City
+Manvir Singh|FW|67|India|Mohun Bagan
+Emil Audero|GK|74|Indonesia|Cremonese
+Maarten Paes|GK|73|Indonesia|FC Dallas
+Jay Idzes|DF|74|Indonesia|Sassuolo
+Kevin Diks|DF|74|Indonesia|Monchengladbach
+Mees Hilgers|DF|72|Indonesia|Twente
+Calvin Verdonk|DF|72|Indonesia|Lille
+Justin Hubner|DF|70|Indonesia|Fortuna Sittard
+Rizky Ridho|DF|69|Indonesia|Persija
+Thom Haye|MF|71|Indonesia|Persib Bandung
+Ivar Jenner|MF|69|Indonesia|Utrecht
+Marselino Ferdinan|MF|69|Indonesia|Oxford
+Egy Maulana Vikri|FW|70|Indonesia|Dewa United
+Ragnar Oratmangoen|FW|70|Indonesia|Dender
+Neil Etheridge|GK|71|Philippines|Buriram United
+Kevin Ray Mendoza|GK|69|Philippines|Chonburi
+Jefferson Tabinas|DF|70|Philippines|Selangor
+Paul Tabinas|DF|68|Philippines|Dinamo Zagreb
+Raphael Obermair|MF|70|Philippines|Paderborn
+Manny Ott|MF|68|Philippines|Terengganu
+Gerrit Holtmann|FW|72|Philippines|Bochum
+Jarvey Gayoso|FW|67|Philippines|Penang
+Patiwat Khammai|GK|69|Thailand|Bangkok United
+Nicholas Mickelson|DF|70|Thailand|Elversberg
+Theerathon Bunmathan|DF|71|Thailand|Buriram United
+Sarach Yooyen|MF|70|Thailand|BG Pathum United
+Chanathip Songkrasin|MF|74|Thailand|BG Pathum United
+Supachok Sarachat|MF|71|Thailand|Consadole Sapporo
+Ekanit Panya|MF|69|Thailand|Muangthong United
+Supachai Chaided|FW|70|Thailand|Buriram United
+Teerasil Dangda|FW|70|Thailand|Bangkok United
+Patrick Gustavsson|FW|68|Thailand|BG Pathum United
+Syihan Hazmi|GK|69|Malaysia|Johor Darul Ta'zim
+Matthew Davies|DF|68|Malaysia|Johor Darul Ta'zim
+La'Vere Corbin-Ong|DF|69|Malaysia|Johor Darul Ta'zim
+Dion Cools|DF|70|Malaysia|Cerezo Osaka
+Stuart Wilkin|MF|68|Malaysia|Sabah
+Arif Aiman|FW|73|Malaysia|Johor Darul Ta'zim
+Safawi Rasid|FW|70|Malaysia|Kuala Lumpur City
+Faisal Halim|FW|70|Malaysia|Selangor
+Romel Morales|FW|69|Malaysia|Johor Darul Ta'zim
+Yan Junling|GK|70|China|Shanghai Port
+Jiang Guangtai|DF|70|China|Shanghai Port
+Zhu Chenjie|DF|70|China|Shanghai Shenhua
+Li Lei|DF|68|China|Beijing Guoan
+Wang Shangyuan|MF|69|China|Henan
+Xie Pengfei|MF|69|China|Shanghai Shenhua
+Wei Shihao|FW|70|China|Chengdu Rongcheng
+Wu Lei|FW|72|China|Shanghai Port
+Zhang Yuning|FW|70|China|Beijing Guoan
+Lin Liangming|FW|69|China|Beijing Guoan
+Easah Suliman|DF|69|Pakistan|Sumqayit
+Abdullah Iqbal|DF|67|Pakistan|Mjallby
+Otis Khan|MF|68|Pakistan|Altrincham
+Harun Hamid|MF|66|Pakistan|St Albans City
+Mitul Marma|GK|66|Bangladesh|Bashundhara Kings
+Topu Barman|DF|66|Bangladesh|Bashundhara Kings
+Tariq Kazi|DF|67|Bangladesh|Bashundhara Kings
+Hamza Choudhury|MF|73|Bangladesh|Sheffield United
+Jamal Bhuyan|MF|68|Bangladesh|Brothers Union
+Rakib Hossain|FW|66|Bangladesh|Bashundhara Kings
+Maduka Okoye|GK|74|Nigeria|Udinese
+Ola Aina|DF|76|Nigeria|Nottingham Forest
+William Ekong|DF|74|Nigeria|Al-Kholood
+Semi Ajayi|DF|73|Nigeria|Hull City
+Zaidu Sanusi|DF|73|Nigeria|Porto
+Frank Onyeka|MF|74|Nigeria|Brentford
+Raphael Onyedika|MF|75|Nigeria|Club Brugge
+Samuel Chukwueze|FW|77|Nigeria|Fulham
+Moses Simon|FW|76|Nigeria|Paris FC
+Victor Boniface|FW|78|Nigeria|Werder Bremen
+Tolu Arokodare|FW|75|Nigeria|Wolves
+Paul Onuachu|FW|75|Nigeria|Trabzonspor
+Nathan Tella|MF|74|Nigeria|Leverkusen
+Daniel Anyembe|DF|70|Kenya|Viborg
+Collins Sichenje|DF|69|Kenya|Vojvodina
+Eric Ouma|DF|69|Kenya|Rakow Czestochowa
+Richard Odada|MF|70|Kenya|Dundee United
+Timothy Ouma|MF|69|Kenya|Lech Poznan
+Michael Olunga|FW|74|Kenya|Al-Arabi
+Jonah Ayunga|FW|68|Kenya|St Mirren
+Yared Bayeh|DF|66|Ethiopia|Saint George
+Chernet Gugsa|MF|66|Ethiopia|Bahir Dar Kenema
+Amanuel Gebremichael|FW|66|Ethiopia|Saint George
+Abubeker Nasir|FW|68|Ethiopia|Mamelodi Sundowns
+Yakoub Suleiman|GK|67|Tanzania|Simba
+Dickson Job|DF|68|Tanzania|Young Africans
+Haji Mnoga|DF|67|Tanzania|Salford City
+Novatus Miroshi|MF|70|Tanzania|Goztepe
+Feisal Salum|MF|69|Tanzania|Azam
+Simon Msuva|FW|69|Tanzania|Al-Talaba
+Mbwana Samatta|FW|71|Tanzania|Le Havre
+Clement Mzize|FW|68|Tanzania|Young Africans
+Denis Onyango|GK|73|Uganda|Mamelodi Sundowns
+Jordan Obita|DF|70|Uganda|Hibernian
+Toby Sibbick|DF|69|Uganda|Burton Albion
+Elio Capradossi|DF|69|Uganda|Universitatea Cluj
+Khalid Aucho|MF|69|Uganda|Singida Black Stars
+Bobosi Byaruhanga|MF|68|Uganda|Oakland Roots
+Allan Okello|MF|70|Uganda|Vipers
+Travis Mutyaba|FW|68|Uganda|CS Sfaxien
+Utkir Yusupov|GK|70|Uzbekistan|Navbahor
+Abdukodir Khusanov|DF|78|Uzbekistan|Man City
+Rustam Ashurmatov|DF|70|Uzbekistan|Esteghlal
+Otabek Shukurov|MF|72|Uzbekistan|Al-Fayha
+Abbosbek Fayzullaev|MF|74|Uzbekistan|Basaksehir
+Jaloliddin Masharipov|MF|73|Uzbekistan|Esteghlal
+Eldor Shomurodov|FW|74|Uzbekistan|Basaksehir
+Neblu|GK|69|Angola|1 de Agosto
+David Carmo|DF|73|Angola|Real Oviedo
+Clinton Mata|DF|73|Angola|Lyon
+Fredy Ribeiro|MF|71|Angola|Antalyaspor
+Gelson Dala|FW|73|Angola|Al-Wakrah
+M'Bala Nzola|FW|74|Angola|Pisa
+Ernan Siluane|GK|68|Mozambique|Black Bulls
+Reinildo Mandava|DF|75|Mozambique|Sunderland
+Geny Catamo|FW|74|Mozambique|Sporting CP
+Stanley Ratifo|FW|69|Mozambique|Chemie Leipzig
+Lionel Mpasi|GK|70|DR Congo|Le Havre
+Chancel Mbemba|DF|75|DR Congo|Lille
+Rocky Bushiri|DF|73|DR Congo|Hibernian
+Arthur Masuaku|DF|73|DR Congo|Lens
+Noah Sadiki|MF|74|DR Congo|Sunderland
+Ngal'ayel Mukau|MF|74|DR Congo|Lille
+Cedric Bakambu|FW|74|DR Congo|Real Betis
+Fiston Mayele|FW|74|DR Congo|Pyramids
+Yordan Osorio|DF|71|Venezuela|Parma
+Nahuel Ferraresi|DF|70|Venezuela|Sao Paulo
+Yangel Herrera|MF|74|Venezuela|Real Sociedad
+Jefferson Savarino|MF|75|Venezuela|Botafogo
+Salomon Rondon|FW|74|Venezuela|Real Oviedo
+Josef Martinez|FW|73|Venezuela|San Jose Earthquakes
+Nicholas Hagen|GK|70|Guatemala|Columbus Crew
+Aaron Herrera|DF|70|Guatemala|DC United
+Nathaniel Mendez-Laing|FW|70|Guatemala|MK Dons
+Rubio Rubin|FW|69|Guatemala|Charleston Battery
+Oscar Santis|FW|68|Guatemala|Antigua GFC
+Maung Maung Lwin|MF|67|Myanmar|Lamphun Warriors
+Lwin Moe Aung|MF|66|Myanmar|Rayong
+Chan Vathanaka|FW|67|Cambodia|Boeung Ket
+Sieng Chanthea|FW|66|Cambodia|Boeung Ket
+Berat Djimsiti|DF|75|Albania|Atalanta
+Kristjan Asllani|MF|73|Albania|Torino
+Armando Broja|FW|71|Albania|Burnley
+Iker Alvarez|GK|61|Andorra|Cordoba
+Marc Vales|DF|60|Andorra|UE Santa Coloma
+Albert Rosas|FW|58|Andorra|Atletico Paso
+Henrikh Mkhitaryan|MF|77|Armenia|Inter
+Eduard Spertsyan|MF|74|Armenia|Krasnodar
+Tigran Barseghyan|FW|70|Armenia|Slovan Bratislava
+David Alaba|DF|78|Austria|Real Madrid
+Marcel Sabitzer|MF|78|Austria|Borussia Dortmund
+Marko Arnautovic|FW|74|Austria|Red Star Belgrade
+Bahlul Mustafazade|DF|66|Azerbaijan|Qarabag
+Elvin Cafarquliyev|DF|65|Azerbaijan|Qarabag
+Mahir Emreli|FW|66|Azerbaijan|Kaiserslautern
+Max Ebong|MF|66|Belarus|CSKA Sofia
+Valery Gromyko|MF|65|Belarus|Kairat
+German Barkovsky|FW|64|Belarus|Piast Gliwice
+Anton Nedyalkov|DF|68|Bulgaria|Ludogorets
+Ilia Gruev|MF|72|Bulgaria|Leeds United
+Kiril Despodov|FW|73|Bulgaria|PAOK
+Grigoris Kastanos|MF|69|Cyprus|Salernitana
+Charalampos Charalampous|MF|66|Cyprus|Apollon Limassol
+Pieros Sotiriou|FW|67|Cyprus|APOEL
+Karol Mets|DF|68|Estonia|St Pauli
+Mattias Kait|MF|65|Estonia|Thun
+Rauno Sappinen|FW|64|Estonia|Flora Tallinn
+Odmar Faero|DF|61|Faroe Islands|KI Klaksvik
+Arni Frederiksberg|MF|63|Faroe Islands|KI Klaksvik
+Joan Edmundsson|FW|60|Faroe Islands|B36 Torshavn
+Hakon Valdimarsson|GK|71|Iceland|Brentford
+Albert Gudmundsson|FW|76|Iceland|Fiorentina
+Orri Oskarsson|FW|73|Iceland|Real Sociedad
+Daniel Peretz|GK|70|Israel|Hamburg
+Oscar Gloukh|MF|74|Israel|Ajax
+Manor Solomon|FW|74|Israel|Villarreal
+Nuraly Alip|DF|68|Kazakhstan|Zenit St Petersburg
+Bakhtiyar Zaynutdinov|MF|70|Kazakhstan|Dynamo Moscow
+Abat Aimbetov|FW|67|Kazakhstan|Adana Demirspor
+Amir Rrahmani|DF|77|Kosovo|Napoli
+Edon Zhegrova|FW|75|Kosovo|Juventus
+Vedat Muriqi|FW|74|Kosovo|Mallorca
+Antonijs Cernomordijs|DF|64|Latvia|Riga FC
+Janis Ikaunieks|MF|64|Latvia|Riga FC
+Roberts Uldrikis|FW|65|Latvia|Arminia Bielefeld
+Edgaras Utkus|DF|66|Lithuania|Cercle Brugge
+Gvidas Gineitis|MF|70|Lithuania|Torino
+Armandas Kucys|FW|66|Lithuania|Celje
+Leandro Barreiro|MF|74|Luxembourg|Benfica
+Christopher Martins|MF|70|Luxembourg|Spartak Moscow
+Danel Sinani|FW|70|Luxembourg|St Pauli
+Enrico Pepe|DF|62|Malta|Birkirkara
+Teddy Teuma|MF|67|Malta|Reims
+Joseph Mbong|FW|63|Malta|Hamrun Spartans
+Oleg Reabciuk|DF|66|Moldova|Spartak Moscow
+Vadim Rata|MF|64|Moldova|Arges Pitesti
+Ion Nicolaescu|FW|68|Moldova|Maccabi Tel Aviv
+Adam Marusic|DF|73|Montenegro|Lazio
+Stevan Jovetic|FW|70|Montenegro|Omonia
+Nikola Krstovic|FW|74|Montenegro|Atalanta
+Ezgjan Alioski|DF|70|North Macedonia|Lugano
+Elif Elmas|MF|74|North Macedonia|Napoli
+Bojan Miovski|FW|71|North Macedonia|Rangers
+Radu Dragusin|DF|74|Romania|Tottenham
+Razvan Marin|MF|73|Romania|AEK Athens
+Dennis Man|FW|74|Romania|PSV
+Dante Rossi|DF|57|San Marino|Virtus
+Alessandro Golinucci|MF|58|San Marino|Virtus
+Nicola Nanni|FW|58|San Marino|Torres
+Benjamin Buchel|GK|61|Liechtenstein|Vaduz
+Nicolas Hasler|MF|60|Liechtenstein|Vaduz
+Fabio Luque Notaro|FW|59|Liechtenstein|Vaduz
+Louie Annesley|DF|60|Gibraltar|Dundalk
+Liam Walker|MF|60|Gibraltar|Lincoln Red Imps
+Tjay De Barr|FW|61|Gibraltar|Lincoln Red Imps
+Mohamed Marhoon|MF|70|Bahrain|Al-Kuwait
+Ali Madan|MF|68|Bahrain|Al-Riffa
+Abdulla Yusuf Helal|FW|69|Bahrain|Bohemians 1905
+Chencho Gyeltshen|FW|62|Bhutan|Paro FC
+Tshering Dorji|DF|58|Bhutan|Paro FC
+Namgyel Tshering|MF|57|Bhutan|Transport United
+Faiq Bolkiah|MF|64|Brunei|Ratchaburi
+Hakeme Yazid Said|FW|59|Brunei|DPMM FC
+Nur Ikhwan Othman|DF|56|Brunei|DPMM FC
+Chen Ting-yang|DF|62|Chinese Taipei|Taichung Futuro
+Wu Chun-ching|MF|63|Chinese Taipei|Taipower
+Yu Yao-hsing|GK|60|Chinese Taipei|Taichung Futuro
+Matthew Orr|FW|66|Hong Kong|Shenzhen Peng City
+Everton Camargo|FW|68|Hong Kong|Lee Man
+Yapp Hung Fai|GK|66|Hong Kong|Eastern
+Musa Al-Taamari|FW|74|Jordan|Rennes
+Yazan Al-Naimat|FW|71|Jordan|Al-Arabi
+Ali Olwan|FW|70|Jordan|Al-Karma
+Mohammad Daham|FW|68|Kuwait|Al-Kuwait
+Ahmad Al-Dhefiri|MF|66|Kuwait|Al-Arabi
+Bader Al-Mutawa|FW|64|Kuwait|Al-Qadsia
+Joel Kojo|FW|69|Kyrgyzstan|Neftchi Fergana
+Valery Kichin|DF|67|Kyrgyzstan|Bars Issyk-Kul
+Kimi Merk|MF|66|Kyrgyzstan|Pakhtakor Tashkent
+Bounphachan Bounkong|FW|63|Laos|Young Elephants
+Soukaphone Vongchiengkham|MF|62|Laos|Young Elephants
+Chanthaphone Waenvongsoth|DF|58|Laos|Ezra FC
+Hassan Maatouk|FW|70|Lebanon|Nejmeh
+Mohamad Haidar|MF|66|Lebanon|Nejmeh
+Daniel Lajud|FW|65|Lebanon|Atlante
+Ali Ashfaq|FW|66|Maldives|Super United
+Hamza Mohamed|MF|62|Maldives|Maziya
+Mohamed Irufaan|DF|59|Maldives|Maziya
+Norjmoogiin Tsedenbal|MF|61|Mongolia|Ulaanbaatar FC
+Ganbayar Ganbold|FW|60|Mongolia|Ulaanbaatar FC
+Enkhbileg Purevdorj|GK|58|Mongolia|Khovd FC
+Kiran Chemjong|GK|64|Nepal|Paro FC
+Anjan Bista|FW|63|Nepal|Church Boys United
+Rohit Chand|DF|62|Nepal|Persik Kediri
+Han Kwang-song|FW|68|North Korea|April 25
+Choe Ju-song|MF|66|North Korea|April 25
+Pak Kwang-ryong|FW|65|North Korea|April 25
+Issam Al-Sabhi|FW|70|Oman|Al-Nahda
+Salah Al-Yahyaei|MF|70|Oman|Al-Seeb
+Ibrahim Al-Mukhaini|GK|68|Oman|Al-Nahda
+Oday Dabbagh|FW|71|Palestine|Zamalek
+Wessam Abou Ali|FW|73|Palestine|Columbus Crew
+Tamer Seyam|MF|69|Palestine|Al-Rayyan
+Ikhsan Fandi|FW|67|Singapore|BG Pathum United
+Safuwan Baharudin|DF|66|Singapore|Selangor
+Song Ui-yong|MF|68|Singapore|Persebaya Surabaya
+Dillon De Silva|MF|62|Sri Lanka|Wealdstone
+Sam Durrant|FW|60|Sri Lanka|Dundalk
+Asikur Rahuman|DF|58|Sri Lanka|Colombo FC
+Omar Khribin|FW|73|Syria|Al-Wahda
+Pablo Sabbag|FW|70|Syria|Suwon FC
+Aiham Ousou|DF|69|Syria|Charleroi
+Parvizdzhon Umarbayev|MF|69|Tajikistan|CSKA Sofia
+Amadoni Kamolov|MF|67|Tajikistan|Gol Gohar
+Rustam Yatimov|GK|68|Tajikistan|Rostov
+Gali Freitas|FW|64|Timor-Leste|Persebaya Surabaya
+Jhon Frith|DF|60|Timor-Leste|ISI Dangkor Senchey
+Mouzinho Barreto|FW|59|Timor-Leste|Angkor Tiger
+Arslanmyrat Amanov|MF|64|Turkmenistan|Arkadag
+Altymyrat Annadurdyyev|FW|65|Turkmenistan|Arkadag
+Didar Durdyyev|FW|63|Turkmenistan|Arkadag
+Fabio Lima|FW|74|UAE|Al Wasl
+Caio Canedo|FW|72|UAE|Al Wasl
+Yahya Al-Ghassani|MF|71|UAE|Shabab Al Ahli
+Abdulwasea Al-Matari|MF|66|Yemen|Al-Nahda
+Ahmed Al-Sarori|MF|64|Yemen|Al-Shorta
+Omar Al-Dahi|MF|63|Yemen|Al-Nahda
+Zohib Islam Amiri|DF|63|Afghanistan|Mumbai City
+Faysal Shayesteh|MF|64|Afghanistan|Persikabo 1973
+Omid Popalzay|MF|65|Afghanistan|Bodrumspor
+Jason Cunliffe|MF|61|Guam|Rovers FC
+Alexander Lee|MF|60|Guam|Guam Shipyard
+Shane Malcolm|FW|62|Guam|Colorado Springs Switchbacks
+Leong Ka Hang|MF|60|Macau|Chao Pak Kei
+Chan Man|FW|58|Macau|Chao Pak Kei
+Filipe Duarte|DF|59|Macau|Benfica Macau
+Steve Mounie|FW|73|Benin|Augsburg
+Olivier Verdon|DF|71|Benin|Ludogorets Razgrad
+Junior Olaitan|MF|69|Benin|Troyes
+Tumisang Orebonye|FW|66|Botswana|Wydad Casablanca
+Kabelo Seakanyeng|FW|65|Botswana|Maghreb Fes
+Thatayaone Ditlhokwe|DF|66|Botswana|Al-Ittihad Tripoli
+Logan Costa|DF|74|Cape Verde|Villarreal
+Ryan Mendes|FW|71|Cape Verde|Kocaelispor
+Jovane Cabral|FW|70|Cape Verde|Estrela Amadora
+Geoffrey Kondogbia|MF|74|Central African Republic|Marseille
+Louis Mafouta|FW|70|Central African Republic|Guingamp
+Hugo Gambor|DF|68|Central African Republic|Gent
+Marius Mouandilmadji|FW|71|Chad|Samsunspor
+Mahamat Thiam|DF|64|Chad|Yverdon Sport
+Djawal Kaiba|MF|63|Chad|FC Wil
+Myziane Maolida|FW|73|Comoros|Al-Kholood
+Faiz Selemani|FW|71|Comoros|Qatar SC
+Youssouf M'Changama|MF|69|Comoros|Al-Batin
+Antoine Makoumbou|MF|71|Congo|Cagliari
+Silvere Ganvoula|FW|70|Congo|Al-Fayha
+Dylan Bahamboula|MF|68|Congo|Livingston
+Gabriel Dadzie|FW|60|Djibouti|Al-Tersana
+Warsama Hassan|MF|59|Djibouti|Akademija Pandev
+Mouad Hassan|FW|58|Djibouti|Kozakken Boys
+Emilio Nsue|FW|70|Equatorial Guinea|Intercity
+Iban Salvador|FW|69|Equatorial Guinea|Wisla Plock
+Carlos Akapo|DF|68|Equatorial Guinea|San Jose Earthquakes
+Ali Sulieman|FW|66|Eritrea|Al-Masry
+Tesfaldet Tekie|MF|67|Eritrea|Hammarby
+Nahom Netabay|MF|63|Eritrea|Degerfors
+Justice Figuareido|FW|64|Eswatini|Chippa United
+Philani Mkhontfo|MF|60|Eswatini|Manzini Sea Birds
+Sabelo Ndzinisa|FW|61|Eswatini|Green Mamba
+Yankuba Minteh|FW|76|Gambia|Brighton
+Musa Barrow|FW|74|Gambia|Al-Taawoun
+Ebrima Darboe|MF|69|Gambia|Frosinone
+Beto|FW|74|Guinea-Bissau|Everton
+Mama Balde|FW|71|Guinea-Bissau|Brest
+Alfa Semedo|MF|69|Guinea-Bissau|Neftchi Baku
+Sekhoane Moerane|GK|64|Lesotho|Orbit College
+Thabo Makhele|DF|63|Lesotho|Siwelele
+Lehlohonolo Fothoane|MF|62|Lesotho|Township Rollers
+Moatasem Al-Musrati|MF|73|Libya|Besiktas
+Hamdou Elhouni|MF|70|Libya|Wydad Casablanca
+Ahmed Ekrawa|FW|66|Libya|Al-Ahli Tripoli
+Rayan Raveloson|MF|71|Madagascar|Auxerre
+Loic Lapoussin|MF|70|Madagascar|Union Saint-Gilloise
+Carolus Andriamatsinoro|FW|66|Madagascar|Al-Adalah
+Gabadinho Mhango|FW|66|Malawi|Marumo Gallants
+Richard Mbulu|FW|63|Malawi|Baroka
+Lloyd Aaron|MF|62|Malawi|Mafra
+Aboubakar Kamara|FW|70|Mauritania|Al-Jazira
+Abdallahi Mahmoud|MF|68|Mauritania|Bellinzona
+Hemeya Tanjy|FW|66|Mauritania|Al-Ittihad Tripoli
+Lindsay Rose|DF|68|Mauritius|Aris Thessaloniki
+Dylan Collard|DF|64|Mauritius|Lusitania Lourosa
+Gabriel Caliste|MF|61|Mauritius|West Ham United U21
+Peter Shalulile|FW|71|Namibia|Mamelodi Sundowns
+Deon Hotto|MF|70|Namibia|Orlando Pirates
+Ryan Nyambe|DF|68|Namibia|Derby County
+Daniel Sosah|FW|68|Niger|Kryvbas Kryvyi Rih
+Youssouf Oumarou|MF|66|Niger|Rodez
+Ousseini Badamassi|MF|65|Niger|TP Mazembe
+Hakim Sahabo|MF|67|Rwanda|Beerschot
+Jojea Kwizera|MF|65|Rwanda|Rhode Island FC
+Innocent Nshuti|FW|63|Rwanda|Sabail
+Ronaldo Lumungo|FW|65|Sao Tome and Principe|Pacos Ferreira
+Luis Leal|FW|63|Sao Tome and Principe|Tacna Heroica
+Pedro Mateus|GK|62|Sao Tome and Principe|Feirense
+Augustus Kargbo|FW|70|Sierra Leone|Blackburn Rovers
+Mustapha Bundu|FW|70|Sierra Leone|Hannover 96
+Juma Bah|DF|69|Sierra Leone|Nice
+Mohamed Omar|MF|64|Somalia|Indy Eleven
+Abdi Sharif|MF|61|Somalia|Connah's Quay Nomads
+Zakaria Hassan|FW|60|Somalia|Dove Athletic
+Tito Okello|FW|64|South Sudan|Al-Sadaqa
+Majak Mawith|GK|60|South Sudan|Jamus
+Yuel Kuach|FW|61|South Sudan|Al-Morooj
+Mohamed Abdelrahman|FW|69|Sudan|Al-Hilal Omdurman
+Bakhit Khamis|DF|65|Sudan|Al-Ahli Tripoli
+Abo Eisa|FW|66|Sudan|Chonburi
+Thierry Gale|FW|68|Barbados|Bolton Wanderers
+Hallam Hope|FW|63|Barbados|Morecambe
+Ricardio Morris|DF|58|Barbados|Weymouth Wales
+Luis Paradela|FW|68|Cuba|Deportivo Saprissa
+Raiko Arozarena|GK|66|Cuba|Las Vegas Lights
+Karel Espino|MF|64|Cuba|Comunicaciones
+Armando Obispo|DF|74|Curacao|PSV Eindhoven
+Tahith Chong|MF|73|Curacao|Sheffield United
+Eloy Room|GK|71|Curacao|Cercle Brugge
+Junior Firpo|DF|74|Dominican Republic|Real Betis
+Pablo Rosario|MF|74|Dominican Republic|FC Porto
+Mariano Diaz|FW|73|Dominican Republic|Deportivo Alaves
+Nathan Ordaz|FW|69|El Salvador|Los Angeles FC
+Mario Gonzalez|GK|68|El Salvador|AD San Carlos
+Brayan Gil|FW|67|El Salvador|Baltika Kaliningrad
+Jean-Ricner Bellegarde|MF|75|Haiti|Wolverhampton Wanderers
+Frantzdy Pierrot|FW|73|Haiti|AEK Athens
+Danley Jean Jacques|MF|71|Haiti|Philadelphia Union
+Luis Palma|FW|73|Honduras|Lech Poznan
+Kervin Arriaga|MF|72|Honduras|Levante UD
+Andy Najar|DF|70|Honduras|Nashville SC
+Michael Murillo|DF|75|Panama|Besiktas
+Adalberto Carrasquilla|MF|74|Panama|Pumas UNAM
+Ismael Diaz|FW|73|Panama|Club Leon
+Harry Panayiotou|FW|62|Saint Kitts and Nevis|Aldershot Town
+Jordan Bowery|DF|61|Saint Kitts and Nevis|Mansfield Town
+Julani Archibald|GK|60|Saint Kitts and Nevis|Valletta FC
+Joel Piroe|FW|76|Suriname|Leeds United
+Sheraldo Becker|FW|74|Suriname|CA Osasuna
+Gyrano Kerk|FW|73|Suriname|Royal Antwerp
+Roy Krishna|FW|70|Fiji|Odisha FC
+Setareki Hughes|MF|61|Fiji|Rewa FC
+Scott Wara|DF|60|Fiji|Stalybridge Celtic
+Jaushua Sotirio|FW|66|New Caledonia|Sydney FC
+Lues Waya|FW|62|New Caledonia|AS Magenta
+Georges Gope-Fenepej|FW|61|New Caledonia|AS Magenta
+Tommy Semmy|FW|64|Papua New Guinea|Melbourne Knights
+Alwin Komolong|DF|60|Papua New Guinea|Lae City
+Raymond Gunemba|FW|59|Papua New Guinea|Lae City
+Michael Tumua Leo|FW|58|Samoa|Lupe o le Soaga
+Dilo Tumua|MF|55|Samoa|Vaipuna SC
+Va'a Taualai|DF|54|Samoa|Lupe o le Soaga
+Raphael Lea'i|FW|65|Solomon Islands|Wollongong Wolves
+Micah Lea'alafa|FW|62|Solomon Islands|Port Moresby Vipers
+Atkin Kaua|MF|59|Solomon Islands|Malaita Kingz
+Teaonui Tehau|FW|64|Tahiti|AS Venus
+Alvin Tehau|MF|61|Tahiti|AS Dragon
+Tauhiti Keck|FW|60|Tahiti|AS Pirae
+Hemaloto Polovili|MF|54|Tonga|Veitongo FC
+David Fifita|DF|53|Tonga|Veitongo FC
+Fineasi Palei|GK|52|Tonga|Veitongo FC
+Brian Kaltak|DF|68|Vanuatu|Perth Glory
+Bong Kalo|MF|60|Vanuatu|ABM Galaxy
+John Wohale|FW|58|Vanuatu|Ifira Black Bird
 `;
-const LEGENDS=`Lev Yashin|GK|96|Soviet Union|Dynamo Moscow
-Gordon Banks|GK|94|England|Leicester
-Dino Zoff|GK|94|Italy|Juventus
-Sepp Maier|GK|93|Germany|Bayern
-Peter Shilton|GK|92|England|Nottingham Forest
-Oliver Kahn|GK|95|Germany|Bayern
-Iker Casillas|GK|94|Spain|Real Madrid
-Gianluigi Buffon|GK|95|Italy|Juventus
-Peter Schmeichel|GK|93|Denmark|Man United
-Edwin van der Sar|GK|92|Netherlands|Man United
-Petr Cech|GK|92|Czechia|Chelsea
-Dida|GK|90|Brazil|AC Milan
-Victor Valdes|GK|89|Spain|Barcelona
-Jens Lehmann|GK|89|Germany|Arsenal
-Fabien Barthez|GK|89|France|Man United
-Claudio Taffarel|GK|90|Brazil|Parma
-Rene Higuita|GK|88|Colombia|Atletico Nacional
-Jose Luis Chilavert|GK|90|Paraguay|Velez
-Jorge Campos|GK|88|Mexico|Pumas
-Bruce Grobbelaar|GK|87|Zimbabwe|Liverpool
-Thomas N'Kono|GK|88|Cameroon|Espanyol
-Pat Jennings|GK|91|Northern Ireland|Tottenham
-Ray Clemence|GK|90|England|Liverpool
-David Seaman|GK|89|England|Arsenal
-Neville Southall|GK|90|Wales|Everton
-Jean-Marie Pfaff|GK|90|Belgium|Bayern
-Walter Zenga|GK|91|Italy|Inter
-Francesco Toldo|GK|89|Italy|Inter
-Santiago Canizares|GK|89|Spain|Valencia
-Andoni Zubizarreta|GK|90|Spain|Barcelona
-Harald Schumacher|GK|90|Germany|Cologne
-Rinat Dasayev|GK|91|Soviet Union|Spartak Moscow
-Ladislav Mazurkiewicz|GK|90|Uruguay|Penarol
-Amadeo Carrizo|GK|91|Argentina|River Plate
-Ubaldo Fillol|GK|92|Argentina|River Plate
-Sergio Goycochea|GK|87|Argentina|Racing
-Gilmar|GK|92|Brazil|Santos
-Emerson Leao|GK|90|Brazil|Palmeiras
-Carlos German|GK|87|Brazil|Corinthians
-Mark Schwarzer|GK|86|Australia|Fulham
-Brad Friedel|GK|87|USA|Blackburn
-Kasey Keller|GK|85|USA|Tottenham
-Tim Howard|GK|86|USA|Everton
-Yoshikatsu Kawaguchi|GK|85|Japan|Portsmouth
-Lee Woon-jae|GK|86|South Korea|Suwon
-Zeng Cheng|GK|84|China|Guangzhou
-Faryd Mondragon|GK|86|Colombia|Deportivo Cali
-Oscar Cordoba|GK|87|Colombia|Boca Juniors
-Rustu Recber|GK|89|Turkey|Fenerbahce
-Antonios Nikopolidis|GK|87|Greece|Olympiacos
-Dmitri Kharin|GK|86|Russia|Chelsea
-Shay Given|GK|87|Ireland|Newcastle
-Packie Bonner|GK|85|Ireland|Celtic
-Andy Goram|GK|86|Scotland|Rangers
-Jim Leighton|GK|85|Scotland|Aberdeen
-Paolo Maldini|DF|96|Italy|AC Milan
-Franz Beckenbauer|DF|96|Germany|Bayern
-Franco Baresi|DF|95|Italy|AC Milan
-Alessandro Nesta|DF|94|Italy|AC Milan
-Fabio Cannavaro|DF|93|Italy|Real Madrid
-Sergio Ramos|DF|93|Spain|Real Madrid
-Carles Puyol|DF|92|Spain|Barcelona
-Gerard Pique|DF|91|Spain|Barcelona
-Rio Ferdinand|DF|91|England|Man United
-Nemanja Vidic|DF|91|Serbia|Man United
-John Terry|DF|91|England|Chelsea
-Ashley Cole|DF|90|England|Chelsea
-Gary Neville|DF|87|England|Man United
-Sol Campbell|DF|89|England|Arsenal
-Tony Adams|DF|90|England|Arsenal
-Bobby Moore|DF|95|England|West Ham
-Jack Charlton|DF|89|England|Leeds
-Billy Wright|DF|90|England|Wolves
-Duncan Edwards|DF|92|England|Man United
-Cafu|DF|93|Brazil|AC Milan
-Roberto Carlos|DF|93|Brazil|Real Madrid
-Dani Alves|DF|92|Brazil|Barcelona
-Marcelo|DF|90|Brazil|Real Madrid
-Thiago Silva|DF|92|Brazil|Chelsea
-Lucio|DF|90|Brazil|Bayern
-Carlos Alberto|DF|93|Brazil|Santos
-Nilton Santos|DF|93|Brazil|Botafogo
-Djalma Santos|DF|92|Brazil|Palmeiras
-Mauro Ramos|DF|90|Brazil|Santos
-Aldair|DF|89|Brazil|Roma
-Javier Zanetti|DF|92|Argentina|Inter
-Daniel Passarella|DF|93|Argentina|River Plate
-Roberto Ayala|DF|89|Argentina|Valencia
-Walter Samuel|DF|89|Argentina|Inter
-Oscar Ruggeri|DF|88|Argentina|Real Madrid
-Paolo Montero|DF|89|Uruguay|Juventus
-Diego Godin|DF|90|Uruguay|Atletico Madrid
-Jose Nasazzi|DF|90|Uruguay|Nacional
-Elias Figueroa|DF|92|Chile|Internacional
-Ivan Zamorano|FW|89|Chile|Inter
-Marcelo Salas|FW|89|Chile|Lazio
-Leonel Sanchez|FW|88|Chile|Universidad de Chile
-Hector Chumpitaz|DF|90|Peru|Universitario
-Ruben Toribio Diaz|DF|87|Peru|Sporting Cristal
-Carlos Gamarra|DF|88|Paraguay|Atletico Madrid
-Francisco Arce|DF|86|Paraguay|Palmeiras
-Ivan Cordoba|DF|89|Colombia|Inter
-Mario Yepes|DF|87|Colombia|AC Milan
-Luis Amaranto Perea|DF|86|Colombia|Atletico Madrid
-Rafael Marquez|DF|90|Mexico|Barcelona
-Claudio Suarez|DF|87|Mexico|UNAM
-Salvador Reyes|FW|87|Mexico|Guadalajara
-Hugo Sanchez|FW|93|Mexico|Real Madrid
-Cuauhtemoc Blanco|FW|88|Mexico|America
-Jared Borgetti|FW|85|Mexico|Santos Laguna
-Landon Donovan|FW|88|USA|LA Galaxy
-Clint Dempsey|FW|86|USA|Fulham
-Brian McBride|FW|84|USA|Fulham
-Alexi Lalas|DF|82|USA|Padova
-Marcelo Balboa|DF|82|USA|Leon
-Eddie Pope|DF|83|USA|DC United
-Carlos Bocanegra|DF|83|USA|Fulham
-Steve Cherundolo|DF|83|USA|Hannover
-Atiba Hutchinson|MF|84|Canada|Besiktas
-Dwayne De Rosario|MF|83|Canada|Toronto FC
-Paul Stalteri|DF|80|Canada|Werder Bremen
-Jason de Vos|DF|79|Canada|Ipswich
-Craig Forrest|GK|80|Canada|West Ham
-Dwight Yorke|FW|89|Trinidad and Tobago|Man United
-Russell Latapy|MF|85|Trinidad and Tobago|Porto
-Shaka Hislop|GK|84|Trinidad and Tobago|West Ham
-Ricardo Gardner|DF|82|Jamaica|Bolton
-Ian Goodison|DF|79|Jamaica|Tranmere
-Winston Reid|DF|82|New Zealand|West Ham
-Ryan Nelsen|DF|83|New Zealand|Blackburn
-Ivan Vicelich|DF|79|New Zealand|Auckland City
-Chris Killen|FW|78|New Zealand|Celtic
-Wynton Rufer|FW|85|New Zealand|Werder Bremen
-Tim Cahill|MF|87|Australia|Everton
-Harry Kewell|FW|87|Australia|Liverpool
-Mark Viduka|FW|87|Australia|Leeds
-Brett Emerton|MF|82|Australia|Blackburn
-Lucas Neill|DF|82|Australia|West Ham
-Craig Moore|DF|81|Australia|Rangers
-Tony Popovic|DF|80|Australia|Crystal Palace
-Mark Bosnich|GK|85|Australia|Man United
-Zeljko Kalac|GK|82|Australia|AC Milan
-Hidetoshi Nakata|MF|88|Japan|Roma
-Shunsuke Nakamura|MF|86|Japan|Celtic
-Keisuke Honda|MF|85|Japan|AC Milan
-Shinji Kagawa|MF|86|Japan|Dortmund
-Shinji Okazaki|FW|84|Japan|Leicester
-Yasuhito Endo|MF|83|Japan|Gamba Osaka
-Makoto Hasebe|MF|82|Japan|Frankfurt
-Yuto Nagatomo|DF|83|Japan|Inter
-Maya Yoshida|DF|82|Japan|Southampton
-Park Ji-sung|MF|87|South Korea|Man United
-Cha Bum-kun|FW|88|South Korea|Frankfurt
-Ahn Jung-hwan|FW|84|South Korea|Perugia
-Hong Myung-bo|DF|86|South Korea|LA Galaxy
-Kim Nam-il|MF|82|South Korea|Feyenoord
-Lee Young-pyo|DF|83|South Korea|Tottenham
-Fan Zhiyi|DF|82|China|Crystal Palace
-Sun Jihai|DF|81|China|Man City
-Li Tie|MF|79|China|Everton
-Shao Jiayi|MF|79|China|1860 Munich
-Ali Daei|FW|88|Iran|Bayern
-Mehdi Mahdavikia|MF|84|Iran|Hamburg
-Karim Bagheri|MF|83|Iran|Charlton
-Javad Nekounam|MF|83|Iran|Osasuna
-Sami Al-Jaber|FW|84|Saudi Arabia|Al-Hilal
-Majed Abdullah|FW|87|Saudi Arabia|Al-Nassr
-Mohamed Al-Deayea|GK|86|Saudi Arabia|Al-Hilal
-Abbas Obeid|MF|80|Iraq|Al-Zawraa
-Younis Mahmoud|FW|84|Iraq|Al-Gharafa
-Nashat Akram|MF|82|Iraq|Twente
-Adnan Dirjal|DF|82|Iraq|Al-Rasheed
-Bashar Resan|MF|80|Iraq|Persepolis
-Ali Adnan|DF|80|Iraq|Udinese
-Noor Sabri|GK|80|Iraq|Al-Minaa
-George Weah|FW|93|Liberia|AC Milan
-Samuel Eto'o|FW|94|Cameroon|Barcelona
-Didier Drogba|FW|93|Ivory Coast|Chelsea
-Yaya Toure|MF|92|Ivory Coast|Man City
-Kolo Toure|DF|88|Ivory Coast|Arsenal
-Emmanuel Adebayor|FW|87|Togo|Arsenal
-Abedi Pele|MF|90|Ghana|Marseille
-Michael Essien|MF|90|Ghana|Chelsea
-Asamoah Gyan|FW|87|Ghana|Al-Ain
-Stephen Appiah|MF|86|Ghana|Fenerbahce
-Sulley Muntari|MF|85|Ghana|Inter
-Nwankwo Kanu|FW|89|Nigeria|Arsenal
-Jay-Jay Okocha|MF|90|Nigeria|Bolton
-Rashidi Yekini|FW|88|Nigeria|Vitoria Setubal
-Daniel Amokachi|FW|86|Nigeria|Everton
-Finidi George|FW|87|Nigeria|Ajax
-Sunday Oliseh|MF|86|Nigeria|Ajax
-Taribo West|DF|86|Nigeria|Inter
-Celestine Babayaro|DF|84|Nigeria|Chelsea
-Roger Milla|FW|90|Cameroon|Monaco
-Rigobert Song|DF|86|Cameroon|Liverpool
-Geremi|MF|85|Cameroon|Chelsea
-Marc-Vivien Foe|MF|86|Cameroon|Man City
-Patrick Mboma|FW|86|Cameroon|Parma
-Salif Keita|FW|90|Mali|Saint-Etienne
-Seydou Keita|MF|87|Mali|Barcelona
-Frederic Kanoute|FW|87|Mali|Sevilla
-Mahamadou Diarra|MF|86|Mali|Real Madrid
-El Hadji Diouf|FW|86|Senegal|Liverpool
-Papa Bouba Diop|MF|84|Senegal|Fulham
-Khalilou Fadiga|MF|84|Senegal|Inter
-Mustapha Hadji|MF|86|Morocco|Deportivo
-Noureddine Naybet|DF|87|Morocco|Deportivo
-Hassan Kachloul|MF|82|Morocco|Aston Villa
-Badou Zaki|GK|88|Morocco|Mallorca
-Rabah Madjer|FW|90|Algeria|Porto
-Lakhdar Belloumi|MF|88|Algeria|Mascara
-Islam Slimani|FW|83|Algeria|Leicester
-Hatem Trabelsi|DF|85|Tunisia|Ajax
-Radhi Jaidi|DF|82|Tunisia|Bolton
-Zoubeir Baya|MF|84|Tunisia|Freiburg
-Tarek Dhiab|MF|87|Tunisia|Esperance
-Hossam Hassan|FW|88|Egypt|Al-Ahly
-Mohamed Aboutrika|MF|89|Egypt|Al-Ahly
-Ahmed Hassan|MF|85|Egypt|Anderlecht
-Mido|FW|84|Egypt|Tottenham
-Wael Gomaa|DF|84|Egypt|Al-Ahly
-Essam El-Hadary|GK|86|Egypt|Al-Ahly
-Lucas Radebe|DF|87|South Africa|Leeds
-Benni McCarthy|FW|86|South Africa|Porto
-Steven Pienaar|MF|85|South Africa|Everton
-Aaron Mokoena|DF|82|South Africa|Blackburn
-Quinton Fortune|MF|82|South Africa|Man United
-Siphiwe Tshabalala|MF|82|South Africa|Kaizer Chiefs
-Kalusha Bwalya|FW|88|Zambia|PSV
-Christopher Katongo|FW|83|Zambia|Jomo Cosmos
-Dennis Oliech|FW|84|Kenya|Auxerre
-Victor Wanyama|MF|83|Kenya|Tottenham
-McDonald Mariga|MF|80|Kenya|Inter
-Peter Ndlovu|FW|85|Zimbabwe|Coventry
-Benjani Mwaruwari|FW|83|Zimbabwe|Portsmouth
-Knowledge Musona|FW|81|Zimbabwe|Anderlecht
-Xavi Hernandez|MF|95|Spain|Barcelona
-Andres Iniesta|MF|95|Spain|Barcelona
-Sergio Busquets|MF|92|Spain|Barcelona
-Xabi Alonso|MF|92|Spain|Bayern
-David Silva|MF|92|Spain|Man City
-Cesc Fabregas|MF|90|Spain|Chelsea
-Raul Gonzalez|FW|94|Spain|Real Madrid
-Fernando Torres|FW|92|Spain|Liverpool
-David Villa|FW|93|Spain|Barcelona
-Fernando Morientes|FW|89|Spain|Real Madrid
-Emilio Butragueno|FW|90|Spain|Real Madrid
-Alfredo Di Stefano|FW|97|Spain|Real Madrid
-Francisco Gento|FW|93|Spain|Real Madrid
-Luis Suarez Miramontes|MF|93|Spain|Inter
-Zinedine Zidane|MF|96|France|Real Madrid
-Michel Platini|MF|95|France|Juventus
-Thierry Henry|FW|95|France|Arsenal
-Just Fontaine|FW|94|France|Reims
-Raymond Kopa|FW|94|France|Real Madrid
-Eric Cantona|FW|93|France|Man United
-David Trezeguet|FW|91|France|Juventus
-Patrick Vieira|MF|92|France|Arsenal
-Claude Makelele|MF|91|France|Chelsea
-Lilian Thuram|DF|92|France|Barcelona
-Laurent Blanc|DF|91|France|Man United
-Marcel Desailly|DF|92|France|Chelsea
-Bixente Lizarazu|DF|89|France|Bayern
-Franck Ribery|FW|92|France|Bayern
-Karim Benzema|FW|93|France|Real Madrid
-Johan Cruyff|FW|97|Netherlands|Ajax
-Marco van Basten|FW|95|Netherlands|AC Milan
-Ruud Gullit|MF|94|Netherlands|AC Milan
-Frank Rijkaard|MF|93|Netherlands|AC Milan
-Dennis Bergkamp|FW|94|Netherlands|Arsenal
-Arjen Robben|FW|93|Netherlands|Bayern
-Robin van Persie|FW|92|Netherlands|Man United
-Wesley Sneijder|MF|91|Netherlands|Inter
-Rafael van der Vaart|MF|89|Netherlands|Tottenham
-Edgar Davids|MF|90|Netherlands|Juventus
-Clarence Seedorf|MF|92|Netherlands|AC Milan
-Patrick Kluivert|FW|91|Netherlands|Barcelona
-Ruud van Nistelrooy|FW|93|Netherlands|Man United
-Ronald Koeman|DF|91|Netherlands|Barcelona
-Frank de Boer|DF|90|Netherlands|Ajax
-Jaap Stam|DF|92|Netherlands|Man United
-Giovanni van Bronckhorst|DF|88|Netherlands|Barcelona
-Phillip Cocu|MF|89|Netherlands|Barcelona
-Dirk Kuyt|FW|87|Netherlands|Liverpool
-Lothar Matthaus|MF|95|Germany|Bayern
-Gerd Muller|FW|95|Germany|Bayern
-Karl-Heinz Rummenigge|FW|94|Germany|Bayern
-Jurgen Klinsmann|FW|92|Germany|Tottenham
-Rudi Voller|FW|90|Germany|Marseille
-Miroslav Klose|FW|91|Germany|Lazio
-Toni Kroos|MF|93|Germany|Real Madrid
-Bastian Schweinsteiger|MF|91|Germany|Bayern
-Michael Ballack|MF|92|Germany|Chelsea
-Mesut Ozil|MF|91|Germany|Arsenal
-Philipp Lahm|DF|92|Germany|Bayern
-Jerome Boateng|DF|89|Germany|Bayern
-Andreas Brehme|DF|90|Germany|Inter
-Paul Breitner|DF|91|Germany|Bayern
-Bertie Vogts|DF|89|Germany|Monchengladbach
-Gunter Netzer|MF|92|Germany|Real Madrid
-Wolfgang Overath|MF|91|Germany|Cologne
-Uwe Seeler|FW|93|Germany|Hamburg
-Fritz Walter|FW|93|Germany|Kaiserslautern
-Roberto Baggio|FW|95|Italy|Juventus
-Alessandro Del Piero|FW|94|Italy|Juventus
-Francesco Totti|FW|94|Italy|Roma
-Andrea Pirlo|MF|94|Italy|Juventus
-Gennaro Gattuso|MF|89|Italy|AC Milan
-Daniele De Rossi|MF|90|Italy|Roma
-Marco Tardelli|MF|90|Italy|Juventus
-Gianni Rivera|MF|94|Italy|AC Milan
-Sandro Mazzola|FW|93|Italy|Inter
-Paolo Rossi|FW|92|Italy|Juventus
-Christian Vieri|FW|91|Italy|Inter
-Filippo Inzaghi|FW|90|Italy|AC Milan
-Luca Toni|FW|89|Italy|Bayern
-Gianfranco Zola|FW|91|Italy|Chelsea
-Giuseppe Signori|FW|90|Italy|Lazio
-Roberto Mancini|FW|90|Italy|Sampdoria
-Gianluca Vialli|FW|91|Italy|Juventus
-Salvatore Schillaci|FW|88|Italy|Inter
-Giorgio Chiellini|DF|92|Italy|Juventus
-Leonardo Bonucci|DF|90|Italy|Juventus
-Andrea Barzagli|DF|89|Italy|Juventus
-Gianluca Zambrotta|DF|90|Italy|Barcelona
-Fabio Grosso|DF|86|Italy|Lyon
-Marco Materazzi|DF|88|Italy|Inter
-Ciro Ferrara|DF|90|Italy|Juventus
-Giuseppe Bergomi|DF|91|Italy|Inter
-Claudio Gentile|DF|90|Italy|Juventus
-Antonio Cabrini|DF|90|Italy|Juventus
-Gaetano Scirea|DF|93|Italy|Juventus
-Eusebio|FW|96|Portugal|Benfica
-Luis Figo|FW|94|Portugal|Real Madrid
-Rui Costa|MF|92|Portugal|AC Milan
-Deco|MF|91|Portugal|Barcelona
-Paulo Futre|FW|90|Portugal|Atletico Madrid
-Fernando Gomes|FW|90|Portugal|Porto
-Nene Tamagnini|FW|89|Portugal|Benfica
-Mario Coluna|MF|91|Portugal|Benfica
-Germano de Figueiredo|DF|89|Portugal|Benfica
-Humberto Coelho|DF|90|Portugal|Benfica
-Fernando Chalana|FW|89|Portugal|Benfica
-Paulo Sousa|MF|88|Portugal|Dortmund
-Sergio Conceicao|MF|87|Portugal|Lazio
-Nani|FW|87|Portugal|Man United
-Ricardo Quaresma|FW|86|Portugal|Porto
-Pepe|DF|90|Portugal|Porto
-Ricardo Carvalho|DF|91|Portugal|Chelsea
-Fernando Couto|DF|88|Portugal|Lazio
-Joao Pinto|FW|88|Portugal|Benfica
-Pauleta|FW|89|Portugal|PSG
-George Best|FW|95|Northern Ireland|Man United
-Denis Law|FW|94|Scotland|Man United
-Kenny Dalglish|FW|94|Scotland|Liverpool
-Graeme Souness|MF|91|Scotland|Liverpool
-Jim Baxter|MF|91|Scotland|Rangers
-John Greig|DF|89|Scotland|Rangers
-Billy McNeill|DF|90|Scotland|Celtic
-Jimmy Johnstone|FW|92|Scotland|Celtic
-Denis Irwin|DF|88|Ireland|Man United
-Roy Keane|MF|92|Ireland|Man United
-Paul McGrath|DF|90|Ireland|Aston Villa
-Liam Brady|MF|91|Ireland|Arsenal
-Johnny Giles|MF|90|Ireland|Leeds
-Robbie Keane|FW|89|Ireland|Tottenham
-Damien Duff|FW|86|Ireland|Chelsea
-Richard Dunne|DF|85|Ireland|Man City
-Ryan Giggs|FW|93|Wales|Man United
-Gareth Bale|FW|93|Wales|Real Madrid
-Ian Rush|FW|93|Wales|Liverpool
-John Charles|FW|94|Wales|Juventus
-Mark Hughes|FW|89|Wales|Man United
-Ashley Williams|DF|84|Wales|Swansea
-Chris Coleman|DF|82|Wales|Fulham
-Bobby Charlton|MF|95|England|Man United
-Paul Scholes|MF|93|England|Man United
-Steven Gerrard|MF|93|England|Liverpool
-Frank Lampard|MF|92|England|Chelsea
-David Beckham|MF|91|England|Real Madrid
-Wayne Rooney|FW|93|England|Man United
-Alan Shearer|FW|94|England|Newcastle
-Gary Lineker|FW|93|England|Tottenham
-Michael Owen|FW|91|England|Liverpool
-Jimmy Greaves|FW|94|England|Tottenham
-Stanley Matthews|FW|95|England|Blackpool
-Tom Finney|FW|94|England|Preston
-Kevin Keegan|FW|93|England|Liverpool
-Glenn Hoddle|MF|91|England|Tottenham
-Paul Gascoigne|MF|92|England|Tottenham
-Chris Waddle|FW|89|England|Marseille
-John Barnes|FW|91|England|Liverpool
-Ian Wright|FW|90|England|Arsenal
-Teddy Sheringham|FW|89|England|Man United
-Les Ferdinand|FW|88|England|Newcastle
-Andy Cole|FW|89|England|Man United
-Robbie Fowler|FW|90|England|Liverpool
-Jermain Defoe|FW|86|England|Tottenham
-Peter Crouch|FW|85|England|Stoke
-Emile Heskey|FW|84|England|Liverpool
-Darius Vassell|FW|82|England|Aston Villa
+const LEGENDS=`Lev Yashin|GK|94|Soviet Union|Dynamo Moscow
+Gordon Banks|GK|91|England|Leicester
+Dino Zoff|GK|91|Italy|Juventus
+Sepp Maier|GK|90|Germany|Bayern
+Peter Shilton|GK|89|England|Nottingham Forest
+Oliver Kahn|GK|93|Germany|Bayern
+Iker Casillas|GK|91|Spain|Real Madrid
+Gianluigi Buffon|GK|93|Italy|Juventus
+Peter Schmeichel|GK|90|Denmark|Man United
+Edwin van der Sar|GK|89|Netherlands|Man United
+Petr Cech|GK|89|Czechia|Chelsea
+Dida|GK|86|Brazil|AC Milan
+Victor Valdes|GK|85|Spain|Barcelona
+Jens Lehmann|GK|85|Germany|Arsenal
+Fabien Barthez|GK|85|France|Man United
+Claudio Taffarel|GK|86|Brazil|Parma
+Rene Higuita|GK|84|Colombia|Atletico Nacional
+Jose Luis Chilavert|GK|86|Paraguay|Velez
+Jorge Campos|GK|84|Mexico|Pumas
+Bruce Grobbelaar|GK|83|Zimbabwe|Liverpool
+Thomas N'Kono|GK|84|Cameroon|Espanyol
+Pat Jennings|GK|88|Northern Ireland|Tottenham
+Ray Clemence|GK|86|England|Liverpool
+David Seaman|GK|85|England|Arsenal
+Neville Southall|GK|86|Wales|Everton
+Jean-Marie Pfaff|GK|86|Belgium|Bayern
+Walter Zenga|GK|88|Italy|Inter
+Francesco Toldo|GK|85|Italy|Inter
+Santiago Canizares|GK|85|Spain|Valencia
+Andoni Zubizarreta|GK|86|Spain|Barcelona
+Harald Schumacher|GK|86|Germany|Cologne
+Rinat Dasayev|GK|88|Soviet Union|Spartak Moscow
+Ladislav Mazurkiewicz|GK|86|Uruguay|Penarol
+Amadeo Carrizo|GK|88|Argentina|River Plate
+Ubaldo Fillol|GK|89|Argentina|River Plate
+Sergio Goycochea|GK|83|Argentina|Racing
+Gilmar|GK|89|Brazil|Santos
+Emerson Leao|GK|86|Brazil|Palmeiras
+Carlos German|GK|83|Brazil|Corinthians
+Mark Schwarzer|GK|82|Australia|Fulham
+Brad Friedel|GK|83|USA|Blackburn
+Kasey Keller|GK|81|USA|Tottenham
+Tim Howard|GK|82|USA|Everton
+Yoshikatsu Kawaguchi|GK|81|Japan|Portsmouth
+Lee Woon-jae|GK|82|South Korea|Suwon
+Zeng Cheng|GK|80|China|Guangzhou
+Faryd Mondragon|GK|82|Colombia|Deportivo Cali
+Oscar Cordoba|GK|83|Colombia|Boca Juniors
+Rustu Recber|GK|85|Turkey|Fenerbahce
+Antonios Nikopolidis|GK|83|Greece|Olympiacos
+Dmitri Kharin|GK|82|Russia|Chelsea
+Shay Given|GK|83|Ireland|Newcastle
+Packie Bonner|GK|81|Ireland|Celtic
+Andy Goram|GK|82|Scotland|Rangers
+Jim Leighton|GK|81|Scotland|Aberdeen
+Paolo Maldini|DF|94|Italy|AC Milan
+Franz Beckenbauer|DF|94|Germany|Bayern
+Franco Baresi|DF|93|Italy|AC Milan
+Alessandro Nesta|DF|91|Italy|AC Milan
+Fabio Cannavaro|DF|90|Italy|Real Madrid
+Sergio Ramos|DF|90|Spain|Real Madrid
+Carles Puyol|DF|89|Spain|Barcelona
+Gerard Pique|DF|88|Spain|Barcelona
+Rio Ferdinand|DF|88|England|Man United
+Nemanja Vidic|DF|88|Serbia|Man United
+John Terry|DF|88|England|Chelsea
+Ashley Cole|DF|86|England|Chelsea
+Gary Neville|DF|83|England|Man United
+Sol Campbell|DF|85|England|Arsenal
+Tony Adams|DF|86|England|Arsenal
+Bobby Moore|DF|93|England|West Ham
+Jack Charlton|DF|85|England|Leeds
+Billy Wright|DF|86|England|Wolves
+Duncan Edwards|DF|89|England|Man United
+Cafu|DF|90|Brazil|AC Milan
+Roberto Carlos|DF|90|Brazil|Real Madrid
+Dani Alves|DF|89|Brazil|Barcelona
+Marcelo|DF|86|Brazil|Real Madrid
+Thiago Silva|DF|89|Brazil|Chelsea
+Lucio|DF|86|Brazil|Bayern
+Carlos Alberto|DF|90|Brazil|Santos
+Nilton Santos|DF|90|Brazil|Botafogo
+Djalma Santos|DF|89|Brazil|Palmeiras
+Mauro Ramos|DF|86|Brazil|Santos
+Aldair|DF|85|Brazil|Roma
+Javier Zanetti|DF|89|Argentina|Inter
+Daniel Passarella|DF|90|Argentina|River Plate
+Roberto Ayala|DF|85|Argentina|Valencia
+Walter Samuel|DF|85|Argentina|Inter
+Oscar Ruggeri|DF|84|Argentina|Real Madrid
+Paolo Montero|DF|85|Uruguay|Juventus
+Diego Godin|DF|86|Uruguay|Atletico Madrid
+Jose Nasazzi|DF|86|Uruguay|Nacional
+Elias Figueroa|DF|89|Chile|Internacional
+Ivan Zamorano|FW|85|Chile|Inter
+Marcelo Salas|FW|85|Chile|Lazio
+Leonel Sanchez|FW|84|Chile|Universidad de Chile
+Hector Chumpitaz|DF|86|Peru|Universitario
+Ruben Toribio Diaz|DF|83|Peru|Sporting Cristal
+Carlos Gamarra|DF|84|Paraguay|Atletico Madrid
+Francisco Arce|DF|82|Paraguay|Palmeiras
+Ivan Cordoba|DF|85|Colombia|Inter
+Mario Yepes|DF|83|Colombia|AC Milan
+Luis Amaranto Perea|DF|82|Colombia|Atletico Madrid
+Rafael Marquez|DF|86|Mexico|Barcelona
+Claudio Suarez|DF|83|Mexico|UNAM
+Salvador Reyes|FW|83|Mexico|Guadalajara
+Hugo Sanchez|FW|90|Mexico|Real Madrid
+Cuauhtemoc Blanco|FW|84|Mexico|America
+Jared Borgetti|FW|81|Mexico|Santos Laguna
+Landon Donovan|FW|84|USA|LA Galaxy
+Clint Dempsey|FW|82|USA|Fulham
+Brian McBride|FW|80|USA|Fulham
+Alexi Lalas|DF|78|USA|Padova
+Marcelo Balboa|DF|78|USA|Leon
+Eddie Pope|DF|79|USA|DC United
+Carlos Bocanegra|DF|79|USA|Fulham
+Steve Cherundolo|DF|79|USA|Hannover
+Atiba Hutchinson|MF|80|Canada|Besiktas
+Dwayne De Rosario|MF|79|Canada|Toronto FC
+Paul Stalteri|DF|76|Canada|Werder Bremen
+Jason de Vos|DF|75|Canada|Ipswich
+Craig Forrest|GK|76|Canada|West Ham
+Dwight Yorke|FW|85|Trinidad and Tobago|Man United
+Russell Latapy|MF|81|Trinidad and Tobago|Porto
+Shaka Hislop|GK|80|Trinidad and Tobago|West Ham
+Ricardo Gardner|DF|78|Jamaica|Bolton
+Ian Goodison|DF|75|Jamaica|Tranmere
+Winston Reid|DF|78|New Zealand|West Ham
+Ryan Nelsen|DF|79|New Zealand|Blackburn
+Ivan Vicelich|DF|75|New Zealand|Auckland City
+Chris Killen|FW|74|New Zealand|Celtic
+Wynton Rufer|FW|81|New Zealand|Werder Bremen
+Tim Cahill|MF|83|Australia|Everton
+Harry Kewell|FW|83|Australia|Liverpool
+Mark Viduka|FW|83|Australia|Leeds
+Brett Emerton|MF|78|Australia|Blackburn
+Lucas Neill|DF|78|Australia|West Ham
+Craig Moore|DF|77|Australia|Rangers
+Tony Popovic|DF|76|Australia|Crystal Palace
+Mark Bosnich|GK|81|Australia|Man United
+Zeljko Kalac|GK|78|Australia|AC Milan
+Hidetoshi Nakata|MF|84|Japan|Roma
+Shunsuke Nakamura|MF|82|Japan|Celtic
+Keisuke Honda|MF|81|Japan|AC Milan
+Shinji Kagawa|MF|82|Japan|Dortmund
+Shinji Okazaki|FW|80|Japan|Leicester
+Yasuhito Endo|MF|79|Japan|Gamba Osaka
+Makoto Hasebe|MF|78|Japan|Frankfurt
+Yuto Nagatomo|DF|79|Japan|Inter
+Maya Yoshida|DF|78|Japan|Southampton
+Park Ji-sung|MF|83|South Korea|Man United
+Cha Bum-kun|FW|84|South Korea|Frankfurt
+Ahn Jung-hwan|FW|80|South Korea|Perugia
+Hong Myung-bo|DF|82|South Korea|LA Galaxy
+Kim Nam-il|MF|78|South Korea|Feyenoord
+Lee Young-pyo|DF|79|South Korea|Tottenham
+Fan Zhiyi|DF|78|China|Crystal Palace
+Sun Jihai|DF|77|China|Man City
+Li Tie|MF|75|China|Everton
+Shao Jiayi|MF|75|China|1860 Munich
+Ali Daei|FW|84|Iran|Bayern
+Mehdi Mahdavikia|MF|80|Iran|Hamburg
+Karim Bagheri|MF|79|Iran|Charlton
+Javad Nekounam|MF|79|Iran|Osasuna
+Sami Al-Jaber|FW|80|Saudi Arabia|Al-Hilal
+Majed Abdullah|FW|83|Saudi Arabia|Al-Nassr
+Mohamed Al-Deayea|GK|82|Saudi Arabia|Al-Hilal
+Abbas Obeid|MF|76|Iraq|Al-Zawraa
+Younis Mahmoud|FW|80|Iraq|Al-Gharafa
+Nashat Akram|MF|78|Iraq|Twente
+Adnan Dirjal|DF|78|Iraq|Al-Rasheed
+Bashar Resan|MF|76|Iraq|Persepolis
+Ali Adnan|DF|76|Iraq|Udinese
+Noor Sabri|GK|76|Iraq|Al-Minaa
+George Weah|FW|90|Liberia|AC Milan
+Samuel Eto'o|FW|91|Cameroon|Barcelona
+Didier Drogba|FW|90|Ivory Coast|Chelsea
+Yaya Toure|MF|89|Ivory Coast|Man City
+Kolo Toure|DF|84|Ivory Coast|Arsenal
+Emmanuel Adebayor|FW|83|Togo|Arsenal
+Abedi Pele|MF|86|Ghana|Marseille
+Michael Essien|MF|86|Ghana|Chelsea
+Asamoah Gyan|FW|83|Ghana|Al-Ain
+Stephen Appiah|MF|82|Ghana|Fenerbahce
+Sulley Muntari|MF|81|Ghana|Inter
+Nwankwo Kanu|FW|85|Nigeria|Arsenal
+Jay-Jay Okocha|MF|86|Nigeria|Bolton
+Rashidi Yekini|FW|84|Nigeria|Vitoria Setubal
+Daniel Amokachi|FW|82|Nigeria|Everton
+Finidi George|FW|83|Nigeria|Ajax
+Sunday Oliseh|MF|82|Nigeria|Ajax
+Taribo West|DF|82|Nigeria|Inter
+Celestine Babayaro|DF|80|Nigeria|Chelsea
+Roger Milla|FW|86|Cameroon|Monaco
+Rigobert Song|DF|82|Cameroon|Liverpool
+Geremi|MF|81|Cameroon|Chelsea
+Marc-Vivien Foe|MF|82|Cameroon|Man City
+Patrick Mboma|FW|82|Cameroon|Parma
+Salif Keita|FW|86|Mali|Saint-Etienne
+Seydou Keita|MF|83|Mali|Barcelona
+Frederic Kanoute|FW|83|Mali|Sevilla
+Mahamadou Diarra|MF|82|Mali|Real Madrid
+El Hadji Diouf|FW|82|Senegal|Liverpool
+Papa Bouba Diop|MF|80|Senegal|Fulham
+Khalilou Fadiga|MF|80|Senegal|Inter
+Mustapha Hadji|MF|82|Morocco|Deportivo
+Noureddine Naybet|DF|83|Morocco|Deportivo
+Hassan Kachloul|MF|78|Morocco|Aston Villa
+Badou Zaki|GK|84|Morocco|Mallorca
+Rabah Madjer|FW|86|Algeria|Porto
+Lakhdar Belloumi|MF|84|Algeria|Mascara
+Islam Slimani|FW|79|Algeria|Leicester
+Hatem Trabelsi|DF|81|Tunisia|Ajax
+Radhi Jaidi|DF|78|Tunisia|Bolton
+Zoubeir Baya|MF|80|Tunisia|Freiburg
+Tarek Dhiab|MF|83|Tunisia|Esperance
+Hossam Hassan|FW|84|Egypt|Al-Ahly
+Mohamed Aboutrika|MF|85|Egypt|Al-Ahly
+Ahmed Hassan|MF|81|Egypt|Anderlecht
+Mido|FW|80|Egypt|Tottenham
+Wael Gomaa|DF|80|Egypt|Al-Ahly
+Essam El-Hadary|GK|82|Egypt|Al-Ahly
+Lucas Radebe|DF|83|South Africa|Leeds
+Benni McCarthy|FW|82|South Africa|Porto
+Steven Pienaar|MF|81|South Africa|Everton
+Aaron Mokoena|DF|78|South Africa|Blackburn
+Quinton Fortune|MF|78|South Africa|Man United
+Siphiwe Tshabalala|MF|78|South Africa|Kaizer Chiefs
+Kalusha Bwalya|FW|84|Zambia|PSV
+Christopher Katongo|FW|79|Zambia|Jomo Cosmos
+Dennis Oliech|FW|80|Kenya|Auxerre
+Victor Wanyama|MF|79|Kenya|Tottenham
+McDonald Mariga|MF|76|Kenya|Inter
+Peter Ndlovu|FW|81|Zimbabwe|Coventry
+Benjani Mwaruwari|FW|79|Zimbabwe|Portsmouth
+Knowledge Musona|FW|77|Zimbabwe|Anderlecht
+Xavi Hernandez|MF|93|Spain|Barcelona
+Andres Iniesta|MF|93|Spain|Barcelona
+Sergio Busquets|MF|89|Spain|Barcelona
+Xabi Alonso|MF|89|Spain|Bayern
+David Silva|MF|89|Spain|Man City
+Cesc Fabregas|MF|86|Spain|Chelsea
+Raul Gonzalez|FW|91|Spain|Real Madrid
+Fernando Torres|FW|89|Spain|Liverpool
+David Villa|FW|90|Spain|Barcelona
+Fernando Morientes|FW|85|Spain|Real Madrid
+Emilio Butragueno|FW|86|Spain|Real Madrid
+Alfredo Di Stefano|FW|96|Spain|Real Madrid
+Francisco Gento|FW|90|Spain|Real Madrid
+Luis Suarez Miramontes|MF|90|Spain|Inter
+Zinedine Zidane|MF|94|France|Real Madrid
+Michel Platini|MF|93|France|Juventus
+Thierry Henry|FW|93|France|Arsenal
+Just Fontaine|FW|91|France|Reims
+Raymond Kopa|FW|91|France|Real Madrid
+Eric Cantona|FW|90|France|Man United
+David Trezeguet|FW|88|France|Juventus
+Patrick Vieira|MF|89|France|Arsenal
+Claude Makelele|MF|88|France|Chelsea
+Lilian Thuram|DF|89|France|Barcelona
+Laurent Blanc|DF|88|France|Man United
+Marcel Desailly|DF|89|France|Chelsea
+Bixente Lizarazu|DF|85|France|Bayern
+Franck Ribery|FW|89|France|Bayern
+Karim Benzema|FW|90|France|Real Madrid
+Johan Cruyff|FW|96|Netherlands|Ajax
+Marco van Basten|FW|93|Netherlands|AC Milan
+Ruud Gullit|MF|91|Netherlands|AC Milan
+Frank Rijkaard|MF|90|Netherlands|AC Milan
+Dennis Bergkamp|FW|91|Netherlands|Arsenal
+Arjen Robben|FW|90|Netherlands|Bayern
+Robin van Persie|FW|89|Netherlands|Man United
+Wesley Sneijder|MF|88|Netherlands|Inter
+Rafael van der Vaart|MF|85|Netherlands|Tottenham
+Edgar Davids|MF|86|Netherlands|Juventus
+Clarence Seedorf|MF|89|Netherlands|AC Milan
+Patrick Kluivert|FW|88|Netherlands|Barcelona
+Ruud van Nistelrooy|FW|90|Netherlands|Man United
+Ronald Koeman|DF|88|Netherlands|Barcelona
+Frank de Boer|DF|86|Netherlands|Ajax
+Jaap Stam|DF|89|Netherlands|Man United
+Giovanni van Bronckhorst|DF|84|Netherlands|Barcelona
+Phillip Cocu|MF|85|Netherlands|Barcelona
+Dirk Kuyt|FW|83|Netherlands|Liverpool
+Lothar Matthaus|MF|93|Germany|Bayern
+Gerd Muller|FW|93|Germany|Bayern
+Karl-Heinz Rummenigge|FW|91|Germany|Bayern
+Jurgen Klinsmann|FW|89|Germany|Tottenham
+Rudi Voller|FW|86|Germany|Marseille
+Miroslav Klose|FW|88|Germany|Lazio
+Toni Kroos|MF|90|Germany|Real Madrid
+Bastian Schweinsteiger|MF|88|Germany|Bayern
+Michael Ballack|MF|89|Germany|Chelsea
+Mesut Ozil|MF|88|Germany|Arsenal
+Philipp Lahm|DF|89|Germany|Bayern
+Jerome Boateng|DF|85|Germany|Bayern
+Andreas Brehme|DF|86|Germany|Inter
+Paul Breitner|DF|88|Germany|Bayern
+Bertie Vogts|DF|85|Germany|Monchengladbach
+Gunter Netzer|MF|89|Germany|Real Madrid
+Wolfgang Overath|MF|88|Germany|Cologne
+Uwe Seeler|FW|90|Germany|Hamburg
+Fritz Walter|FW|90|Germany|Kaiserslautern
+Roberto Baggio|FW|93|Italy|Juventus
+Alessandro Del Piero|FW|91|Italy|Juventus
+Francesco Totti|FW|91|Italy|Roma
+Andrea Pirlo|MF|91|Italy|Juventus
+Gennaro Gattuso|MF|85|Italy|AC Milan
+Daniele De Rossi|MF|86|Italy|Roma
+Marco Tardelli|MF|86|Italy|Juventus
+Gianni Rivera|MF|91|Italy|AC Milan
+Sandro Mazzola|FW|90|Italy|Inter
+Paolo Rossi|FW|89|Italy|Juventus
+Christian Vieri|FW|88|Italy|Inter
+Filippo Inzaghi|FW|86|Italy|AC Milan
+Luca Toni|FW|85|Italy|Bayern
+Gianfranco Zola|FW|88|Italy|Chelsea
+Giuseppe Signori|FW|86|Italy|Lazio
+Roberto Mancini|FW|86|Italy|Sampdoria
+Gianluca Vialli|FW|88|Italy|Juventus
+Salvatore Schillaci|FW|84|Italy|Inter
+Giorgio Chiellini|DF|89|Italy|Juventus
+Leonardo Bonucci|DF|86|Italy|Juventus
+Andrea Barzagli|DF|85|Italy|Juventus
+Gianluca Zambrotta|DF|86|Italy|Barcelona
+Fabio Grosso|DF|82|Italy|Lyon
+Marco Materazzi|DF|84|Italy|Inter
+Ciro Ferrara|DF|86|Italy|Juventus
+Giuseppe Bergomi|DF|88|Italy|Inter
+Claudio Gentile|DF|86|Italy|Juventus
+Antonio Cabrini|DF|86|Italy|Juventus
+Gaetano Scirea|DF|90|Italy|Juventus
+Eusebio|FW|94|Portugal|Benfica
+Luis Figo|FW|91|Portugal|Real Madrid
+Rui Costa|MF|89|Portugal|AC Milan
+Deco|MF|88|Portugal|Barcelona
+Paulo Futre|FW|86|Portugal|Atletico Madrid
+Fernando Gomes|FW|86|Portugal|Porto
+Nene Tamagnini|FW|85|Portugal|Benfica
+Mario Coluna|MF|88|Portugal|Benfica
+Germano de Figueiredo|DF|85|Portugal|Benfica
+Humberto Coelho|DF|86|Portugal|Benfica
+Fernando Chalana|FW|85|Portugal|Benfica
+Paulo Sousa|MF|84|Portugal|Dortmund
+Sergio Conceicao|MF|83|Portugal|Lazio
+Nani|FW|83|Portugal|Man United
+Ricardo Quaresma|FW|82|Portugal|Porto
+Pepe|DF|86|Portugal|Porto
+Ricardo Carvalho|DF|88|Portugal|Chelsea
+Fernando Couto|DF|84|Portugal|Lazio
+Joao Pinto|FW|84|Portugal|Benfica
+Pauleta|FW|85|Portugal|PSG
+George Best|FW|93|Northern Ireland|Man United
+Denis Law|FW|91|Scotland|Man United
+Kenny Dalglish|FW|91|Scotland|Liverpool
+Graeme Souness|MF|88|Scotland|Liverpool
+Jim Baxter|MF|88|Scotland|Rangers
+John Greig|DF|85|Scotland|Rangers
+Billy McNeill|DF|86|Scotland|Celtic
+Jimmy Johnstone|FW|89|Scotland|Celtic
+Denis Irwin|DF|84|Ireland|Man United
+Roy Keane|MF|89|Ireland|Man United
+Paul McGrath|DF|86|Ireland|Aston Villa
+Liam Brady|MF|88|Ireland|Arsenal
+Johnny Giles|MF|86|Ireland|Leeds
+Robbie Keane|FW|85|Ireland|Tottenham
+Damien Duff|FW|82|Ireland|Chelsea
+Richard Dunne|DF|81|Ireland|Man City
+Ryan Giggs|FW|90|Wales|Man United
+Gareth Bale|FW|90|Wales|Real Madrid
+Ian Rush|FW|90|Wales|Liverpool
+John Charles|FW|91|Wales|Juventus
+Mark Hughes|FW|85|Wales|Man United
+Ashley Williams|DF|80|Wales|Swansea
+Chris Coleman|DF|78|Wales|Fulham
+Bobby Charlton|MF|93|England|Man United
+Paul Scholes|MF|90|England|Man United
+Steven Gerrard|MF|90|England|Liverpool
+Frank Lampard|MF|89|England|Chelsea
+David Beckham|MF|88|England|Real Madrid
+Wayne Rooney|FW|90|England|Man United
+Alan Shearer|FW|91|England|Newcastle
+Gary Lineker|FW|90|England|Tottenham
+Michael Owen|FW|88|England|Liverpool
+Jimmy Greaves|FW|91|England|Tottenham
+Stanley Matthews|FW|93|England|Blackpool
+Tom Finney|FW|91|England|Preston
+Kevin Keegan|FW|90|England|Liverpool
+Glenn Hoddle|MF|88|England|Tottenham
+Paul Gascoigne|MF|89|England|Tottenham
+Chris Waddle|FW|85|England|Marseille
+John Barnes|FW|88|England|Liverpool
+Ian Wright|FW|86|England|Arsenal
+Teddy Sheringham|FW|85|England|Man United
+Les Ferdinand|FW|84|England|Newcastle
+Andy Cole|FW|85|England|Man United
+Robbie Fowler|FW|86|England|Liverpool
+Jermain Defoe|FW|82|England|Tottenham
+Peter Crouch|FW|81|England|Stoke
+Emile Heskey|FW|80|England|Liverpool
+Darius Vassell|FW|78|England|Aston Villa
 Pele|FW|98|Brazil|Santos
 Diego Maradona|FW|98|Argentina|Napoli
-Ronaldo Nazario|FW|97|Brazil|Real Madrid
-Ronaldinho|FW|96|Brazil|Barcelona
-Zico|MF|95|Brazil|Flamengo
-Romario|FW|95|Brazil|Barcelona
-Rivaldo|FW|94|Brazil|Barcelona
-Kaka|MF|94|Brazil|AC Milan
-Garrincha|FW|96|Brazil|Botafogo
-Jairzinho|FW|93|Brazil|Botafogo
-Rivelino|MF|93|Brazil|Corinthians
-Socrates|MF|93|Brazil|Corinthians
-Falcao|MF|93|Brazil|Roma
-Tostao|FW|93|Brazil|Cruzeiro
-Ademir da Guia|MF|92|Brazil|Palmeiras
-Didi|MF|94|Brazil|Botafogo
-Vava|FW|92|Brazil|Palmeiras
-Bebeto|FW|91|Brazil|Deportivo
-Careca|FW|91|Brazil|Napoli
-Muller|FW|88|Brazil|Sao Paulo
-Raí|MF|90|Brazil|PSG
-Juninho Paulista|MF|88|Brazil|Middlesbrough
-Denilson|FW|87|Brazil|Real Betis
-Robinho|FW|88|Brazil|Real Madrid
-Adriano|FW|90|Brazil|Inter
-Lionel Scaloni|DF|83|Argentina|Deportivo
-Gabriel Batistuta|FW|94|Argentina|Fiorentina
-Mario Kempes|FW|93|Argentina|Valencia
-Omar Sivori|FW|94|Argentina|Juventus
-Jose Manuel Moreno|FW|94|Argentina|River Plate
-Adolfo Pedernera|FW|93|Argentina|River Plate
-Angel Labruna|FW|92|Argentina|River Plate
-Rene Houseman|FW|90|Argentina|Huracan
-Osvaldo Ardiles|MF|90|Argentina|Tottenham
-Ricardo Bochini|MF|91|Argentina|Independiente
-Juan Roman Riquelme|MF|93|Argentina|Boca Juniors
-Pablo Aimar|MF|90|Argentina|Valencia
-Javier Saviola|FW|88|Argentina|Barcelona
-Carlos Tevez|FW|91|Argentina|Man City
-Sergio Aguero|FW|93|Argentina|Man City
-Gonzalo Higuain|FW|90|Argentina|Napoli
-Javier Mascherano|MF|90|Argentina|Barcelona
-Esteban Cambiasso|MF|89|Argentina|Inter
-Fernando Redondo|MF|91|Argentina|Real Madrid
-Diego Simeone|MF|89|Argentina|Atletico Madrid
-Claudio Caniggia|FW|89|Argentina|Roma
-Hernan Crespo|FW|92|Argentina|Inter
-Enzo Francescoli|MF|93|Uruguay|River Plate
-Alvaro Recoba|FW|90|Uruguay|Inter
-Diego Forlan|FW|92|Uruguay|Atletico Madrid
-Ruben Sosa|FW|89|Uruguay|Lazio
-Carlos Aguilera|FW|87|Uruguay|Genoa
-Alcides Ghiggia|FW|91|Uruguay|Penarol
-Juan Schiaffino|FW|93|Uruguay|AC Milan
-Obdulio Varela|MF|92|Uruguay|Penarol
-Pedro Rocha|MF|91|Uruguay|Sao Paulo
-Fernando Morena|FW|90|Uruguay|Penarol
-Teofilo Cubillas|MF|93|Peru|Alianza Lima
-Hugo Sotil|FW|89|Peru|Barcelona
-Cesar Cueto|MF|89|Peru|Alianza Lima
-Julio Cesar Uribe|MF|88|Peru|Sporting Cristal
-Claudio Pizarro|FW|88|Peru|Bayern
-Jefferson Farfan|FW|87|Peru|Schalke
-Paolo Guerrero|FW|87|Peru|Flamengo
-Roberto Palacios|MF|85|Peru|Sporting Cristal
-Carlos Valderrama|MF|92|Colombia|Atletico Junior
-Faustino Asprilla|FW|90|Colombia|Newcastle
-Freddy Rincon|MF|88|Colombia|Corinthians
-Adolfo Valencia|FW|86|Colombia|Bayern
-Radamel Falcao|FW|91|Colombia|Atletico Madrid
-Teofilo Gutierrez|FW|84|Colombia|River Plate
-Jackson Martinez|FW|86|Colombia|Porto
-Jose Saturnino Cardozo|FW|90|Paraguay|Toluca
-Roque Santa Cruz|FW|87|Paraguay|Bayern
-Nelson Haedo Valdez|FW|84|Paraguay|Dortmund
-Salvador Cabanas|FW|87|Paraguay|America
-Arsenio Erico|FW|94|Paraguay|Independiente
-Aurelio Gonzalez|FW|90|Paraguay|Olimpia
-Romero Gamarra|MF|85|Paraguay|New York Red Bulls
-Justo Villar|GK|85|Paraguay|Valladolid
-Marco Etcheverry|MF|89|Bolivia|DC United
-Erwin Sanchez|MF|87|Bolivia|Boavista
-Julio Cesar Baldivieso|MF|86|Bolivia|Barcelona SC
-Marcelo Moreno|FW|84|Bolivia|Cruzeiro
-Juan Manuel Pena|DF|84|Bolivia|Villarreal
-Luis Cristaldo|MF|83|Bolivia|Bolivar
-Agustin Ugarte|MF|82|Bolivia|Bolivar
-Alex Aguinaga|MF|88|Ecuador|Necaxa
-Ivan Kaviedes|FW|85|Ecuador|Crystal Palace
-Agustin Delgado|FW|86|Ecuador|Southampton
-Antonio Valencia|MF|87|Ecuador|Man United
-Felipe Caicedo|FW|84|Ecuador|Lazio
-Christian Benitez|FW|86|Ecuador|America
-Segundo Castillo|MF|82|Ecuador|Wolves
-Ulises de la Cruz|DF|82|Ecuador|Aston Villa
-Ivan Hurtado|DF|84|Ecuador|Pachuca
-Alberto Spencer|FW|92|Ecuador|Penarol
-Juan Carlos Oblitas|FW|87|Peru|Universitario
-Ernesto Labarthe|FW|82|Peru|Sporting Cristal
-Flavio Maestri|FW|83|Peru|Universidad de Chile
-Andres Mendoza|FW|83|Peru|Club Brugge
-Zlatan Ibrahimovic|FW|93|Sweden|Milan
-Oguchi Onyewu|DF|80|USA|Milan
-Alf-Inge Haaland|DF|80|Norway|Man City
-Alvaro Arbeloa|DF|83|Spain|Real Madrid
-Andriy Shevchenko|FW|92|Ukraine|Milan
-Brian Laudrup|FW|89|Denmark|Rangers
-Michael Laudrup|MF|92|Denmark|Barcelona
-Craig Bellamy|FW|84|Wales|Liverpool
-John Arne Riise|DF|84|Norway|Liverpool
-Didier Deschamps|MF|87|France|Juventus
-Diego Costa|FW|87|Spain|Chelsea
-Diego Milito|FW|88|Argentina|Inter
-Gabriel Milito|DF|85|Argentina|Barcelona
-Emmanuel Petit|MF|86|France|Arsenal
-Enrico Chiesa|FW|86|Italy|Parma
-Fabio da Silva|DF|82|Brazil|Man Utd
-Rafael da Silva|DF|83|Brazil|Man Utd
-Joey Barton|MF|80|England|Newcastle
-Ousmane Dabo|MF|79|France|Lazio
-Kieron Dyer|MF|81|England|Newcastle
-Lee Bowyer|MF|82|England|Leeds
-Lars Bender|MF|84|Germany|Leverkusen
-Sven Bender|DF|84|Germany|Dortmund
-Jorge Burruchaga|MF|86|Argentina|Nantes
-Nicklas Bendtner|FW|80|Denmark|Arsenal
-Samir Nasri|MF|86|France|Arsenal
-William Gallas|DF|87|France|Arsenal
-Shaun Wright-Phillips|FW|84|England|Man City
-Ronald de Boer|MF|88|Netherlands|Ajax
-Phil Neville|DF|84|England|Man Utd
-Duong Hong Son|GK|78|Vietnam|Ha Noi T&T
-Tran Cong Minh|DF|77|Vietnam|Dong Thap
-Nguyen Hong Son|MF|82|Vietnam|The Cong
-Pham Van Quyen|FW|80|Vietnam|Song Lam Nghe An
-Le Huynh Duc|FW|83|Vietnam|Cong An Ho Chi Minh City
-Le Cong Vinh|FW|84|Vietnam|Song Lam Nghe An
-Subrata Pal|GK|76|India|Mohun Bagan
-Gouramangi Singh|DF|75|India|Churchill Brothers
-Bhaichung Bhutia|FW|81|India|East Bengal
-I M Vijayan|FW|80|India|Mohun Bagan
-Sunil Chhetri|FW|82|India|Bengaluru
-Kurniawan Dwi Yulianto|FW|79|Indonesia|Persebaya
-Bambang Pamungkas|FW|81|Indonesia|Persija
-Boaz Solossa|FW|79|Indonesia|Persipura
-Cristian Gonzales|FW|80|Indonesia|Arema
-Irfan Bachdim|FW|77|Indonesia|Bali United
-Roland Muller|GK|76|Philippines|Ceres-Negros
-Stephan Schrock|MF|79|Philippines|Frankfurt
-Phil Younghusband|FW|79|Philippines|Loyola Sparks
-James Younghusband|MF|76|Philippines|Loyola Sparks
-Kawin Thamsatchanan|GK|79|Thailand|Muangthong United
-Datsakorn Thonglao|MF|79|Thailand|Muangthong United
-Kiatisuk Senamuang|FW|84|Thailand|Hoang Anh Gia Lai
-Teeratep Winothai|FW|78|Thailand|BEC Tero Sasana
-Sarayoot Chaikamdee|FW|78|Thailand|Port FC
-Khairul Fahmi|GK|76|Malaysia|Kelantan
-Shukor Adan|DF|76|Malaysia|Felda United
-Safee Sali|FW|80|Malaysia|Johor Darul Ta'zim
-Mokhtar Dahari|FW|85|Malaysia|Selangor
-Dollah Salleh|FW|80|Malaysia|Selangor
-Jiang Jin|GK|80|China|Tianjin Teda
-Li Weifeng|DF|81|China|Shenzhen
-Zheng Zhi|MF|82|China|Guangzhou
-Hao Haidong|FW|83|China|Dalian Shide
-Yang Chen|FW|80|China|Frankfurt
-Gao Lin|FW|81|China|Guangzhou
-Jaffar Khan|GK|72|Pakistan|Pakistan Army
-Zesh Rehman|DF|76|Pakistan|Fulham
-Kaleemullah Khan|FW|74|Pakistan|Dordoi Bishkek
-Aminul Haque|GK|72|Bangladesh|Mohammedan
-Monem Munna|DF|76|Bangladesh|Abahani
-Alfaz Ahmed|FW|75|Bangladesh|Abahani
-Peter Rufai|GK|85|Nigeria|Deportivo
-Uche Okechukwu|DF|85|Nigeria|Fenerbahce
-Mutiu Adepoju|MF|84|Nigeria|Racing
-Emmanuel Amuneke|FW|86|Nigeria|Barcelona
-Victor Ikpeba|FW|86|Nigeria|Monaco
-Obafemi Martins|FW|85|Nigeria|Inter
-Musa Otieno|DF|78|Kenya|Santos Cape Town
-Robert Mambo|MF|77|Kenya|Viking
-Allan Wanga|FW|76|Kenya|AFC Leopards
-Shimelis Bekele|MF|80|Ethiopia|Petrojet
-Saladin Said|FW|79|Ethiopia|Al-Ahly
-Getaneh Kebede|FW|78|Ethiopia|Saint George
-Fikru Teferra|FW|76|Ethiopia|SuperSport United
-Ally Mayay|DF|74|Tanzania|Simba
-Athumani Iddi|MF|75|Tanzania|Young Africans
-Mrisho Ngassa|FW|75|Tanzania|Young Africans
-Ibrahim Sekagya|DF|80|Uganda|New York Red Bulls
-David Obua|MF|81|Uganda|Hearts
-Geoffrey Massa|FW|78|Uganda|University of Pretoria
-Emmanuel Okwi|FW|79|Uganda|Simba
-Farouk Miya|MF|79|Uganda|Standard Liege
-Ignatiy Nesterov|GK|78|Uzbekistan|Bunyodkor
-Server Djeparov|MF|82|Uzbekistan|Bunyodkor
-Maksim Shatskikh|FW|83|Uzbekistan|Dynamo Kyiv
-Carlos Fernandes|GK|79|Angola|Boavista
-Akwa|FW|82|Angola|Al-Wakrah
-Flavio Amado|FW|81|Angola|Al-Ahly
-Chiquinho Conde|FW|80|Mozambique|Sporting CP
-Tico-Tico|FW|81|Mozambique|Jomo Cosmos
-Dario Monteiro|FW|78|Mozambique|Academica
-Robert Kidiaba|GK|80|DR Congo|TP Mazembe
-Shabani Nonda|FW|86|DR Congo|Monaco
-Dieumerci Mbokani|FW|85|DR Congo|Anderlecht
-Lomana LuaLua|FW|83|DR Congo|Portsmouth
-Juan Arango|MF|86|Venezuela|Monchengladbach
-Tomas Rincon|MF|82|Venezuela|Torino
-Giancarlo Maldonado|FW|80|Venezuela|Atlante
-Carlos Ruiz|FW|84|Guatemala|LA Galaxy
-Dwight Pezzarossi|FW|79|Guatemala|Comunicaciones
+Ronaldo Nazario|FW|96|Brazil|Real Madrid
+Ronaldinho|FW|94|Brazil|Barcelona
+Zico|MF|93|Brazil|Flamengo
+Romario|FW|93|Brazil|Barcelona
+Rivaldo|FW|91|Brazil|Barcelona
+Kaka|MF|91|Brazil|AC Milan
+Garrincha|FW|94|Brazil|Botafogo
+Jairzinho|FW|90|Brazil|Botafogo
+Rivelino|MF|90|Brazil|Corinthians
+Socrates|MF|90|Brazil|Corinthians
+Falcao|MF|90|Brazil|Roma
+Tostao|FW|90|Brazil|Cruzeiro
+Ademir da Guia|MF|89|Brazil|Palmeiras
+Didi|MF|91|Brazil|Botafogo
+Vava|FW|89|Brazil|Palmeiras
+Bebeto|FW|88|Brazil|Deportivo
+Careca|FW|88|Brazil|Napoli
+Muller|FW|84|Brazil|Sao Paulo
+Raí|MF|86|Brazil|PSG
+Juninho Paulista|MF|84|Brazil|Middlesbrough
+Denilson|FW|83|Brazil|Real Betis
+Robinho|FW|84|Brazil|Real Madrid
+Adriano|FW|86|Brazil|Inter
+Lionel Scaloni|DF|79|Argentina|Deportivo
+Gabriel Batistuta|FW|91|Argentina|Fiorentina
+Mario Kempes|FW|90|Argentina|Valencia
+Omar Sivori|FW|91|Argentina|Juventus
+Jose Manuel Moreno|FW|91|Argentina|River Plate
+Adolfo Pedernera|FW|90|Argentina|River Plate
+Angel Labruna|FW|89|Argentina|River Plate
+Rene Houseman|FW|86|Argentina|Huracan
+Osvaldo Ardiles|MF|86|Argentina|Tottenham
+Ricardo Bochini|MF|88|Argentina|Independiente
+Juan Roman Riquelme|MF|90|Argentina|Boca Juniors
+Pablo Aimar|MF|86|Argentina|Valencia
+Javier Saviola|FW|84|Argentina|Barcelona
+Carlos Tevez|FW|88|Argentina|Man City
+Sergio Aguero|FW|90|Argentina|Man City
+Gonzalo Higuain|FW|86|Argentina|Napoli
+Javier Mascherano|MF|86|Argentina|Barcelona
+Esteban Cambiasso|MF|85|Argentina|Inter
+Fernando Redondo|MF|88|Argentina|Real Madrid
+Diego Simeone|MF|85|Argentina|Atletico Madrid
+Claudio Caniggia|FW|85|Argentina|Roma
+Hernan Crespo|FW|89|Argentina|Inter
+Enzo Francescoli|MF|90|Uruguay|River Plate
+Alvaro Recoba|FW|86|Uruguay|Inter
+Diego Forlan|FW|89|Uruguay|Atletico Madrid
+Ruben Sosa|FW|85|Uruguay|Lazio
+Carlos Aguilera|FW|83|Uruguay|Genoa
+Alcides Ghiggia|FW|88|Uruguay|Penarol
+Juan Schiaffino|FW|90|Uruguay|AC Milan
+Obdulio Varela|MF|89|Uruguay|Penarol
+Pedro Rocha|MF|88|Uruguay|Sao Paulo
+Fernando Morena|FW|86|Uruguay|Penarol
+Teofilo Cubillas|MF|90|Peru|Alianza Lima
+Hugo Sotil|FW|85|Peru|Barcelona
+Cesar Cueto|MF|85|Peru|Alianza Lima
+Julio Cesar Uribe|MF|84|Peru|Sporting Cristal
+Claudio Pizarro|FW|84|Peru|Bayern
+Jefferson Farfan|FW|83|Peru|Schalke
+Paolo Guerrero|FW|83|Peru|Flamengo
+Roberto Palacios|MF|81|Peru|Sporting Cristal
+Carlos Valderrama|MF|89|Colombia|Atletico Junior
+Faustino Asprilla|FW|86|Colombia|Newcastle
+Freddy Rincon|MF|84|Colombia|Corinthians
+Adolfo Valencia|FW|82|Colombia|Bayern
+Radamel Falcao|FW|88|Colombia|Atletico Madrid
+Teofilo Gutierrez|FW|80|Colombia|River Plate
+Jackson Martinez|FW|82|Colombia|Porto
+Jose Saturnino Cardozo|FW|86|Paraguay|Toluca
+Roque Santa Cruz|FW|83|Paraguay|Bayern
+Nelson Haedo Valdez|FW|80|Paraguay|Dortmund
+Salvador Cabanas|FW|83|Paraguay|America
+Arsenio Erico|FW|91|Paraguay|Independiente
+Aurelio Gonzalez|FW|86|Paraguay|Olimpia
+Romero Gamarra|MF|81|Paraguay|New York Red Bulls
+Justo Villar|GK|81|Paraguay|Valladolid
+Marco Etcheverry|MF|85|Bolivia|DC United
+Erwin Sanchez|MF|83|Bolivia|Boavista
+Julio Cesar Baldivieso|MF|82|Bolivia|Barcelona SC
+Marcelo Moreno|FW|80|Bolivia|Cruzeiro
+Juan Manuel Pena|DF|80|Bolivia|Villarreal
+Luis Cristaldo|MF|79|Bolivia|Bolivar
+Agustin Ugarte|MF|78|Bolivia|Bolivar
+Alex Aguinaga|MF|84|Ecuador|Necaxa
+Ivan Kaviedes|FW|81|Ecuador|Crystal Palace
+Agustin Delgado|FW|82|Ecuador|Southampton
+Antonio Valencia|MF|83|Ecuador|Man United
+Felipe Caicedo|FW|80|Ecuador|Lazio
+Christian Benitez|FW|82|Ecuador|America
+Segundo Castillo|MF|78|Ecuador|Wolves
+Ulises de la Cruz|DF|78|Ecuador|Aston Villa
+Ivan Hurtado|DF|80|Ecuador|Pachuca
+Alberto Spencer|FW|89|Ecuador|Penarol
+Juan Carlos Oblitas|FW|83|Peru|Universitario
+Ernesto Labarthe|FW|78|Peru|Sporting Cristal
+Flavio Maestri|FW|79|Peru|Universidad de Chile
+Andres Mendoza|FW|79|Peru|Club Brugge
+Zlatan Ibrahimovic|FW|90|Sweden|Milan
+Oguchi Onyewu|DF|76|USA|Milan
+Alf-Inge Haaland|DF|76|Norway|Man City
+Alvaro Arbeloa|DF|79|Spain|Real Madrid
+Andriy Shevchenko|FW|89|Ukraine|Milan
+Brian Laudrup|FW|85|Denmark|Rangers
+Michael Laudrup|MF|89|Denmark|Barcelona
+Craig Bellamy|FW|80|Wales|Liverpool
+John Arne Riise|DF|80|Norway|Liverpool
+Didier Deschamps|MF|83|France|Juventus
+Diego Costa|FW|83|Spain|Chelsea
+Diego Milito|FW|84|Argentina|Inter
+Gabriel Milito|DF|81|Argentina|Barcelona
+Emmanuel Petit|MF|82|France|Arsenal
+Enrico Chiesa|FW|82|Italy|Parma
+Fabio da Silva|DF|78|Brazil|Man Utd
+Rafael da Silva|DF|79|Brazil|Man Utd
+Joey Barton|MF|76|England|Newcastle
+Ousmane Dabo|MF|75|France|Lazio
+Kieron Dyer|MF|77|England|Newcastle
+Lee Bowyer|MF|78|England|Leeds
+Lars Bender|MF|80|Germany|Leverkusen
+Sven Bender|DF|80|Germany|Dortmund
+Jorge Burruchaga|MF|82|Argentina|Nantes
+Nicklas Bendtner|FW|76|Denmark|Arsenal
+Samir Nasri|MF|82|France|Arsenal
+William Gallas|DF|83|France|Arsenal
+Shaun Wright-Phillips|FW|80|England|Man City
+Ronald de Boer|MF|84|Netherlands|Ajax
+Phil Neville|DF|80|England|Man Utd
+Duong Hong Son|GK|74|Vietnam|Ha Noi T&T
+Tran Cong Minh|DF|74|Vietnam|Dong Thap
+Nguyen Hong Son|MF|75|Vietnam|The Cong
+Pham Van Quyen|FW|74|Vietnam|Song Lam Nghe An
+Le Huynh Duc|FW|76|Vietnam|Cong An Ho Chi Minh City
+Le Cong Vinh|FW|77|Vietnam|Song Lam Nghe An
+Subrata Pal|GK|73|India|Mohun Bagan
+Gouramangi Singh|DF|72|India|Churchill Brothers
+Bhaichung Bhutia|FW|75|India|East Bengal
+I M Vijayan|FW|74|India|Mohun Bagan
+Sunil Chhetri|FW|78|India|Bengaluru
+Kurniawan Dwi Yulianto|FW|75|Indonesia|Persebaya
+Bambang Pamungkas|FW|76|Indonesia|Persija
+Boaz Solossa|FW|75|Indonesia|Persipura
+Cristian Gonzales|FW|74|Indonesia|Arema
+Irfan Bachdim|FW|74|Indonesia|Bali United
+Roland Muller|GK|73|Philippines|Ceres-Negros
+Stephan Schrock|MF|75|Philippines|Frankfurt
+Phil Younghusband|FW|74|Philippines|Loyola Sparks
+James Younghusband|MF|73|Philippines|Loyola Sparks
+Kawin Thamsatchanan|GK|75|Thailand|Muangthong United
+Datsakorn Thonglao|MF|75|Thailand|Muangthong United
+Kiatisuk Senamuang|FW|78|Thailand|Hoang Anh Gia Lai
+Teeratep Winothai|FW|74|Thailand|BEC Tero Sasana
+Sarayoot Chaikamdee|FW|74|Thailand|Port FC
+Khairul Fahmi|GK|73|Malaysia|Kelantan
+Shukor Adan|DF|73|Malaysia|Felda United
+Safee Sali|FW|74|Malaysia|Johor Darul Ta'zim
+Mokhtar Dahari|FW|79|Malaysia|Selangor
+Dollah Salleh|FW|74|Malaysia|Selangor
+Jiang Jin|GK|76|China|Tianjin Teda
+Li Weifeng|DF|77|China|Shenzhen
+Zheng Zhi|MF|78|China|Guangzhou
+Hao Haidong|FW|79|China|Dalian Shide
+Yang Chen|FW|76|China|Frankfurt
+Gao Lin|FW|77|China|Guangzhou
+Jaffar Khan|GK|70|Pakistan|Pakistan Army
+Zesh Rehman|DF|73|Pakistan|Fulham
+Kaleemullah Khan|FW|71|Pakistan|Dordoi Bishkek
+Aminul Haque|GK|70|Bangladesh|Mohammedan
+Monem Munna|DF|70|Bangladesh|Abahani
+Alfaz Ahmed|FW|70|Bangladesh|Abahani
+Peter Rufai|GK|81|Nigeria|Deportivo
+Uche Okechukwu|DF|81|Nigeria|Fenerbahce
+Mutiu Adepoju|MF|80|Nigeria|Racing
+Emmanuel Amuneke|FW|82|Nigeria|Barcelona
+Victor Ikpeba|FW|82|Nigeria|Monaco
+Obafemi Martins|FW|81|Nigeria|Inter
+Musa Otieno|DF|74|Kenya|Santos Cape Town
+Robert Mambo|MF|74|Kenya|Viking
+Allan Wanga|FW|73|Kenya|AFC Leopards
+Shimelis Bekele|MF|76|Ethiopia|Petrojet
+Saladin Said|FW|75|Ethiopia|Al-Ahly
+Getaneh Kebede|FW|74|Ethiopia|Saint George
+Fikru Teferra|FW|73|Ethiopia|SuperSport United
+Ally Mayay|DF|71|Tanzania|Simba
+Athumani Iddi|MF|72|Tanzania|Young Africans
+Mrisho Ngassa|FW|72|Tanzania|Young Africans
+Ibrahim Sekagya|DF|76|Uganda|New York Red Bulls
+David Obua|MF|77|Uganda|Hearts
+Geoffrey Massa|FW|74|Uganda|University of Pretoria
+Emmanuel Okwi|FW|75|Uganda|Simba
+Farouk Miya|MF|75|Uganda|Standard Liege
+Ignatiy Nesterov|GK|74|Uzbekistan|Bunyodkor
+Server Djeparov|MF|78|Uzbekistan|Bunyodkor
+Maksim Shatskikh|FW|79|Uzbekistan|Dynamo Kyiv
+Carlos Fernandes|GK|75|Angola|Boavista
+Akwa|FW|78|Angola|Al-Wakrah
+Flavio Amado|FW|77|Angola|Al-Ahly
+Chiquinho Conde|FW|76|Mozambique|Sporting CP
+Tico-Tico|FW|77|Mozambique|Jomo Cosmos
+Dario Monteiro|FW|74|Mozambique|Academica
+Robert Kidiaba|GK|76|DR Congo|TP Mazembe
+Shabani Nonda|FW|82|DR Congo|Monaco
+Dieumerci Mbokani|FW|81|DR Congo|Anderlecht
+Lomana LuaLua|FW|79|DR Congo|Portsmouth
+Juan Arango|MF|82|Venezuela|Monchengladbach
+Tomas Rincon|MF|78|Venezuela|Torino
+Giancarlo Maldonado|FW|76|Venezuela|Atlante
+Carlos Ruiz|FW|80|Guatemala|LA Galaxy
+Dwight Pezzarossi|FW|75|Guatemala|Comunicaciones
 Lionel Messi|FW|98|Argentina|Barcelona|2010s
-Cristiano Ronaldo|FW|97|Portugal|Real Madrid|2010s
-Neymar|FW|95|Brazil|Barcelona|2010s
-Manuel Neuer|GK|95|Germany|Bayern|2010s
-Luka Modric|MF|94|Croatia|Real Madrid|2010s
-Kevin De Bruyne|MF|94|Belgium|Man City|2010s
-Robert Lewandowski|FW|94|Poland|Bayern|2020s
-Luis Suarez|FW|94|Uruguay|Barcelona|2010s
-Eden Hazard|FW|93|Belgium|Chelsea|2010s
-Antoine Griezmann|FW|92|France|Atletico Madrid|2010s
-Thomas Muller|FW|92|Germany|Bayern|2010s
-N'Golo Kante|MF|91|France|Chelsea|2010s
-Son Heung-min|FW|91|South Korea|Tottenham|2020s
-Patrice Evra|DF|89|France|Man Utd|2000s`;
+Cristiano Ronaldo|FW|96|Portugal|Real Madrid|2010s
+Neymar|FW|93|Brazil|Barcelona|2010s
+Manuel Neuer|GK|93|Germany|Bayern|2010s
+Luka Modric|MF|91|Croatia|Real Madrid|2010s
+Kevin De Bruyne|MF|91|Belgium|Man City|2010s
+Robert Lewandowski|FW|91|Poland|Bayern|2020s
+Luis Suarez|FW|91|Uruguay|Barcelona|2010s
+Eden Hazard|FW|90|Belgium|Chelsea|2010s
+Antoine Griezmann|FW|89|France|Atletico Madrid|2010s
+Thomas Muller|FW|89|Germany|Bayern|2010s
+N'Golo Kante|MF|88|France|Chelsea|2010s
+Son Heung-min|FW|88|South Korea|Tottenham|2020s
+Patrice Evra|DF|85|France|Man Utd|2000s`;
 const DECADE_OVERRIDES={
 "Pele":"1960s","Diego Maradona":"1980s","Alfredo Di Stefano":"1950s","Johan Cruyff":"1970s",
 "Ronaldo Nazario":"1990s","Lev Yashin":"1960s","Paolo Maldini":"1990s","Franz Beckenbauer":"1970s",
@@ -2388,16 +2388,16 @@ const SYNERGIES=[
 ];
 const SYN_MAP=new Map();
 SYNERGIES.forEach(([a,b,v,label])=>SYN_MAP.set([a,b].sort().join("||"),{a,b,v,label}));
-const OVERRIDES={"Kylian Mbappe":{PAC:99},"Erling Haaland":{SHO:97,PHY:95},"Lionel Messi":{DRI:99,PAS:96,SHO:94},"Cristiano Ronaldo":{SHO:97,PAC:92},"Pele":{SHO:97,DRI:96},"Diego Maradona":{DRI:98,PAS:94},"Ronaldo Nazario":{PAC:97,DRI:96,SHO:96},"Lamine Yamal":{DRI:95,PAC:92},"Vinicius Junior":{PAC:96,DRI:93},"Alphonso Davies":{PAC:97},"Achraf Hakimi":{PAC:96},"Kevin De Bruyne":{PAS:95},"Toni Kroos":{PAS:96},"Xavi Hernandez":{PAS:97},"Andrea Pirlo":{PAS:97},"Virgil van Dijk":{DEF:95,PHY:94},"Paolo Maldini":{DEF:97},"Franz Beckenbauer":{DEF:96,PAS:92},"Ronaldinho":{DRI:98},"Neymar":{DRI:96},"Harry Kane":{SHO:95,PAS:88},"Mohamed Salah":{PAC:92,DRI:92,SHO:91},"Nguyen Quang Hai":{DRI:84,PAS:82},"Chanathip Songkrasin":{DRI:86,PAS:84},"Arif Aiman":{PAC:88,DRI:84},
-"Samuel Chukwueze":{PAC:90,DRI:86},"Moses Simon":{PAC:91},"Victor Boniface":{SHO:84,PHY:88},
-"Paul Onuachu":{PHY:92},"Michael Olunga":{SHO:82,PHY:86},"Abdukodir Khusanov":{PAC:84,DEF:84,PHY:86},
-"Reinildo Mandava":{PAC:86,DEF:82},"Geny Catamo":{PAC:90},"Wu Lei":{PAC:82,SHO:80},
-"Hamza Choudhury":{DEF:80,PHY:84},"Jay Idzes":{DEF:80},"Denis Onyango":{DEF:80},
-"Le Cong Vinh":{SHO:87},"Kiatisuk Senamuang":{PAC:86,SHO:87},"Mokhtar Dahari":{PAC:87,SHO:88},
-"Sunil Chhetri":{SHO:85},"Bambang Pamungkas":{SHO:84},"Emmanuel Amuneke":{PAC:92,DRI:88},
-"Obafemi Martins":{PAC:94},"Victor Ikpeba":{PAC:90,SHO:88},"Shabani Nonda":{SHO:88},
-"Juan Arango":{SHO:86,PAS:90},"Carlos Ruiz":{SHO:87},"Zheng Zhi":{PAS:85},
-"Nguyen Hong Son":{DRI:86,PAS:85},"Stephan Schrock":{PAS:84},"Lionel Messi|Now":{DRI:96,PAS:95,SHO:90,PAC:78},"Cristiano Ronaldo|Now":{SHO:94,PAC:80},"Neymar|Now":{DRI:92,PAC:82},"Manuel Neuer|Now":{PAS:88}};
+const OVERRIDES={"Kylian Mbappe":{PAC:99},"Erling Haaland":{SHO:96,PHY:93},"Lionel Messi":{DRI:99,PAS:94,SHO:91},"Cristiano Ronaldo":{SHO:96,PAC:89},"Pele":{SHO:96,DRI:94},"Diego Maradona":{DRI:98,PAS:91},"Ronaldo Nazario":{PAC:96,DRI:94,SHO:94},"Lamine Yamal":{DRI:93,PAC:89},"Vinicius Junior":{PAC:94,DRI:90},"Alphonso Davies":{PAC:96},"Achraf Hakimi":{PAC:94},"Kevin De Bruyne":{PAS:93},"Toni Kroos":{PAS:94},"Xavi Hernandez":{PAS:96},"Andrea Pirlo":{PAS:96},"Virgil van Dijk":{DEF:93,PHY:91},"Paolo Maldini":{DEF:96},"Franz Beckenbauer":{DEF:94,PAS:89},"Ronaldinho":{DRI:98},"Neymar":{DRI:94},"Harry Kane":{SHO:93,PAS:84},"Mohamed Salah":{PAC:89,DRI:89,SHO:88},"Nguyen Quang Hai":{DRI:80,PAS:78},"Chanathip Songkrasin":{DRI:82,PAS:80},"Arif Aiman":{PAC:84,DRI:80},
+"Samuel Chukwueze":{PAC:86,DRI:82},"Moses Simon":{PAC:88},"Victor Boniface":{SHO:80,PHY:84},
+"Paul Onuachu":{PHY:89},"Michael Olunga":{SHO:78,PHY:82},"Abdukodir Khusanov":{PAC:80,DEF:80,PHY:82},
+"Reinildo Mandava":{PAC:82,DEF:78},"Geny Catamo":{PAC:86},"Wu Lei":{PAC:78,SHO:76},
+"Hamza Choudhury":{DEF:76,PHY:80},"Jay Idzes":{DEF:76},"Denis Onyango":{DEF:76},
+"Le Cong Vinh":{SHO:80},"Kiatisuk Senamuang":{PAC:82,SHO:83},"Mokhtar Dahari":{PAC:83,SHO:84},
+"Sunil Chhetri":{SHO:83},"Bambang Pamungkas":{SHO:80},"Emmanuel Amuneke":{PAC:89,DRI:84},
+"Obafemi Martins":{PAC:91},"Victor Ikpeba":{PAC:86,SHO:84},"Shabani Nonda":{SHO:84},
+"Juan Arango":{SHO:82,PAS:86},"Carlos Ruiz":{SHO:83},"Zheng Zhi":{PAS:81},
+"Nguyen Hong Son":{DRI:82,PAS:81},"Stephan Schrock":{PAS:80},"Lionel Messi|Now":{DRI:94,PAS:93,SHO:86,PAC:78},"Cristiano Ronaldo|Now":{SHO:91,PAC:76},"Neymar|Now":{DRI:89,PAC:78},"Manuel Neuer|Now":{PAS:84}};
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function attrs(p){
  if(p._a)return p._a;
@@ -4119,8 +4119,8 @@ function poisson(l){let n=0,p=Math.exp(-l),s=p;const u=Math.random();while(u>s){
 function pickWeighted(list,weightFn){let tot=0;const ws=list.map(p=>{const w=Math.max(.01,weightFn(p));tot+=w;return w});let u=Math.random()*tot;for(let i=0;i<list.length;i++){u-=ws[i];if(u<=0)return list[i]}return list[list.length-1]}
 function simulate(you,oppTeam){
  const my=metrics(you),op=metrics(oppTeam);
- const lamYou=Math.max(.25,Math.min(7.5,2.7*Math.exp((my.att-op.def)/17+(my.cre-op.cre)/60)));
- const lamOpp=Math.max(.25,Math.min(7.5,2.7*Math.exp((op.att-my.def)/17+(op.cre-my.cre)/60)));
+ const lamYou=Math.max(.25,Math.min(7.5,2.7*Math.exp((my.att-op.def)/14.5+(my.cre-op.cre)/60)));
+ const lamOpp=Math.max(.25,Math.min(7.5,2.7*Math.exp((op.att-my.def)/14.5+(op.cre-my.cre)/60)));
  const goalsYou=poisson(lamYou),goalsOpp=poisson(lamOpp);
  const stats=new Map();
  const init=list=>list.forEach(p=>stats.set(p,{p,goals:0,assists:0,keyPasses:0,passes:0,completed:0,saves:0,rating:0}));
