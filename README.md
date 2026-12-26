@@ -9,7 +9,7 @@ Play: https://tutuleman.github.io/five-a-side-gauntlet/
 - **Legends** - retired icons at their peak
 - **All-Time** - both pools combined
 
-1,543 players total (928 current + 615 legends) from 190 nations, including the partners and rivals the synergy system needs and a 240-player pack from lower-ranked populous football nations: Vietnam, India, Indonesia, Philippines, Thailand, Malaysia, China, Pakistan, Bangladesh, Nigeria, Kenya, Ethiopia, Tanzania, Uganda, Uzbekistan, Angola, Mozambique, DR Congo, Venezuela, Guatemala, Myanmar and Cambodia.
+1,554 cards total (926 current + 628 prime/legend cards, 12 prime twins) from 190 nations, including the partners and rivals the synergy system needs and a 240-player pack from lower-ranked populous football nations: Vietnam, India, Indonesia, Philippines, Thailand, Malaysia, China, Pakistan, Bangladesh, Nigeria, Kenya, Ethiopia, Tanzania, Uganda, Uzbekistan, Angola, Mozambique, DR Congo, Venezuela, Guatemala, Myanmar and Cambodia.
 
 ## How it works
 - Start screen: pick a mode, enter a leaderboard name, press Play.

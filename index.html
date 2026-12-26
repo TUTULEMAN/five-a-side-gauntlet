@@ -206,6 +206,74 @@ body.album-home{background:#e9dfc8;color:#191713}
 .rules .rule{background:#f4ecd7;color:#191713;border:2px solid #191713;box-shadow:5px 5px 0 #191713}.rules .rule b{color:#c81e1e}
 #boardStart{background:#191713}
 @media(max-width:760px){.album{padding:20px 14px 18px 44px}.albumslots{grid-template-columns:repeat(5,minmax(52px,1fr));gap:6px}.featured .minicard{flex-basis:112px;width:112px}}
+
+/* Swarm Dec25: responsive fit, layered upcoming, cqw cards, grading, celebration */
+.futwrap{container-type:inline-size}
+.fut .topleft{left:6%;top:4.5%;width:27cqw}
+.fut .ovr{font-size:18.5cqw}.fut .fpos{font-size:7.5cqw}.fut .flag{font-size:12.5cqw;line-height:1.1}
+.fut .crest{width:15.5cqw;height:auto;aspect-ratio:40/42;margin:.5cqw auto 0}
+.fut .fdecade{margin:1cqw auto 0;display:inline-block;background:rgba(20,16,12,.88);color:#ffe9a8;font-size:4.6cqw;font-weight:950;letter-spacing:.06em;padding:.8cqw 2cqw;border-radius:999px;white-space:nowrap;line-height:1.25}
+.fut .face{right:3%;top:3.5%;width:60%}.fut .face svg{overflow:visible}
+.fut .fname{top:53%;font-size:10cqw;padding-bottom:2cqw}
+.fut .fname-m{font-size:8.6cqw}.fut .fname-l{font-size:7.2cqw;letter-spacing:0}.fut .fname-xl{font-size:6cqw;letter-spacing:0}
+.fut .fstats{left:12%;right:12%;top:64%;column-gap:8cqw;row-gap:0;font-size:7.3cqw;line-height:1.12}
+.fut .fstats span{white-space:nowrap;min-width:0;gap:2cqw}
+.fut .fera{left:23%;right:23%;bottom:12.5%;font-size:4.2cqw;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.flipbtn{bottom:auto!important;max-width:38cqw;padding:1.6cqw 4cqw;font-size:clamp(8px,5.2cqw,11px)}
+.minicard{flex:0 1 112px;min-width:84px}.nextcard{flex:0 1 142px;min-width:104px}
+.futback h4{font-size:9.5cqw}.futback .bpos{font-size:5.2cqw}.futback .style{font-size:8cqw;margin:4cqw 0 2cqw;padding:3cqw 2cqw}
+.futback .styledesc{font-size:6cqw}.futback .stars{font-size:7.5cqw;line-height:1.6}.futback .bfoot{font-size:5.5cqw}
+@container (max-width:110px){.fut .fera{display:none}.fut .fstats{font-size:9cqw;top:62.5%;line-height:1.08}.fut .fname{font-size:9.5cqw}.fut .fname-m{font-size:8.2cqw}.fut .fname-l{font-size:6.8cqw}.fut .fname-xl{font-size:5.8cqw}.fut .fdecade{font-size:4.2cqw}.futback .styledesc,.futback .bfoot{display:none}}
+/* grading: shiny 84-87, elite 88-91 dark, ultimate 92+, apex 95+ */
+.fut.shiny .futface{background:linear-gradient(155deg,#fff3b0,#f7d54d 35%,#d4a017 60%,#ffe98a 85%,#b8860b);box-shadow:inset 0 0 0 3px rgba(120,80,0,.8),inset 0 0 34px rgba(255,240,180,.9)}
+.fut.shiny .futface:after{opacity:.6;animation:cardshine 3.8s ease-in-out infinite}
+.fut.elite .futface,.fut.ultimate .futface{color:#f7d54d}
+.fut.elite .futface{background:linear-gradient(155deg,#3a3122,#17130c 45%,#2b2110 75%,#0d0b07);box-shadow:inset 0 0 0 3px #d4a017,inset 0 0 40px rgba(212,160,23,.45)}
+.fut.elite .futface:after{opacity:.85;animation:cardshine 2.8s ease-in-out infinite}
+.fut.ultimate .futface{background:linear-gradient(155deg,#2a1440,#0d0718 45%,#1d0f33 75%,#07040f);color:#ffe98a;box-shadow:inset 0 0 0 3px #b388ff,inset 0 0 44px rgba(179,136,255,.55)}
+.fut.ultimate .futface:after{opacity:.95;animation:cardshine 2.3s ease-in-out infinite;background:linear-gradient(105deg,transparent 40%,rgba(255,120,220,.5) 47%,rgba(120,220,255,.55) 53%,transparent 60%)}
+.fut.apex .futface{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #d4a017,inset 0 0 50px rgba(255,240,180,.8)}
+.fut.apex .fname:before{content:"★ "}
+.fut.elite .fname,.fut.ultimate .fname{border-bottom-color:rgba(247,213,77,.7)}
+.fut.icon.elite .futface,.fut.icon.ultimate .futface{box-shadow:inset 0 0 0 3px #fff3cf,inset 0 0 44px rgba(255,243,207,.5)}
+.futback .stars i{color:inherit}
+/* responsive: all 8 fit, upcoming layered translucent */
+.wrap{max-width:1240px}
+.queue{position:relative}
+.nextrow{position:relative;z-index:4;margin-bottom:-2%;pointer-events:none}
+.nextrow .cardrow{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;overflow:visible;padding:6px 2px}
+.nextrow .ghostcard{flex:none;width:100%;opacity:.58;filter:saturate(.85);transform:scale(.96);transform-origin:center bottom;outline:1.5px dashed rgba(242,234,216,.5);outline-offset:-1px}
+.nextrow .ghostcard .flipbtn{display:none}
+#slots.cardrow{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;overflow:visible;padding:18px 2px 14px}
+#slots .card{flex:none;width:100%;min-width:0}
+.pickedrow{flex-wrap:nowrap}.pickedrow .minicard{width:min(104px,16vw);min-width:0;flex:0 1 104px}
+.pickempty{width:min(104px,16vw)}
+.oppnames .minicard{width:min(112px,17vw)}
+@media(max-width:760px){
+ .wrap{padding:10px 8px 70px}
+ #slots.cardrow{grid-template-columns:repeat(4,1fr);gap:6px;padding-top:14px}
+ .nextrow{margin-bottom:2px}.nextrow .ghostcard{transform:none}
+ .nextrow .cardrow{gap:3px}
+ .nextrow .ghostcard{opacity:.6}
+ .hero{padding:16px 14px}.match{gap:8px}.side{padding:10px}
+ .pickedrow .minicard,.pickempty{width:17vw}
+ .kick{width:100%}
+}
+/* hover celebration: pop, jump, arms, stamp, revert */
+.celstamp{position:absolute;left:50%;top:42%;z-index:7;transform:translate(-50%,0) rotate(-6deg) scale(.6);opacity:0;pointer-events:none;background:#e83a2e;color:#fff;font-weight:950;font-size:6.5cqw;letter-spacing:.06em;padding:1.5cqw 4cqw;white-space:nowrap;box-shadow:3px 3px 0 rgba(0,0,0,.45);transition:opacity .18s,transform .18s}
+.celarms{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+.celarms i{position:absolute;top:34%;width:34%;height:7cqw;background:linear-gradient(90deg,#f2c79b,#e8b088);border-radius:999px;transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.celarms i:first-child{left:2%;transform-origin:right center;transform:rotate(55deg) scaleX(.2)}
+.celarms i:last-child{right:2%;transform-origin:left center;transform:rotate(-55deg) scaleX(.2)}
+#slots .card{transition:transform .18s,filter .18s;position:relative}
+#slots .card:hover,#slots .card:focus-visible,#slots .card.celebrating{z-index:9;transform:translateY(-10px) scale(1.05) rotate(0);filter:drop-shadow(8px 12px 0 rgba(232,58,46,.85))}
+#slots .card:hover .face,#slots .card.celebrating .face{animation:celjump .55s ease-in-out infinite alternate}
+#slots .card:hover .celstamp,#slots .card.celebrating .celstamp{opacity:1;transform:translate(-50%,0) rotate(-6deg) scale(1)}
+#slots .card:hover .celarms,#slots .card.celebrating .celarms{opacity:1}
+#slots .card:hover .celarms i:first-child,#slots .card.celebrating .celarms i:first-child{transform:rotate(-38deg) scaleX(1)}
+#slots .card:hover .celarms i:last-child,#slots .card.celebrating .celarms i:last-child{transform:rotate(38deg) scaleX(1)}
+@keyframes celjump{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-7%) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){#slots .card:hover .face{animation:none}.futface:after{animation:none!important}}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
@@ -309,7 +377,7 @@ Alisson Becker|GK|91|Brazil|Liverpool
 Gianluigi Donnarumma|GK|90|Italy|Man City
 Marc-Andre ter Stegen|GK|90|Germany|Barcelona
 Ederson|GK|89|Brazil|Fenerbahce
-Manuel Neuer|GK|89|Germany|Bayern
+Manuel Neuer|GK|88|Germany|Bayern
 Jan Oblak|GK|90|Slovenia|Atletico Madrid
 David Raya|GK|88|Spain|Arsenal
 Emiliano Martinez|GK|89|Argentina|Aston Villa
@@ -558,8 +626,8 @@ Jamal Musiala|MF|91|Germany|Bayern
 Joshua Kimmich|MF|90|Germany|Bayern
 Nicolo Barella|MF|89|Italy|Inter
 Hakan Calhanoglu|MF|87|Turkey|Inter
-Luka Modric|MF|87|Croatia|AC Milan
-Kevin De Bruyne|MF|90|Belgium|Napoli
+Luka Modric|MF|86|Croatia|AC Milan
+Kevin De Bruyne|MF|89|Belgium|Napoli
 Scott McTominay|MF|86|Scotland|Napoli
 Stanislav Lobotka|MF|84|Slovakia|Napoli
 Andre-Frank Zambo Anguissa|MF|83|Cameroon|Napoli
@@ -628,7 +696,7 @@ Vinicius Junior|FW|92|Brazil|Real Madrid
 Rodrygo|FW|87|Brazil|Real Madrid
 Lamine Yamal|FW|93|Spain|Barcelona
 Raphinha|FW|91|Brazil|Barcelona
-Robert Lewandowski|FW|90|Poland|Barcelona
+Robert Lewandowski|FW|89|Poland|Barcelona
 Marcus Rashford|FW|86|England|Barcelona
 Ousmane Dembele|FW|91|France|PSG
 Khvicha Kvaratskhelia|FW|90|Georgia|PSG
@@ -647,7 +715,7 @@ Joao Pedro|FW|85|Brazil|Chelsea
 Pedro Neto|FW|83|Portugal|Chelsea
 Estevao|FW|84|Brazil|Chelsea
 Alejandro Garnacho|FW|82|Argentina|Chelsea
-Son Heung-min|FW|88|South Korea|LAFC
+Son Heung-min|FW|87|South Korea|LAFC
 Richarlison|FW|81|Brazil|Tottenham
 Dominic Solanke|FW|83|England|Tottenham
 Anthony Gordon|FW|85|England|Newcastle
@@ -684,9 +752,9 @@ Vangelis Pavlidis|FW|83|Greece|Benfica
 Serhou Guirassy|FW|87|Guinea|Dortmund
 Karim Adeyemi|FW|83|Germany|Dortmund
 Patrik Schick|FW|84|Czechia|Leverkusen
-Cristiano Ronaldo|FW|90|Portugal|Al-Nassr
-Lionel Messi|FW|93|Argentina|Inter Miami
-Neymar|FW|86|Brazil|Santos
+Cristiano Ronaldo|FW|89|Portugal|Al-Nassr
+Lionel Messi|FW|91|Argentina|Inter Miami
+Neymar|FW|85|Brazil|Santos
 Memphis Depay|FW|82|Netherlands|Corinthians
 Darwin Nunez|FW|83|Uruguay|Al-Hilal
 Edinson Cavani|FW|79|Uruguay|Boca Juniors
@@ -757,9 +825,7 @@ Maxi Lopez|FW|82|Argentina|Catania
 Wayne Bridge|DF|82|England|Chelsea
 Anton Ferdinand|DF|80|England|West Ham
 Mathieu Valbuena|MF|84|France|Marseille
-Patrice Evra|DF|88|France|Man Utd
 Ivan Perisic|FW|86|Croatia|Inter
-Eden Hazard|FW|91|Belgium|Chelsea
 Thorgan Hazard|MF|83|Belgium|Dortmund
 Lucas Hernandez|DF|86|France|PSG
 Jobe Bellingham|MF|80|England|Dortmund
@@ -776,7 +842,7 @@ Gabriel Paulista|DF|82|Brazil|Besiktas
 Jorginho|MF|86|Italy|Flamengo
 Jordi Alba|DF|87|Spain|Inter Miami
 Roberto Firmino|FW|87|Brazil|Al Ahli
-Thomas Muller|FW|88|Germany|Vancouver Whitecaps
+Thomas Muller|FW|85|Germany|Vancouver Whitecaps
 Marco Reus|MF|87|Germany|LA Galaxy
 Mario Gotze|MF|84|Germany|Frankfurt
 Paul Pogba|MF|87|France|Monaco
@@ -1760,7 +1826,6 @@ Lee Bowyer|MF|82|England|Leeds
 Lars Bender|MF|84|Germany|Leverkusen
 Sven Bender|DF|84|Germany|Dortmund
 Jorge Burruchaga|MF|86|Argentina|Nantes
-Raul|FW|94|Spain|Real Madrid
 Nicklas Bendtner|FW|80|Denmark|Arsenal
 Samir Nasri|MF|86|France|Arsenal
 William Gallas|DF|87|France|Arsenal
@@ -1847,8 +1912,44 @@ Juan Arango|MF|86|Venezuela|Monchengladbach
 Tomas Rincon|MF|82|Venezuela|Torino
 Giancarlo Maldonado|FW|80|Venezuela|Atlante
 Carlos Ruiz|FW|84|Guatemala|LA Galaxy
-Dwight Pezzarossi|FW|79|Guatemala|Comunicaciones`;
-function parse(txt,era){return txt.trim().split("\n").map(l=>{const a=l.split("|");return{name:a[0],pos:a[1],rating:+a[2],nation:a[3],club:a[4],era}})}
+Dwight Pezzarossi|FW|79|Guatemala|Comunicaciones
+Lionel Messi|FW|98|Argentina|Barcelona|2010s
+Cristiano Ronaldo|FW|97|Portugal|Real Madrid|2010s
+Neymar|FW|95|Brazil|Barcelona|2010s
+Manuel Neuer|GK|95|Germany|Bayern|2010s
+Luka Modric|MF|94|Croatia|Real Madrid|2010s
+Kevin De Bruyne|MF|94|Belgium|Man City|2010s
+Robert Lewandowski|FW|94|Poland|Bayern|2020s
+Luis Suarez|FW|94|Uruguay|Barcelona|2010s
+Eden Hazard|FW|93|Belgium|Chelsea|2010s
+Antoine Griezmann|FW|92|France|Atletico Madrid|2010s
+Thomas Muller|FW|92|Germany|Bayern|2010s
+N'Golo Kante|MF|91|France|Chelsea|2010s
+Son Heung-min|FW|91|South Korea|Tottenham|2020s
+Patrice Evra|DF|89|France|Man Utd|2000s`;
+const DECADE_OVERRIDES={
+"Pele":"1960s","Diego Maradona":"1980s","Alfredo Di Stefano":"1950s","Johan Cruyff":"1970s",
+"Ronaldo Nazario":"1990s","Lev Yashin":"1960s","Paolo Maldini":"1990s","Franz Beckenbauer":"1970s",
+"Zinedine Zidane":"2000s","Eusebio":"1960s","Ronaldinho":"2000s","Garrincha":"1960s",
+"Oliver Kahn":"2000s","Gianluigi Buffon":"2000s","Franco Baresi":"1980s","Bobby Moore":"1960s",
+"Xavi Hernandez":"2010s","Andres Iniesta":"2010s","Michel Platini":"1980s","Thierry Henry":"2000s",
+"Marco van Basten":"1980s","Lothar Matthaus":"1990s","Gerd Muller":"1970s","Roberto Baggio":"1990s",
+"George Best":"1960s","Bobby Charlton":"1960s","Stanley Matthews":"1940s","Zico":"1980s",
+"Romario":"1990s","Gordon Banks":"1960s","Dino Zoff":"1970s","Iker Casillas":"2000s",
+"Alessandro Nesta":"2000s","Samuel Eto'o":"2000s","Raul Gonzalez":"2000s","Just Fontaine":"1950s",
+"Raymond Kopa":"1950s","Ruud Gullit":"1980s","Dennis Bergkamp":"1990s","Karl-Heinz Rummenigge":"1980s",
+"Alessandro Del Piero":"1990s","Francesco Totti":"2000s","Andrea Pirlo":"2010s","Gianni Rivera":"1960s",
+"Luis Figo":"2000s","Denis Law":"1960s","Kenny Dalglish":"1980s","John Charles":"1950s",
+"Alan Shearer":"1990s","Jimmy Greaves":"1960s","Tom Finney":"1950s","Rivaldo":"1990s",
+"Kaka":"2000s","Didi":"1950s","Gabriel Batistuta":"1990s","Omar Sivori":"1960s",
+"Jose Manuel Moreno":"1940s","Arsenio Erico":"1930s","Sepp Maier":"1970s","Peter Schmeichel":"1990s",
+"Fabio Cannavaro":"2000s","Sergio Ramos":"2010s","Cafu":"2000s","Roberto Carlos":"2000s",
+"Carlos Alberto":"1970s","Nilton Santos":"1950s","Daniel Passarella":"1970s","Hugo Sanchez":"1980s",
+"George Weah":"1990s","Karim Benzema":"2020s","Gareth Bale":"2010s","Toni Kroos":"2010s",
+"Thiago Silva":"2010s","Sergio Busquets":"2010s","Mesut Ozil":"2010s","Zlatan Ibrahimovic":"2010s",
+"Wayne Rooney":"2000s","David Silva":"2010s","Sergio Aguero":"2010s","Marcelo":"2010s",
+"Dani Alves":"2010s","Gerard Pique":"2010s","Steven Gerrard":"2000s","Fernando Torres":"2000s"};
+function parse(txt,era){return txt.trim().split("\n").map(l=>{const a=l.split("|");const decade=a[5]||(era==="Now"?"2020s":DECADE_OVERRIDES[a[0]]||null);return{name:a[0],base:a[0],pos:a[1],rating:+a[2],nation:a[3],club:a[4],era,version:era==="Legend"?"prime":"current",decade,eraLabel:era==="Legend"?(decade?decade+" PRIME":"PRIME"):decade}})}
 const DB={current:parse(CURRENT,"Now"),legends:parse(LEGENDS,"Legend")};
 DB.alltime=[...DB.current,...DB.legends];
 const MODES={
@@ -1941,7 +2042,7 @@ const OVERRIDES={"Kylian Mbappe":{PAC:99},"Erling Haaland":{SHO:97,PHY:95},"Lion
 "Sunil Chhetri":{SHO:85},"Bambang Pamungkas":{SHO:84},"Emmanuel Amuneke":{PAC:92,DRI:88},
 "Obafemi Martins":{PAC:94},"Victor Ikpeba":{PAC:90,SHO:88},"Shabani Nonda":{SHO:88},
 "Juan Arango":{SHO:86,PAS:90},"Carlos Ruiz":{SHO:87},"Zheng Zhi":{PAS:85},
-"Nguyen Hong Son":{DRI:86,PAS:85},"Stephan Schrock":{PAS:84}};
+"Nguyen Hong Son":{DRI:86,PAS:85},"Stephan Schrock":{PAS:84},"Lionel Messi|Now":{DRI:96,PAS:95,SHO:90,PAC:78},"Cristiano Ronaldo|Now":{SHO:94,PAC:80},"Neymar|Now":{DRI:92,PAC:82},"Manuel Neuer|Now":{PAS:88}};
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function attrs(p){
  if(p._a)return p._a;
@@ -1949,7 +2050,7 @@ function attrs(p){
  const a={};["PAC","SHO","DRI","PAS","DEF","PHY"].forEach(k=>{
    a[k]=Math.max(28,Math.min(99,p.rating+mod[k]+((hash(p.name+k)%13)-6)));
  });
- Object.assign(a,OVERRIDES[p.name]||{});
+ Object.assign(a,OVERRIDES[p.name+"|"+p.era]||OVERRIDES[p.name]||{});
  if(p.pos==="GK")a.DEF=Math.max(a.DEF,p.rating);
  p._a=a;return a;
 }
@@ -2570,21 +2671,24 @@ function futStats(p){
  return[["PAC",a.PAC],["SHO",a.SHO],["PAS",a.PAS],["DRI",a.DRI],["DEF",a.DEF],["PHY",a.PHY]];
 }
 function surname(name){const w=name.split(" ");return w.length>1?w.slice(1).join(" "):name}
+const CELEBRATIONS={"Cristiano Ronaldo":"SIUUU!","Lionel Messi":"POINT TO THE SKY","Kylian Mbappe":"ARMS CROSSED","Erling Haaland":"MEDITATION","Jude Bellingham":"ARMS WIDE","Cole Palmer":"COLD","Son Heung-min":"CAMERA","Mohamed Salah":"PRAYER","Neymar":"SAMBA","Vinicius Junior":"DANCE","Lamine Yamal":"304","Antoine Griezmann":"PHONE CALL","Paul Pogba":"DAB","Trent Alexander-Arnold":"SHUSH","Richarlison":"PIGEON","Peter Crouch":"ROBOT","Alan Shearer":"ONE ARM UP","Pele":"PUNCH THE AIR","Ronaldinho":"SHAKA","Zlatan Ibrahimovic":"STATUE","Kaka":"POINT TO HEAVEN","Gareth Bale":"HEART","Marcus Rashford":"TEMPLE POINT","Victor Osimhen":"MASK POINT","Harry Kane":"KNEE SLIDE","James Maddison":"DARTS"};
 function futCard(p){
- const m=cardMeta(p),tier=(p.era==="Legend"?"icon ":"")+(p.rating<65?"bronze":p.rating<75?"silver":p.rating>=90?"elite":p.rating>=85?"rare":"gold");
+ const m=cardMeta(p),tier=(p.era==="Legend"?"icon ":"")+(p.rating<65?"bronze":p.rating<75?"silver":p.rating<84?"gold":p.rating<88?"shiny":p.rating<92?"elite":"ultimate")+(p.rating>=95?" apex":"");
+ const sn=surname(p.name),snCls=sn.length<=9?"":sn.length<=12?" fname-m":sn.length<=15?" fname-l":" fname-xl";
+ const cel=CELEBRATIONS[p.name]||(p.pos==="GK"?"GLOVES UP":p.rating>=88?"SUPERSTAR":"CELEBRATE");
  const stats=futStats(p).map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join("");
  return `<div class="fut ${tier}">
   <div class="futface futfront">
    <div class="topleft"><div class="ovr">${p.rating}</div><div class="fpos">${p.pos}</div>
-   <div class="flag" title="${p.nation}">${FLAGS[p.nation]||"🏳️"}</div>${crestHTML(p.club)}</div>
-   <div class="face">${portrait(p)}</div>
-   <div class="fname" title="${p.name}">${surname(p.name)}</div>
+   <div class="flag" title="${p.nation}">${FLAGS[p.nation]||"🏳️"}</div>${crestHTML(p.club)}<div class="fdecade">${p.eraLabel}</div></div>
+   <div class="face">${portrait(p)}</div><div class="celstamp">${cel}</div><div class="celarms" aria-hidden="true"><i></i><i></i></div>
+   <div class="fname${snCls}" title="${p.name}">${sn}</div>
    <div class="fstats">${stats}</div>
-   <div class="fera">${p.era} · ${p.club}</div>
+   <div class="fera">${p.eraLabel} · ${p.club}</div>
    <button type="button" class="flipbtn" data-flip aria-label="Flip ${p.name} card">Flip</button>
   </div>
   <div class="futface futback">
-   <h4>${p.name}</h4><div class="bpos">${p.rating} ${p.pos} · ${p.nation} · ${p.club}</div>
+   <h4>${p.name}</h4><div class="bpos">${p.rating} ${p.pos} · ${p.eraLabel} · ${p.nation} · ${p.club}</div>
    <div class="style">${m.style}</div><div class="styledesc">${STYLE_DESC[m.style]||""}</div>
    <div class="stars">
     <span>Weak foot <i>${stars(m.wf)} ${m.wf}</i></span>
@@ -3733,7 +3837,7 @@ function showNext(){
 function startRun(){
  round=0;wins=0;mvpCounts={};runSaved=false;
  dealPool();
- $("startScreen").classList.add("hidden");
+ document.body.classList.remove("album-home");$("startScreen").classList.add("hidden");
  $("gameScreen").classList.remove("hidden");
  $("menuOpen").classList.remove("hidden");
  render();showNext();
@@ -3774,7 +3878,7 @@ function kickOff(){
 }
 $("playBtn").addEventListener("click",()=>{sfx("kick");startRun()});
 $("nextBtn").addEventListener("click",()=>{$("nextOverlay").classList.remove("show");sfx("pick")});
-function exitToStart(){$("overlay").classList.remove("show");$("menuOverlay").classList.remove("show");$("nextOverlay").classList.remove("show");$("gameScreen").classList.add("hidden");$("startScreen").classList.remove("hidden");$("menuOpen").classList.add("hidden");renderBoards();window.scrollTo({top:0})}
+function exitToStart(){document.body.classList.add("album-home");$("overlay").classList.remove("show");$("menuOverlay").classList.remove("show");$("nextOverlay").classList.remove("show");$("gameScreen").classList.add("hidden");$("startScreen").classList.remove("hidden");$("menuOpen").classList.add("hidden");renderBoards();window.scrollTo({top:0})}
 $("menuBtn").addEventListener("click",exitToStart);
 $("menuOpen").addEventListener("click",()=>{sfx("pick");$("menuOverlay").classList.add("show")});
 $("menuResume").addEventListener("click",()=>{$("menuOverlay").classList.remove("show");sfx("pick")});
@@ -3790,4 +3894,13 @@ document.body.classList.add("album-home");
 (function(){const want=["Vietnam","India","Nigeria","Iceland","Jordan","Panama","Fiji","Albania","Japan","Brazil"];const picks=want.map(n=>DB.alltime.filter(p=>p.nation===n).sort((a,b)=>b.rating-a.rating)[0]).filter(Boolean);const el=document.getElementById("featuredStickers");if(el&&typeof futCard==="function")el.innerHTML=picks.map(p=>`<div class="minicard futwrap">${futCard(p)}</div>`).join("");})();
 try{document.getElementById("playerName").addEventListener("input",e=>{document.getElementById("albumOwner").textContent=e.target.value||"you"})}catch(e){}
 $("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from ${new Set(DB.alltime.map(p=>p.nation)).size} nations.`;
+</script><script>
+document.addEventListener("DOMContentLoaded",()=>{
+ let timer=null,held=null;
+ document.addEventListener("pointerdown",e=>{const c=e.target.closest("#slots .card");if(!c||e.pointerType==="mouse")return;
+  timer=setTimeout(()=>{held=c;c.classList.add("celebrating");if(navigator.vibrate)navigator.vibrate(15)},320)});
+ const clear=()=>{clearTimeout(timer);if(held){held.classList.remove("celebrating");held.dataset.held="1";setTimeout(()=>delete held.dataset.held,50);held=null}};
+ document.addEventListener("pointerup",clear);document.addEventListener("pointercancel",clear);
+ document.addEventListener("click",e=>{const c=e.target.closest("#slots .card");if(c&&c.dataset.held){e.stopPropagation();e.preventDefault()}},true);
+});
 </script></body></html>
