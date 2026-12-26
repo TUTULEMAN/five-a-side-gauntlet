@@ -2096,9 +2096,9 @@ function parse(txt,era){return txt.trim().split("\n").map(l=>{const a=l.split("|
 const DB={current:parse(CURRENT,"Now"),legends:parse(LEGENDS,"Legend")};
 DB.alltime=[...DB.current,...DB.legends];
 const MODES={
- current:{label:"Current",desc:"Active stars of today, every continent",base:74},
- legends:{label:"Legends",desc:"Retired icons at their peak",base:82},
- alltime:{label:"All-Time",desc:"Current + legends in one pool. Chaos.",base:76}
+ current:{label:"Current",desc:"Active stars of today, every continent",base:71,cap:92.5},
+ legends:{label:"Legends",desc:"Retired icons at their peak",base:78,cap:95.5},
+ alltime:{label:"All-Time",desc:"Current + legends in one pool. Chaos.",base:73,cap:94.5}
 };
 const TEAM_NAMES=["Sunday League FC","Street Kings","The Academy","Local Heroes","Continental Cup XI","Champions League XI","World Cup Stars","The Galacticos","Icon XI","Dream Team","The Immortals","Passport Stamps FC","Away Day Ultras","Career Mode FC","Poster Boys","The Galacticos B","Continental Giants","Golden Generation","Hall of Fame FC","The Untouchables"];
 const BOSS_NAMES=["BOSS: History XI","BOSS: The Immortals","BOSS: Golden XI","BOSS: All-Time Nightmare","BOSS: The Final Form","BOSS: Mount Rushmore FC","BOSS: Gods of the Game"];
@@ -3955,15 +3955,15 @@ function oppNameFor(r){return isBoss(r)?BOSS_NAMES[Math.floor(r/5)%BOSS_NAMES.le
 function oppTagFor(r){return isBoss(r)?BOSS_TAG:TEAM_TAGS[r%TEAM_TAGS.length]}
 function targetFor(r){
  const base=MODES[mode].base;
- let t=base+r*1.12-Math.max(0,r-10)*.5;
- if(isBoss(r))t+=3.4;
- return Math.min(97.6,t);
+ let t=base+r*.85-Math.max(0,r-10)*.45;
+ if(isBoss(r))t+=2.0;
+ return Math.min(MODES[mode].cap||94.5,t);
 }
 function target(){return targetFor(round)}
 function dealFor(r,exclude){
  const t=targetFor(r),db=DB[mode].filter(p=>!(exclude&&exclude.has(p.name))),boss=isBoss(r);
- const hi=Math.min(99,t+(boss?4:6));
- let cand=db.filter(p=>p.rating>=t-11&&p.rating<=hi);
+ const hi=Math.min(99,t+(boss?4:5));
+ let cand=db.filter(p=>p.rating>=t-8&&p.rating<=hi);
  if(cand.length<40)cand=db.filter(p=>p.rating>=t-16&&p.rating<=hi+1);
  if(cand.length<20)cand=db.slice().sort((a,b)=>b.rating-a.rating).slice(0,120);
  const byPos={GK:[],DF:[],MF:[],FW:[]};
@@ -3977,7 +3977,7 @@ function dealFor(r,exclude){
    let best=null,bd=1e9;
    for(const p of shuffle(db.filter(x=>x.pos===pos))){
      if(taken.has(p.name))continue;
-     const ot=boss?t+1.8:t-Math.max(0,3.0-r*0.22);
+     const ot=boss?t+0.5:t-Math.max(0,1.5-r*0.1);
      const d=Math.abs(p.rating-ot)+(boss?-p.rating*.03:Math.random()*2.5);
      if(d<bd){bd=d;best=p}
    }

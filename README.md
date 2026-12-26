@@ -48,3 +48,8 @@ Match sim lambda divisor 17 -> 14.5 so compressed gaps keep upset rates:
 a team 3 rating points weaker wins about 32% incl. penalties, 5 weaker
 about 22%, 8 weaker about 10%, 10 weaker about 5.5%. Weaker can win,
 bosses stay scary.
+Deal curve recalibrated to new scale: bases Current 71 / Legends 78 /
+All-Time 73, slope 0.85 then 0.4 after round 10, boss bump +2.0 (was
++3.4 triple-stack), boss opponent target +0.5 (was +1.8), caps per mode
+92.5/95.5/94.5. Simulated best-five minus opponent: R1 about +3 to +4.6,
+R5 boss about -0.7 to -0.1, R15 boss about -2.4 to -1.4.
