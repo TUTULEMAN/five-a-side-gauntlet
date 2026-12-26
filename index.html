@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Five-a-Side Gauntlet</title>
-<meta name="description" content="Pick a 5-a-side team from 8 FIFA 18-style cards. Infinite gauntlet, boss fight every 5 rounds. Flip any card for playstyle, weak foot and skill moves.">
+<meta name="description" content="Pick a 5-a-side team from 8 player cards. Infinite gauntlet, boss fight every 5 rounds. Flip any card for playstyle, weak foot and skill moves.">
 <style>
 :root{--ink:#10130d;--paper:#f2ead8;--pitch:#175c35;--pitch2:#0d3d24;--lime:#c8f169;--orange:#ff6b2c;--red:#e83a2e;--gold:#f4c542;--line:rgba(242,234,216,.28)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -361,6 +361,34 @@ h1{letter-spacing:-.01em}
  .synlink,.synpop,#slots .card.synhint-pos,#slots .card.synhint-neg{animation:none!important}
  .synparticle{display:none}
 }
+
+/* --- Accounts, collection, badges --- */
+.acctpanel{margin:14px 0;padding:14px;border:2px solid #191713;background:#fff8e6;color:#191713;box-shadow:5px 5px 0 #191713}
+.acctpanel h3{margin:0 0 6px;font-family:"Archivo Black",sans-serif}
+.acctpanel p{margin:4px 0 10px}
+.acctbtns{display:flex;gap:8px;flex-wrap:wrap}
+.acctbtns button,.acctchip{cursor:pointer;border:2px solid #191713;background:#ffd23f;color:#191713;font-weight:900;padding:9px 13px;box-shadow:3px 3px 0 #191713}
+.acctbtns button.alt{background:#fff}
+.acctlab{display:block;font-weight:900;margin:12px 0}.acctlab input{display:block;width:100%;margin-top:6px;box-sizing:border-box}
+.accterr{color:#c1121f;font-weight:900;min-height:20px}.acctnote{line-height:1.45}
+#acctList{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.colline{margin:6px 0;padding:5px 7px;font-weight:900;font-size:12px;text-align:center;border:1.5px solid currentColor}
+.colline.yes{background:#d9f99d;color:#14532d}.colline.no{opacity:.75}
+.collstamp{position:absolute;right:6px;top:6px;z-index:5;background:#65a30d;color:#fff;font-weight:900;font-size:11px;padding:3px 6px;border:1.5px solid #191713;transform:rotate(4deg)}
+.profilemodal{max-width:880px;width:min(94vw,880px);max-height:88vh;overflow:auto}
+.profstats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.profstats span{border:2px solid #191713;background:#fff8e6;padding:7px 10px;font-weight:900}
+.badgegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 18px}
+.badgecard{border:2px solid #191713;padding:10px;background:#fff8e6}
+.badgecard.locked{opacity:.45;filter:grayscale(1)}
+.badgecard .bicon{font-size:28px}.badgecard b{display:block;margin:4px 0}.badgecard small{display:block;line-height:1.35}
+.collgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.colltile{border:2px solid #191713;padding:9px;background:#fff}
+.colltile b{display:block}.colltile small{display:block;opacity:.8}
+#collSearch{width:100%;box-sizing:border-box;padding:10px;border:2px solid #191713;font-weight:700}
+.lbrow.me{background:#fef08a}
+.badgepop{background:#191713;color:#ffd23f;border:2px solid #ffd23f;padding:12px 16px;font-weight:900;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+@media(max-width:760px){.badgegrid,.collgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.colline{font-size:10px;padding:3px}}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
@@ -380,6 +408,7 @@ h1{letter-spacing:-.01em}
 <input class="namein" id="playerName" maxlength="24" placeholder="This album belongs to..." autocomplete="nickname">
 <button class="playbtn" id="playBtn">Play</button>
 </div>
+<section class="acctpanel" id="acctPanel"></section>
 <div class="album-note">This album belongs to <span id="albumOwner">you</span></div>
 </header>
 <section class="rules">
@@ -417,9 +446,25 @@ h1{letter-spacing:-.01em}
 <div class="pickedwrap"><div class="pickedstage" id="pickedStage"><svg id="synLinks" aria-hidden="true"></svg><div class="pickedrow" id="pickedRow"></div></div>
 <button class="kick" id="kickBtn" disabled>Kick off</button></div>
 </div>
-<footer>Fan-made game. Cards are FIFA 18-inspired; portraits and club crests are original stylised recreations, not photos or official logo artwork. Ratings, playstyles, weak foot and skill moves are made up for fun and arguments, and all feed the sim. Not affiliated with EA, FIFA, any club, league or player. <span id="dbCount"></span></footer>
+<footer>Portraits and club crests are original stylised recreations. Ratings, playstyles, weak foot and skill moves feed the sim. <span id="dbCount"></span></footer>
 </div>
 
+
+<div class="overlay" id="acctOverlay" role="dialog" aria-modal="true"><div class="modal">
+<div class="kicker">Your album account</div><h2 id="acctTitle">Create account</h2>
+<p class="acctnote">Accounts live on this device only (no server on a static page), so your collection, badges and leaderboard runs are saved here in this browser. PIN is a convenience lock for shared devices, not real security. Guest play collects nothing.</p>
+<label class="acctlab">Username<input class="namein" id="acctName" maxlength="24" autocomplete="username" placeholder="e.g. Max"></label>
+<label class="acctlab">PIN (4-8 digits)<input class="namein" id="acctPin" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" placeholder="••••"></label>
+<p class="accterr" id="acctErr"></p>
+<div class="actions"><button class="btn big" id="acctCreate">Create account</button><button class="btn" id="acctLogin">Log in</button></div>
+<div class="actions"><button class="btn alt" id="acctGuest">Continue as guest</button><button class="btn alt" id="acctClose">Close</button></div>
+<div id="acctList"></div>
+</div></div>
+<div class="overlay" id="profileOverlay" role="dialog" aria-modal="true"><div class="modal profilemodal">
+<div class="kicker">Collection + badges</div><h2 id="profileTitle">My album</h2>
+<div id="profileBody"></div>
+<div class="actions"><button class="btn" id="profileClose">Close</button></div>
+</div></div>
 <div id="synPopups" aria-live="polite"></div><div id="synPreview"></div>
 <div class="overlay" id="menuOverlay" role="dialog" aria-modal="true"><div class="modal">
 <div class="kicker">Paused</div><h2>Menu</h2>
@@ -427,6 +472,7 @@ h1{letter-spacing:-.01em}
 <button class="btn" id="menuResume">Resume</button>
 <button class="btn" id="menuRetry">Retry run</button>
 <button class="btn" id="menuBoardBtn">Leaderboard</button>
+<button class="btn" id="menuProfileBtn">My collection + badges</button>
 <button class="btn alt" id="menuExit">Exit to start</button>
 </div>
 <div id="menuBoard" class="hidden"></div>
@@ -458,7 +504,7 @@ h1{letter-spacing:-.01em}
 </div></div>
 <script>
 "use strict";
-/* name|pos|overall|nation|club, one per line. Overall renders top-left, FIFA 18 style. */
+/* name|pos|overall|nation|club, one per line. Overall renders top-left. */
 const CURRENT=`Thibaut Courtois|GK|92|Belgium|Real Madrid
 Alisson Becker|GK|91|Brazil|Liverpool
 Gianluigi Donnarumma|GK|90|Italy|Man City
@@ -2102,7 +2148,7 @@ const SYNERGIES=[
 ["Kaka","Andriy Shevchenko",8,"Milan counter"],["Alessandro Del Piero","David Trezeguet",9,"Juve strike pair"],
 ["Ronaldinho","Samuel Eto'o",8,"Barca attack"],["Ronaldo Nazario","Rivaldo",9,"Brazil 2002"],
 ["Romario","Bebeto",9,"Brazil 1994"],["Pele","Garrincha",10,"Never lost together"],
-["Diego Maradona","Jorge Burruchaga",8,"Argentina 1986"],["Raul","Fernando Morientes",8,"Madrid strike pair"],
+["Diego Maradona","Jorge Burruchaga",8,"Argentina 1986"],["Raul Gonzalez","Fernando Morientes",8,"Madrid strike pair"],
 ["Diego Forlan","Luis Suarez",8,"Uruguay pair"],["Antoine Griezmann","Kylian Mbappe",8,"France attack"],
 ["Paul Pogba","N'Golo Kante",8,"France 2018"],["N'Golo Kante","Jorginho",7,"Chelsea midfield"],
 ["Thiago Silva","Marquinhos",8,"Brazil wall"],["Lautaro Martinez","Romelu Lukaku",8,"Inter strike pair"],
@@ -2116,7 +2162,219 @@ const SYNERGIES=[
 ["Arif Aiman","Safawi Rasid",6,"Harimau wings"],["Jay Idzes","Kevin Diks",6,"Garuda wall"],
 ["Samuel Chukwueze","Victor Osimhen",6,"Super Eagles flank"],["Hamza Choudhury","Jamal Bhuyan",6,"Dhaka midfield"],
 ["Mbwana Samatta","Simon Msuva",6,"Taifa Stars front line"],["Le Cong Vinh","Pham Van Quyen",6,"Golden generation"],
-["Eldor Shomurodov","Abbosbek Fayzullaev",6,"White Wolves link"],["Chancel Mbemba","Cedric Bakambu",5,"Leopards spine"]
+["Eldor Shomurodov","Abbosbek Fayzullaev",6,"White Wolves link"],["Chancel Mbemba","Cedric Bakambu",5,"Leopards spine"],
+["Lilian Thuram","Marcus Thuram",5,"Father and son"],
+["Rio Ferdinand","Anton Ferdinand",6,"Brothers"],
+["Les Ferdinand","Rio Ferdinand",5,"Cousins"],
+["James Younghusband","Phil Younghusband",7,"Philippines brothers"],
+["Paul Tabinas","Jefferson Tabinas",5,"Brothers"],
+["Alvin Tehau","Teaonui Tehau",6,"Tahiti brothers"],
+["Pele","Jairzinho",9,"Brazil 1970"],
+["Carlos Alberto","Jairzinho",8,"The 1970 final goal"],
+["Garrincha","Didi",8,"Brazil 1958-62"],
+["Zico","Socrates",9,"Brazil 1982 artists"],
+["Ronaldo Nazario","Ronaldinho",9,"Brazil 2002"],
+["Cafu","Roberto Carlos",8,"Brazil full-backs"],
+["Neymar","Dani Alves",8,"Brazil right side"],
+["Ronaldinho","Lionel Messi",8,"Mentor at Barca"],
+["Marcelo","Cristiano Ronaldo",9,"Madrid left side"],
+["Sergio Ramos","Iker Casillas",8,"Madrid and Spain spine"],
+["Xavi Hernandez","Sergio Busquets",9,"Possession base"],
+["David Villa","Fernando Torres",8,"Spain strike pair"],
+["Alfredo Di Stefano","Francisco Gento",9,"Madrid European kings"],
+["Just Fontaine","Raymond Kopa",8,"France 1958"],
+["Zinedine Zidane","Thierry Henry",8,"France attack"],
+["Zinedine Zidane","Lilian Thuram",8,"France 1998 spine"],
+["Patrick Vieira","Thierry Henry",8,"Arsenal and France"],
+["Antoine Griezmann","Olivier Giroud",8,"France 2018"],
+["Kylian Mbappe","Achraf Hakimi",8,"PSG right side"],
+["Frank Lampard","John Terry",8,"Chelsea spine"],
+["David Beckham","Gary Neville",8,"United right side"],
+["Roy Keane","Paul Scholes",8,"United midfield"],
+["Eric Cantona","Ryan Giggs",8,"United flair"],
+["George Best","Denis Law",9,"United Holy Trinity"],
+["Alan Shearer","Teddy Sheringham",8,"SAS partnership"],
+["Mohamed Salah","Sadio Mane",8,"Liverpool wings"],
+["Kevin De Bruyne","Bernardo Silva",8,"City creators"],
+["Erling Haaland","Jude Bellingham",8,"Dortmund breakout"],
+["Erling Haaland","Martin Odegaard",7,"Norway attack"],
+["Robert Lewandowski","Marco Reus",7,"Dortmund attack"],
+["Thomas Muller","Miroslav Klose",8,"Germany 2014"],
+["Toni Kroos","Bastian Schweinsteiger",8,"Germany midfield"],
+["Gerd Muller","Franz Beckenbauer",9,"Bayern and Germany"],
+["Franz Beckenbauer","Sepp Maier",8,"Bayern spine"],
+["Ruud Gullit","Marco van Basten",9,"Milan Dutch masters"],
+["Wesley Sneijder","Arjen Robben",8,"Netherlands 2010"],
+["Andrea Pirlo","Clarence Seedorf",8,"Milan midfield"],
+["Kaka","Filippo Inzaghi",8,"Milan 2007"],
+["Gianluigi Buffon","Fabio Cannavaro",9,"Italy 2006 spine"],
+["Francesco Totti","Daniele De Rossi",8,"Roma heartbeat"],
+["Eusebio","Mario Coluna",9,"Benfica kings"],
+["Luis Figo","Rui Costa",8,"Portugal golden generation"],
+["Luka Modric","Ivan Perisic",7,"Croatia engine"],
+["Lionel Messi","Rodrigo De Paul",8,"Argentina bodyguard"],
+["Lionel Messi","Julian Alvarez",8,"Argentina attack"],
+["Diego Maradona","Claudio Caniggia",8,"Argentina counter"],
+["Edinson Cavani","Luis Suarez",9,"Uruguay strike pair"],
+["Marcelo Salas","Ivan Zamorano",9,"Sa-Za"],
+["Alexis Sanchez","Arturo Vidal",8,"Chile spine"],
+["Carlos Valderrama","Faustino Asprilla",8,"Colombia flair"],
+["Paolo Guerrero","Jefferson Farfan",8,"Peru strike pair"],
+["Miguel Almiron","Julio Enciso",7,"Paraguay creators"],
+["Landon Donovan","Clint Dempsey",8,"USA attack"],
+["Alphonso Davies","Jonathan David",8,"Canada attack"],
+["Hirving Lozano","Raul Jimenez",7,"Mexico attack"],
+["Joao Neves","Vitinha",8,"PSG midfield"],
+["Ousmane Dembele","Khvicha Kvaratskhelia",7,"PSG attack"],
+["Lamine Yamal","Pedri",8,"Barca creators"],
+["Vinicius Junior","Rodrygo",7,"Madrid wings"],
+["Lautaro Martinez","Marcus Thuram",7,"Inter strike pair"],
+["Victor Osimhen","Ademola Lookman",7,"Nigeria attack"],
+["Jay-Jay Okocha","Nwankwo Kanu",8,"Nigeria flair"],
+["Sadio Mane","Ismaila Sarr",7,"Senegal wings"],
+["Kalidou Koulibaly","Edouard Mendy",7,"Senegal spine"],
+["Mohamed Aboutrika","Wael Gomaa",7,"Al Ahly and Egypt"],
+["Riyad Mahrez","Islam Slimani",7,"Algeria attack"],
+["Lakhdar Belloumi","Rabah Madjer",8,"Algeria 1982"],
+["Achraf Hakimi","Sofyan Amrabat",7,"Morocco spine"],
+["Samuel Eto'o","Rigobert Song",7,"Cameroon spine"],
+["Roger Milla","Thomas N'Kono",7,"Cameroon 1990 spine"],
+["Didier Drogba","Yaya Toure",8,"Ivory Coast spine"],
+["Stephen Appiah","Michael Essien",8,"Ghana 2006 midfield"],
+["Asamoah Gyan","Sulley Muntari",7,"Ghana attack"],
+["Pierre-Emerick Aubameyang","Denis Bouanga",6,"Gabon attack"],
+["Victor Wanyama","Michael Olunga",7,"Kenya spine"],
+["Benni McCarthy","Lucas Radebe",7,"South Africa spine"],
+["Seydou Keita","Mahamadou Diarra",7,"Mali midfield"],
+["Steve Mounie","Olivier Verdon",5,"Benin spine"],
+["Musa Barrow","Yankuba Minteh",6,"Gambia wings"],
+["Reinildo Mandava","Geny Catamo",6,"Mozambique flank"],
+["Gelson Dala","M'Bala Nzola",6,"Angola attack"],
+["Park Ji-sung","Lee Young-pyo",8,"Korea 2002 flank"],
+["Takefusa Kubo","Kaoru Mitoma",7,"Japan wings"],
+["Hidetoshi Nakata","Shunsuke Nakamura",7,"Japan creators"],
+["Sunil Chhetri","Bhaichung Bhutia",7,"India strike pair"],
+["Nguyen Xuan Son","Nguyen Quang Hai",7,"Vietnam 2024"],
+["Theerathon Bunmathan","Chanathip Songkrasin",7,"Thailand core"],
+["Arif Aiman","Faisal Halim",6,"Malaysia wings"],
+["Jay Idzes","Rizky Ridho",6,"Indonesia wall"],
+["Marselino Ferdinan","Egy Maulana Vikri",6,"Indonesia creators"],
+["Stephan Schrock","Phil Younghusband",6,"Philippines core"],
+["Ali Ashfaq","Mohamed Irufaan",5,"Maldives spine"],
+["Chencho Gyeltshen","Tshering Dorji",5,"Bhutan attack"],
+["Rohit Chand","Anjan Bista",5,"Nepal core"],
+["Jamal Bhuyan","Rakib Hossain",5,"Bangladesh core"],
+["Chan Vathanaka","Sieng Chanthea",5,"Cambodia attack"],
+["Soukaphone Vongchiengkham","Bounphachan Bounkong",5,"Laos creators"],
+["Ali Daei","Mehdi Mahdavikia",7,"Iran 1998 attack"],
+["Younis Mahmoud","Nashat Akram",7,"Iraq 2007"],
+["Musa Al-Taamari","Yazan Al-Naimat",6,"Jordan attack"],
+["Abdukodir Khusanov","Eldor Shomurodov",6,"Uzbekistan spine"],
+["Tim Cahill","Harry Kewell",7,"Australia golden generation"],
+["Chris Wood","Liberato Cacace",6,"New Zealand spine"],
+["Raphael Lea'i","Micah Lea'alafa",6,"Solomon Islands attack"],
+["Tommy Semmy","Raymond Gunemba",6,"Papua New Guinea attack"],
+["Bong Kalo","Brian Kaltak",5,"Vanuatu spine"],
+["Roy Krishna","Setareki Hughes",5,"Fiji attack"],
+["Andre Blake","Leon Bailey",6,"Jamaica spine"],
+["Frantzdy Pierrot","Danley Jean Jacques",5,"Haiti spine"],
+["Tahith Chong","Eloy Room",5,"Curacao spine"],
+["Sheraldo Becker","Gyrano Kerk",5,"Suriname wings"],
+["Junior Firpo","Mariano Diaz",5,"Dominican Republic flank"],
+["Adalberto Carrasquilla","Ismael Diaz",6,"Panama core"],
+["Oscar Santis","Nicholas Hagen",5,"Guatemala spine"],
+["Andy Najar","Kervin Arriaga",5,"Honduras spine"],
+["Brayan Gil","Nathan Ordaz",5,"El Salvador attack"],
+["Giorgi Mamardashvili","Khvicha Kvaratskhelia",7,"Georgia spine"],
+["Henrikh Mkhitaryan","Eduard Spertsyan",6,"Armenia creators"],
+["Hakan Calhanoglu","Arda Guler",6,"Turkey creators"],
+["Jan Oblak","Benjamin Sesko",6,"Slovenia spine"],
+["Stanislav Lobotka","David Hancko",5,"Slovakia spine"],
+["Sergej Milinkovic-Savic","Dusan Vlahovic",6,"Serbia attack"],
+["Nikola Milenkovic","Strahinja Pavlovic",6,"Serbia wall"],
+["Lionel Messi","Sergio Ramos",-6,"Clasico elbows"],
+["Lionel Messi","Pepe",-6,"Clasico clashes"],
+["Gerard Pique","Sergio Ramos",-5,"Spain Clasico tension"],
+["Iker Casillas","Alvaro Arbeloa",-7,"Mourinho-era fallout"],
+["Karim Benzema","Didier Deschamps",-9,"France exile feud"],
+["Samir Nasri","Didier Deschamps",-7,"France omission feud"],
+["Samir Nasri","Jamie Vardy",-6,"Headbutt simulation row"],
+["Lilian Thuram","Patrice Evra",-6,"France 2010 strike row"],
+["Kylian Mbappe","Olivier Giroud",-4,"France passing row"],
+["Zlatan Ibrahimovic","Rafael van der Vaart",-8,"Ajax leg-break threat"],
+["Zlatan Ibrahimovic","Marco Materazzi",-7,"Derby revenge tackle"],
+["Emmanuel Adebayor","Robin van Persie",-8,"Stamp row"],
+["Emmanuel Adebayor","Kolo Toure",-6,"Arsenal dressing-room row"],
+["Wesley Sneijder","Rafael van der Vaart",-5,"Netherlands No10 rivalry"],
+["Mesut Ozil","Toni Kroos",-5,"Germany 2018 fallout"],
+["Didier Drogba","Michael Ballack",-5,"Chelsea free-kick row"],
+["Wolfgang Overath","Gunter Netzer",-5,"Germany playmaker rivalry"],
+["Johan Cruyff","Marco van Basten",-6,"Ajax public fallout"],
+["Alessandro Del Piero","Filippo Inzaghi",-5,"Juve strike rivalry"],
+["Hernan Crespo","Gabriel Batistuta",-5,"Argentina No9 rivalry"],
+["Daniele De Rossi","Brian McBride",-5,"World Cup elbow"],
+["Diego Maradona","Peter Shilton",-9,"Hand of God grudge"],
+["Diego Maradona","Claudio Gentile",-7,"Man-marking fouls"],
+["Diego Maradona","Daniel Passarella",-7,"Argentina captaincy feud"],
+["Pele","Diego Maradona",-7,"GOAT sniping"],
+["Pele","Romario",-7,"Public feud"],
+["Daniel Passarella","Fernando Redondo",-6,"Haircut exile row"],
+["Juan Roman Riquelme","Lionel Messi",-6,"Argentina fallout"],
+["Luis Suarez","Asamoah Gyan",-8,"Handball heartbreak"],
+["Luis Suarez","Ronald Koeman",-7,"Barca exit row"],
+["Andre Onana","Samuel Eto'o",-8,"Cameroon fallout"],
+["Andre Onana","Harry Maguire",-4,"On-pitch shouting row"],
+["Paul Pogba","Bruno Fernandes",-4,"Penalty dispute"],
+["Jack Grealish","Miguel Almiron",-5,"Mocked Almiron"],
+["Virgil van Dijk","Jordan Pickford",-7,"ACL tackle grudge"],
+["Erling Haaland","Gabriel Magalhaes",-6,"Threw ball at Gabriel"],
+["Erling Haaland","Roy Keane",-5,"Father's feud inherited"],
+["Vinicius Junior","Rodri",-5,"Ballon d'Or rivalry"],
+["Vinicius Junior","Ronald Araujo",-5,"Clasico clashes"],
+["Lamine Yamal","Dani Carvajal",-5,"Clasico spat"],
+["Pedri","Toni Kroos",-5,"Euro tackle injury"],
+["Manuel Neuer","Gianluigi Donnarumma",-6,"Musiala injury criticism"],
+["Gianluigi Donnarumma","Keylor Navas",-5,"PSG GK rivalry"],
+["Aaron Ramsdale","David Raya",-5,"Arsenal GK rivalry"],
+["Emiliano Martinez","Kylian Mbappe",-6,"World Cup taunt"],
+["Darwin Nunez","Joachim Andersen",-7,"Headbutt red card"],
+["Son Heung-min","Lee Kang-in",-6,"Ping-pong fight"],
+["Landon Donovan","David Beckham",-7,"Galaxy captaincy feud"],
+["Landon Donovan","Rafael Marquez",-7,"World Cup headbutt"],
+["David Beckham","Diego Simeone",-7,"World Cup red-card provocation"],
+["Roy Keane","Peter Schmeichel",-8,"Training fight"],
+["Roy Keane","Alan Shearer",-7,"Punch attempt row"],
+["Patrick Vieira","Ruud van Nistelrooy",-7,"Battle of Old Trafford"],
+["Carlos Tevez","Gary Neville",-7,"Boot-licker feud"],
+["Cristiano Ronaldo","Gary Neville",-6,"Interview snub feud"],
+["Rio Ferdinand","Ashley Cole",-7,"Choc-ice tweet row"],
+["Ian Wright","Peter Schmeichel",-8,"1997 race row"],
+["Frank Lampard","Cesc Fabregas",-5,"London midfield feud"],
+["Roger Milla","Rene Higuita",-5,"1990 keeper robbery"],
+["Diego Costa","Sergio Ramos",-5,"Madrid derby clashes"],
+["Enzo Fernandez","Wesley Fofana",-7,"Racist chant row"],
+["Landon Donovan","Jurgen Klinsmann",-8,"World Cup omission feud"],
+["Alan Shearer","Michael Owen",-6,"Newcastle public fallout"],
+["Paul Gascoigne","Glenn Hoddle",-6,"World Cup omission row"],
+["David Villa","Lionel Messi",-4,"Barca on-pitch argument"],
+["Frank Lampard","Xabi Alonso",-5,"Broken foot grudge"],
+["Ashley Cole","William Gallas",-5,"Arsenal-Chelsea swap row"],
+["Steven Gerrard","Gary Neville",-5,"Rivalry dislike"],
+["Richarlison","Virgil van Dijk",-5,"Merseyside tackle row"],
+["Ederson","Stefan Ortega",-4,"GK substitution row"],
+["Romelu Lukaku","Andre Onana",-4,"Inter on-pitch row"],
+["Bruno Fernandes","Emiliano Martinez",-4,"Penalty mind games"],
+["Roberto Baggio","Alessandro Del Piero",-5,"Juve succession tension"],
+["Johan Cruyff","Frank Rijkaard",-6,"Ajax fallout"],
+["Robin van Persie","Rafael van der Vaart",-5,"Netherlands sniping"],
+["Michael Ballack","Bastian Schweinsteiger",-5,"Germany leadership row"],
+["Zlatan Ibrahimovic","Samuel Eto'o",-5,"Swap rivalry sniping"],
+["Paul Pogba","Graeme Souness",-4,"Pundit feud"],
+["Tim Howard","Brad Friedel",-4,"USA GK rivalry"],
+["Juan Roman Riquelme","Pablo Aimar",-4,"Argentina No10 rivalry"],
+["Gabriel Batistuta","Daniel Passarella",-6,"Manager hair row"],
+["Mesut Ozil","Manuel Neuer",-5,"Germany 2018 fallout"],
+["Lamine Yamal","Thibaut Courtois",-5,"Clasico spat"]
 ];
 const SYN_MAP=new Map();
 SYNERGIES.forEach(([a,b,v,label])=>SYN_MAP.set([a,b].sort().join("||"),{a,b,v,label}));
@@ -2768,7 +3026,7 @@ function futCard(p){
   <div class="futface futfront">
    <div class="topleft"><div class="ovr">${p.rating}</div><div class="fpos">${p.pos}</div>
    <div class="flag" title="${p.nation}">${FLAGS[p.nation]||"🏳️"}</div>${crestHTML(p.club)}<div class="fdecade">${p.eraLabel}</div></div>
-   <div class="face">${portrait(p)}</div><div class="celstamp">${cel}</div><div class="celarms" aria-hidden="true"><i></i><i></i></div>
+   <div class="face">${portrait(p)}</div>${collectedStamp(p)}<div class="celstamp">${cel}</div><div class="celarms" aria-hidden="true"><i></i><i></i></div>
    <div class="fname${snCls}" title="${p.name}">${sn}</div>
    <div class="fstats">${stats}</div>
    <div class="fera">${p.eraLabel} · ${p.club}</div>
@@ -2781,7 +3039,7 @@ function futCard(p){
     <span>Weak foot <i>${stars(m.wf)} ${m.wf}</i></span>
     <span>Skill moves <i>${stars(m.sm)} ${m.sm}</i></span>
    </div>
-   <div class="bfoot">Preferred foot: ${m.foot==="L"?"Left":"Right"}<br>Work rates: ${m.wr}<br>Style + stars feed the sim</div>
+   <div class="colline">${collectedLine(p)}</div><div class="bfoot">Preferred foot: ${m.foot==="L"?"Left":"Right"}<br>Work rates: ${m.wr}<br>Style + stars feed the sim</div>
    <button type="button" class="flipbtn" data-flip aria-label="Flip ${p.name} card back">Back</button>
   </div>
  </div>`;
@@ -3921,15 +4179,257 @@ function statsTable(title,list,stats,mvp){
  return`<table><caption>${title}</caption><tr><th>Player</th><th>G</th><th>A</th><th>Key passes</th><th>Passes</th><th>Accuracy</th><th>Rating</th></tr>${rows}</table>
  <div class="teamtot">${title}: pass completion <b>${t.completed}/${t.passes} (${t.acc.toFixed(1)}%)</b> · key passes <b>${t.kp}</b></div>`;
 }
+const BADGES = [
+  {"id": "collect-first", "icon": "⚽", "name": "First Signing", "desc": "Collect your first player.", "check": "(s)=>s.collected>=1"},
+  {"id": "collect-10", "icon": "🌱", "name": "Ten in the Album", "desc": "Collect 10 unique players.", "check": "(s)=>s.collected>=10"},
+  {"id": "collect-25", "icon": "📗", "name": "Squad Builder", "desc": "Collect 25 unique players.", "check": "(s)=>s.collected>=25"},
+  {"id": "collect-50", "icon": "📘", "name": "Fifty Strong", "desc": "Collect 50 unique players.", "check": "(s)=>s.collected>=50"},
+  {"id": "collect-100", "icon": "💯", "name": "Century Club", "desc": "Collect 100 unique players.", "check": "(s)=>s.collected>=100"},
+  {"id": "collect-250", "icon": "📚", "name": "Archive Keeper", "desc": "Collect 250 unique players.", "check": "(s)=>s.collected>=250"},
+  {"id": "collect-500", "icon": "🏰", "name": "The Vault", "desc": "Collect 500 unique players.", "check": "(s)=>s.collected>=500"},
+  {"id": "collect-750", "icon": "🪙", "name": "Seven-Fifty Club", "desc": "Collect 750 unique players.", "check": "(s)=>s.collected>=750"},
+  {"id": "collect-1000", "icon": "💎", "name": "Thousand-Card Club", "desc": "Collect 1,000 unique players.", "check": "(s)=>s.collected>=1000"},
+  {"id": "collect-1250", "icon": "🔥", "name": "Beyond a Thousand", "desc": "Collect 1,250 unique players.", "check": "(s)=>s.collected>=1250"},
+  {"id": "collect-1500", "icon": "🌟", "name": "Fifteen Hundred", "desc": "Collect 1,500 unique players.", "check": "(s)=>s.collected>=1500"},
+  {"id": "collect-all", "icon": "🏁", "name": "Complete Album", "desc": "Collect every card in the album.", "check": "(s)=>s.totalCards>0&&s.collected>=s.totalCards"},
+  {"id": "nations-10", "icon": "🧭", "name": "Passport Stamps", "desc": "Collect players from 10 different nations.", "check": "(s)=>s.nations>=10"},
+  {"id": "nations-25", "icon": "🌐", "name": "Border Hopper", "desc": "Collect players from 25 different nations.", "check": "(s)=>s.nations>=25"},
+  {"id": "nations-50", "icon": "🌍", "name": "Fifty Nations", "desc": "Collect players from 50 different nations.", "check": "(s)=>s.nations>=50"},
+  {"id": "nations-100", "icon": "🌎", "name": "Hundred Nations", "desc": "Collect players from 100 different nations.", "check": "(s)=>s.nations>=100"},
+  {"id": "nations-150", "icon": "🌏", "name": "Atlas Unlocked", "desc": "Collect players from 150 different nations.", "check": "(s)=>s.nations>=150"},
+  {"id": "nations-190", "icon": "🪐", "name": "The Full Atlas", "desc": "Collect players from 190 different nations.", "check": "(s)=>s.nations>=190"},
+  {"id": "clubs-10", "icon": "🏠", "name": "Club Hopper", "desc": "Collect players from 10 different clubs.", "check": "(s)=>s.clubs>=10"},
+  {"id": "clubs-50", "icon": "🏢", "name": "Club Collector", "desc": "Collect players from 50 different clubs.", "check": "(s)=>s.clubs>=50"},
+  {"id": "clubs-100", "icon": "🎽", "name": "Crest Century", "desc": "Collect players from 100 different clubs.", "check": "(s)=>s.clubs>=100"},
+  {"id": "quality-galactico-first", "icon": "✨", "name": "First Galactico", "desc": "Collect your first 88+ rated player.", "check": "(s)=>s.galacticos>=1"},
+  {"id": "quality-galactico-10", "icon": "🌠", "name": "Galactico Ten", "desc": "Collect 10 players rated 88+.", "check": "(s)=>s.galacticos>=10"},
+  {"id": "quality-galactico-25", "icon": "💫", "name": "Twenty-Five Stars", "desc": "Collect 25 players rated 88+.", "check": "(s)=>s.galacticos>=25"},
+  {"id": "quality-galactico-50", "icon": "⭐", "name": "Galactico Army", "desc": "Collect 50 players rated 88+.", "check": "(s)=>s.galacticos>=50"},
+  {"id": "quality-galactico-100", "icon": "🌌", "name": "Hundred Galacticos", "desc": "Collect 100 players rated 88+.", "check": "(s)=>s.galacticos>=100"},
+  {"id": "quality-ultimate-first", "icon": "🚀", "name": "First Ultimate", "desc": "Collect your first 92+ rated player.", "check": "(s)=>s.ultimate>=1"},
+  {"id": "quality-ultimate-10", "icon": "🛸", "name": "Ultimate Ten", "desc": "Collect 10 players rated 92+.", "check": "(s)=>s.ultimate>=10"},
+  {"id": "quality-ultimate-25", "icon": "🔮", "name": "Twenty-Five Ultimates", "desc": "Collect 25 players rated 92+.", "check": "(s)=>s.ultimate>=25"},
+  {"id": "quality-apex-first", "icon": "🔱", "name": "First Apex", "desc": "Collect your first 95+ rated player.", "check": "(s)=>s.apex>=1"},
+  {"id": "quality-apex-5", "icon": "♜", "name": "Apex Hand", "desc": "Collect 5 players rated 95+.", "check": "(s)=>s.apex>=5"},
+  {"id": "quality-bronze-10", "icon": "🥉", "name": "Bronze Beginnings", "desc": "Collect 10 bronze cards.", "check": "(s)=>s.bronze>=10"},
+  {"id": "quality-bronze-50", "icon": "🟤", "name": "Bronze Hoard", "desc": "Collect 50 bronze cards.", "check": "(s)=>s.bronze>=50"},
+  {"id": "quality-silver-25", "icon": "🥈", "name": "Silver Shelf", "desc": "Collect 25 silver cards.", "check": "(s)=>s.silver>=25"},
+  {"id": "quality-silver-100", "icon": "⚪", "name": "Silver Century", "desc": "Collect 100 silver cards.", "check": "(s)=>s.silver>=100"},
+  {"id": "quality-gold-25", "icon": "🥇", "name": "Golden Touch", "desc": "Collect 25 gold cards.", "check": "(s)=>s.gold>=25"},
+  {"id": "quality-gold-100", "icon": "🟡", "name": "Gold Reserve", "desc": "Collect 100 gold cards.", "check": "(s)=>s.gold>=100"},
+  {"id": "quality-elite-10", "icon": "◆", "name": "Elite Circle", "desc": "Collect 10 elite cards.", "check": "(s)=>s.elite>=10"},
+  {"id": "quality-elite-50", "icon": "♦", "name": "Elite Vault", "desc": "Collect 50 elite cards.", "check": "(s)=>s.elite>=50"},
+  {"id": "era-legends-10", "icon": "📜", "name": "Ten Legends", "desc": "Collect 10 legend cards.", "check": "(s)=>s.legends>=10"},
+  {"id": "era-legends-50", "icon": "🏺", "name": "Legend Keeper", "desc": "Collect 50 legend cards.", "check": "(s)=>s.legends>=50"},
+  {"id": "era-legends-100", "icon": "🗿", "name": "Hundred Legends", "desc": "Collect 100 legend cards.", "check": "(s)=>s.legends>=100"},
+  {"id": "era-current-10", "icon": "📱", "name": "Modern Ten", "desc": "Collect 10 current-player cards.", "check": "(s)=>s.current>=10"},
+  {"id": "era-current-50", "icon": "⚡", "name": "Fifty Current Stars", "desc": "Collect 50 current-player cards.", "check": "(s)=>s.current>=50"},
+  {"id": "era-current-100", "icon": "🔋", "name": "Modern Century", "desc": "Collect 100 current-player cards.", "check": "(s)=>s.current>=100"},
+  {"id": "era-both-50", "icon": "⚖", "name": "Past Meets Present", "desc": "Collect 50 legends and 50 current players.", "check": "(s)=>s.legends>=50&&s.current>=50"},
+  {"id": "era-both-100", "icon": "⏳", "name": "Two Eras, One Album", "desc": "Collect 100 legends and 100 current players.", "check": "(s)=>s.legends>=100&&s.current>=100"},
+  {"id": "pos-gks-5", "icon": "🧤", "name": "Five Keepers", "desc": "Collect 5 goalkeepers.", "check": "(s)=>s.gks>=5"},
+  {"id": "pos-gks-15", "icon": "🥅", "name": "Wall of Keepers", "desc": "Collect 15 goalkeepers.", "check": "(s)=>s.gks>=15"},
+  {"id": "pos-dfs-25", "icon": "🧱", "name": "Back Line Builder", "desc": "Collect 25 defenders.", "check": "(s)=>s.dfs>=25"},
+  {"id": "pos-dfs-75", "icon": "🏯", "name": "Defensive Dynasty", "desc": "Collect 75 defenders.", "check": "(s)=>s.dfs>=75"},
+  {"id": "pos-mfs-25", "icon": "🎯", "name": "Engine Room", "desc": "Collect 25 midfielders.", "check": "(s)=>s.mfs>=25"},
+  {"id": "pos-mfs-75", "icon": "🎼", "name": "Midfield Orchestra", "desc": "Collect 75 midfielders.", "check": "(s)=>s.mfs>=75"},
+  {"id": "pos-fws-25", "icon": "👟", "name": "Front Line", "desc": "Collect 25 forwards.", "check": "(s)=>s.fws>=25"},
+  {"id": "pos-fws-75", "icon": "🎆", "name": "Attacking Arsenal", "desc": "Collect 75 forwards.", "check": "(s)=>s.fws>=75"},
+  {"id": "pos-balanced-10", "icon": "🔲", "name": "Balanced Album", "desc": "Collect at least 10 goalkeepers, 10 defenders, 10 midfielders and 10 forwards.", "check": "(s)=>s.gks>=10&&s.dfs>=10&&s.mfs>=10&&s.fws>=10"},
+  {"id": "pos-spine", "icon": "🔳", "name": "Complete Spine", "desc": "Collect at least 15 goalkeepers, 50 defenders, 50 midfielders and 50 forwards.", "check": "(s)=>s.gks>=15&&s.dfs>=50&&s.mfs>=50&&s.fws>=50"},
+  {"id": "round-5", "icon": "🚪", "name": "Beyond Round 5", "desc": "Surpass round 5 in a single run.", "check": "(s)=>s.bestRound>5"},
+  {"id": "round-10", "icon": "🪜", "name": "Beyond Round 10", "desc": "Surpass round 10 in a single run.", "check": "(s)=>s.bestRound>10"},
+  {"id": "round-15", "icon": "🧗", "name": "Beyond Round 15", "desc": "Surpass round 15 in a single run.", "check": "(s)=>s.bestRound>15"},
+  {"id": "round-25", "icon": "🗻", "name": "Beyond Round 25", "desc": "Surpass round 25 in a single run.", "check": "(s)=>s.bestRound>25"},
+  {"id": "round-50", "icon": "🌋", "name": "Beyond Round 50", "desc": "Surpass round 50 in a single run.", "check": "(s)=>s.bestRound>50"},
+  {"id": "round-75", "icon": "☄", "name": "Beyond Round 75", "desc": "Surpass round 75 in a single run.", "check": "(s)=>s.bestRound>75"},
+  {"id": "round-100", "icon": "♾", "name": "Beyond Round 100", "desc": "Surpass round 100 in a single run.", "check": "(s)=>s.bestRound>100"},
+  {"id": "boss-1", "icon": "👹", "name": "First Boss Down", "desc": "Win 1 boss match.", "check": "(s)=>s.bossWins>=1"},
+  {"id": "boss-5", "icon": "👺", "name": "Five Bosses Down", "desc": "Win 5 boss matches.", "check": "(s)=>s.bossWins>=5"},
+  {"id": "boss-10", "icon": "🐲", "name": "Ten Bosses Down", "desc": "Win 10 boss matches.", "check": "(s)=>s.bossWins>=10"},
+  {"id": "boss-20", "icon": "🐉", "name": "Boss Slayer", "desc": "Win 20 boss matches.", "check": "(s)=>s.bossWins>=20"},
+  {"id": "match-runs-10", "icon": "🔁", "name": "Ten Runs", "desc": "Complete 10 gauntlet runs.", "check": "(s)=>s.runs>=10"},
+  {"id": "match-runs-50", "icon": "♻", "name": "Fifty-Run Veteran", "desc": "Complete 50 gauntlet runs.", "check": "(s)=>s.runs>=50"},
+  {"id": "match-wins-1", "icon": "✅", "name": "First Win", "desc": "Win your first match.", "check": "(s)=>s.wins>=1"},
+  {"id": "match-wins-10", "icon": "🔟", "name": "Ten Wins", "desc": "Win 10 matches.", "check": "(s)=>s.wins>=10"},
+  {"id": "match-wins-50", "icon": "🏅", "name": "Fifty Wins", "desc": "Win 50 matches.", "check": "(s)=>s.wins>=50"},
+  {"id": "match-wins-100", "icon": "🏆", "name": "Hundred Wins", "desc": "Win 100 matches.", "check": "(s)=>s.wins>=100"},
+  {"id": "match-goals-25", "icon": "💥", "name": "Twenty-Five Goals", "desc": "Score 25 goals across all runs.", "check": "(s)=>s.goals>=25"},
+  {"id": "match-goals-100", "icon": "💣", "name": "Hundred Goals", "desc": "Score 100 goals across all runs.", "check": "(s)=>s.goals>=100"},
+  {"id": "match-goals-250", "icon": "🎇", "name": "Goal Machine", "desc": "Score 250 goals across all runs.", "check": "(s)=>s.goals>=250"},
+  {"id": "match-clean-1", "icon": "🧼", "name": "First Clean Sheet", "desc": "Keep your first clean sheet.", "check": "(s)=>s.cleanSheets>=1"},
+  {"id": "match-clean-10", "icon": "🧽", "name": "Ten Clean Sheets", "desc": "Keep 10 clean sheets.", "check": "(s)=>s.cleanSheets>=10"},
+  {"id": "match-clean-50", "icon": "🧊", "name": "Fifty Clean Sheets", "desc": "Keep 50 clean sheets.", "check": "(s)=>s.cleanSheets>=50"},
+  {"id": "chem-synergy-1", "icon": "🤝", "name": "First Synergy", "desc": "Form your first synergy in a five.", "check": "(s)=>s.synergiesFormed>=1"},
+  {"id": "chem-synergy-10", "icon": "🧩", "name": "Ten Synergies", "desc": "Form 10 synergies across all runs.", "check": "(s)=>s.synergiesFormed>=10"},
+  {"id": "chem-synergy-50", "icon": "🧬", "name": "Synergy Web", "desc": "Form 50 synergies across all runs.", "check": "(s)=>s.synergiesFormed>=50"},
+  {"id": "chem-feud-1", "icon": "🥊", "name": "First Feud", "desc": "Field a five containing a famous feud.", "check": "(s)=>s.feudsFormed>=1"},
+  {"id": "chem-feud-10", "icon": "💢", "name": "Ten Feuds", "desc": "Form 10 feuds across all runs.", "check": "(s)=>s.feudsFormed>=10"},
+  {"id": "chem-perfect-1", "icon": "✋", "name": "First Perfect Five", "desc": "Field a five averaging 90+ rating.", "check": "(s)=>s.perfectFives>=1"},
+  {"id": "chem-perfect-5", "icon": "🙌", "name": "Five Perfect Fives", "desc": "Field a 90+ average five on 5 occasions.", "check": "(s)=>s.perfectFives>=5"},
+  {"id": "icon-messi", "icon": "🪄", "name": "Messi in the Album", "desc": "Collect Lionel Messi.", "check": "(s)=>s.has('Lionel Messi')"},
+  {"id": "icon-cristiano-ronaldo", "icon": "💪", "name": "Cristiano Ronaldo in the Album", "desc": "Collect Cristiano Ronaldo.", "check": "(s)=>s.has('Cristiano Ronaldo')"},
+  {"id": "icon-pele", "icon": "👑", "name": "Pele in the Album", "desc": "Collect Pele.", "check": "(s)=>s.has('Pele')"},
+  {"id": "icon-maradona", "icon": "🎩", "name": "Maradona in the Album", "desc": "Collect Diego Maradona.", "check": "(s)=>s.has('Diego Maradona')"},
+  {"id": "icon-quang-hai", "icon": "🪷", "name": "Quang Hai in the Album", "desc": "Collect Nguyen Quang Hai.", "check": "(s)=>s.has('Nguyen Quang Hai')"},
+  {"id": "icon-cruyff", "icon": "🌀", "name": "Cruyff in the Album", "desc": "Collect Johan Cruyff.", "check": "(s)=>s.has('Johan Cruyff')"},
+  {"id": "icon-zidane", "icon": "🧠", "name": "Zidane in the Album", "desc": "Collect Zinedine Zidane.", "check": "(s)=>s.has('Zinedine Zidane')"},
+  {"id": "icon-ronaldinho", "icon": "😁", "name": "Ronaldinho in the Album", "desc": "Collect Ronaldinho.", "check": "(s)=>s.has('Ronaldinho')"},
+  {"id": "icon-ronaldo-nazario", "icon": "🌪", "name": "Ronaldo Nazario in the Album", "desc": "Collect Ronaldo Nazario.", "check": "(s)=>s.has('Ronaldo Nazario')"},
+  {"id": "icon-beckenbauer", "icon": "🛡", "name": "Beckenbauer in the Album", "desc": "Collect Franz Beckenbauer.", "check": "(s)=>s.has('Franz Beckenbauer')"},
+  {"id": "icon-yashin", "icon": "🕷", "name": "Yashin in the Album", "desc": "Collect Lev Yashin.", "check": "(s)=>s.has('Lev Yashin')"},
+  {"id": "icon-mbappe", "icon": "🐢", "name": "Mbappe in the Album", "desc": "Collect Kylian Mbappe.", "check": "(s)=>s.has('Kylian Mbappe')"},
+  {"id": "icon-both-goats", "icon": "🐐", "name": "Both GOATs", "desc": "Collect both Lionel Messi and Cristiano Ronaldo.", "check": "(s)=>s.has('Lionel Messi')&&s.has('Cristiano Ronaldo')"},
+];
+BADGES.forEach(b=>{try{b._fn=new Function('return ('+b.check+')')()}catch(e){b._fn=()=>false}});
+/* Accounts: local device only. Collection key name|era so prime/current twins collect separately. */
+const ACCT_KEY="fsg_accounts_v1",SESS_KEY="fsg_session_v1";
+function loadAccts(){try{return JSON.parse(localStorage.getItem(ACCT_KEY))||{}}catch(e){return{}}}
+function saveAccts(a){try{localStorage.setItem(ACCT_KEY,JSON.stringify(a))}catch(e){}}
+function sessKey(){try{return (JSON.parse(localStorage.getItem(SESS_KEY))||{}).key||null}catch(e){return null}}
+function setSess(k){try{k?localStorage.setItem(SESS_KEY,JSON.stringify({key:k,at:Date.now()})):localStorage.removeItem(SESS_KEY)}catch(e){}}
+function curAcct(){const k=sessKey(),a=loadAccts();return k&&a[k]?{key:k,data:a[k]}:null}
+function acctKeyOf(name){return name.trim().toLowerCase()}
+async function hashPin(salt,pin){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));return[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function newSalt(){return[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function collKey(p){return p.name+"|"+p.era}
+function collectedCount(p){const c=curAcct();if(!c)return 0;const e=c.data.collection[collKey(p)];return e?e.count:0}
+function collectedStamp(p){const n=collectedCount(p);return n?`<div class="collstamp" title="In your collection">★ x${n}</div>`:""}
+function collectedLine(p){const c=curAcct();if(!c)return `<span class="colline no">Log in to collect this card</span>`;const n=collectedCount(p);return n?`<span class="colline yes">★ Collected x${n} in your album</span>`:`<span class="colline no">Not collected yet. Pick them and kick off.</span>`}
+function cardByKey(k){return DB.alltime.find(p=>collKey(p)===k)}
+function acctStats(data){
+ const cards=Object.keys(data.collection).map(cardByKey).filter(Boolean);
+ const S={collected:cards.length,totalCards:DB.alltime.length,
+  nations:new Set(cards.map(p=>p.nation)).size,clubs:new Set(cards.map(p=>p.club)).size,
+  legends:cards.filter(p=>p.era==="Legend").length,current:cards.filter(p=>p.era!=="Legend").length,
+  galacticos:cards.filter(p=>p.rating>=88).length,ultimate:cards.filter(p=>p.rating>=92).length,apex:cards.filter(p=>p.rating>=95).length,
+  bronze:cards.filter(p=>p.rating<65).length,silver:cards.filter(p=>p.rating>=65&&p.rating<75).length,
+  gold:cards.filter(p=>p.rating>=75&&p.rating<88).length,elite:cards.filter(p=>p.rating>=88).length,
+  gks:cards.filter(p=>p.pos==="GK").length,dfs:cards.filter(p=>p.pos==="DF").length,
+  mfs:cards.filter(p=>p.pos==="MF").length,fws:cards.filter(p=>p.pos==="FW").length,
+  bestRound:data.stats.bestRound||0,runs:data.stats.runs||0,wins:data.stats.wins||0,bossWins:data.stats.bossWins||0,
+  goals:data.stats.goals||0,cleanSheets:data.stats.cleanSheets||0,
+  synergiesFormed:data.stats.synergiesFormed||0,feudsFormed:data.stats.feudsFormed||0,perfectFives:data.stats.perfectFives||0,
+  has:n=>cards.some(p=>p.name===n)};
+ return S;
+}
+function badgeToast(b){
+ const wrap=$("synPopups");if(!wrap)return;
+ const el=document.createElement("div");el.className="badgepop";
+ el.textContent=`${b.icon} Badge unlocked: ${b.name} - ${b.desc}`;
+ wrap.appendChild(el);setTimeout(()=>el.remove(),5200);
+}
+function checkBadges(accts,key,announce=true){
+ const data=accts[key],S=acctStats(data),fresh=[];
+ BADGES.forEach(b=>{if(!data.badges[b.id]&&b._fn(S)){data.badges[b.id]=Date.now();fresh.push(b)}});
+ if(announce)fresh.forEach((b,i)=>setTimeout(()=>{badgeToast(b);sfx("syn")},600+i*900));
+ return fresh;
+}
+function recordKickoff(you,r,boss){
+ const c=curAcct();if(!c)return;
+ const accts=loadAccts(),data=accts[c.key];if(!data)return;
+ let freshCards=0;
+ you.forEach(p=>{const k=collKey(p);if(!data.collection[k]){data.collection[k]={count:0,first:Date.now()};freshCards++}
+  data.collection[k].count++;data.collection[k].last=Date.now()});
+ const st=data.stats;
+ st.goals=(st.goals||0)+r.goalsYou;
+ if(r.goalsOpp===0)st.cleanSheets=(st.cleanSheets||0)+1;
+ const links=synLinks(you);
+ st.synergiesFormed=(st.synergiesFormed||0)+links.filter(l=>l.kind==="pos").length;
+ st.feudsFormed=(st.feudsFormed||0)+links.filter(l=>l.kind==="neg").length;
+ if(you.reduce((s,p)=>s+p.rating,0)/5>=90)st.perfectFives=(st.perfectFives||0)+1;
+ if(r.won){st.wins=(st.wins||0)+1;if(boss)st.bossWins=(st.bossWins||0)+1}
+ else st.runs=(st.runs||0)+1;
+ st.bestRound=Math.max(st.bestRound||0,round+1+(r.won?1:0));
+ checkBadges(accts,c.key);
+ saveAccts(accts);
+ if(freshCards)setTimeout(()=>{const w=$("synPopups");if(w){const el=document.createElement("div");el.className="badgepop";el.textContent=`★ ${freshCards} new sticker${freshCards===1?"":"s"} added to your album`;w.appendChild(el);setTimeout(()=>el.remove(),4200)}},250);
+ renderAcctPanel();
+}
+function renderAcctPanel(){
+ const el=$("acctPanel");if(!el)return;const c=curAcct();
+ if(c){const S=acctStats(c.data),nb=Object.keys(c.data.badges).length;
+  el.innerHTML=`<h3>★ ${c.data.name}'s album</h3><p>${S.collected} / ${S.totalCards} cards collected · ${S.nations} nations · ${nb} / ${BADGES.length} badges · best round ${S.bestRound||0}</p>
+  <div class="acctbtns"><button id="acctProfile">My collection + badges</button><button class="alt" id="acctSwitch">Switch account</button><button class="alt" id="acctLogout">Log out</button></div>`;
+  $("acctProfile").onclick=()=>openProfile();
+  $("acctSwitch").onclick=()=>openAcct();
+  $("acctLogout").onclick=()=>{setSess(null);syncAcctUI();sfx("drop")};
+  const pn=$("playerName");if(pn){pn.value=c.data.name;pn.readOnly=true}
+  const ao=$("albumOwner");if(ao)ao.textContent=c.data.name;
+ }else{
+  el.innerHTML=`<h3>Create your album account</h3><p>Collect every player you pick, flip cards to see who you own, earn ${BADGES.length} badges (first signing, galacticos, round 100, complete album...) and put your name on the leaderboard. Saved on this device.</p>
+  <div class="acctbtns"><button id="acctOpen">Create account / log in</button><button class="alt" id="acctProfileGuest">See the ${BADGES.length} badges</button></div>`;
+  $("acctOpen").onclick=()=>openAcct();
+  $("acctProfileGuest").onclick=()=>openProfile();
+  const pn=$("playerName");if(pn)pn.readOnly=false;
+ }
+}
+function syncAcctUI(){renderAcctPanel();renderBoards()}
+function openAcct(){
+ const accts=loadAccts(),names=Object.values(accts).map(a=>a.name);
+ $("acctErr").textContent="";
+ $("acctList").innerHTML=names.length?`<span style="font-weight:900">Accounts on this device:</span>`+names.map(n=>`<button class="acctchip" data-acct="${n.replace(/"/g,"")}">${n}</button>`).join(""):"";
+ document.querySelectorAll("[data-acct]").forEach(b=>b.onclick=()=>{$("acctName").value=b.dataset.acct;$("acctPin").focus()});
+ $("acctOverlay").classList.add("show");setTimeout(()=>$("acctName").focus(),60);
+}
+function closeAcct(){$("acctOverlay").classList.remove("show")}
+async function acctCreate(){
+ const name=$("acctName").value.trim(),pin=$("acctPin").value.trim(),err=$("acctErr");
+ if(name.length<2){err.textContent="Pick a username with at least 2 characters.";return}
+ if(!/^\d{4,8}$/.test(pin)){err.textContent="PIN must be 4 to 8 digits.";return}
+ const accts=loadAccts(),key=acctKeyOf(name);
+ if(accts[key]){err.textContent="That username exists on this device. Log in instead.";return}
+ const salt=newSalt();
+ accts[key]={name,salt,hash:await hashPin(salt,pin),created:Date.now(),collection:{},badges:{},stats:{}};
+ saveAccts(accts);setSess(key);closeAcct();syncAcctUI();sfx("win");
+ badgeToast({icon:"★",name:"Account created",desc:`Welcome, ${name}. Pick five and kick off to start collecting.`});
+}
+async function acctLogin(){
+ const name=$("acctName").value.trim(),pin=$("acctPin").value.trim(),err=$("acctErr");
+ const accts=loadAccts(),key=acctKeyOf(name),data=accts[key];
+ if(!data){err.textContent="No account with that username on this device. Create one.";return}
+ if(await hashPin(data.salt,pin)!==data.hash){err.textContent="Wrong PIN. Try again.";buzz(80);return}
+ setSess(key);closeAcct();syncAcctUI();sfx("win");
+}
+function openProfile(){
+ const c=curAcct(),body=$("profileBody");
+ if(!c){
+  $("profileTitle").textContent=`${BADGES.length} badges to earn`;
+  body.innerHTML=`<p>Create an account to collect players and earn these. Guest play collects nothing.</p>
+  <div class="acctbtns"><button id="profCreate">Create account / log in</button></div>
+  <div class="badgegrid">${BADGES.map(b=>`<div class="badgecard locked"><span class="bicon">${b.icon}</span><b>${b.name}</b><small>${b.desc}</small></div>`).join("")}</div>`;
+  $("profCreate").onclick=()=>{$("profileOverlay").classList.remove("show");openAcct()};
+ }else{
+  const S=acctStats(c.data),earned=c.data.badges;
+  $("profileTitle").textContent=`${c.data.name}'s album`;
+  const coll=Object.entries(c.data.collection).map(([k,v])=>({p:cardByKey(k),v})).filter(x=>x.p)
+   .sort((a,b)=>b.p.rating-a.p.rating||a.p.name.localeCompare(b.p.name));
+  body.innerHTML=`<div class="profstats">
+   <span>${S.collected}/${S.totalCards} cards</span><span>${S.nations}/190 nations</span><span>${Object.keys(earned).length}/${BADGES.length} badges</span>
+   <span>Best round ${S.bestRound||0}</span><span>${S.wins} wins</span><span>${S.bossWins} boss wins</span><span>${S.galacticos} galacticos (88+)</span></div>
+  <h3>Badges</h3><div class="badgegrid">${BADGES.map(b=>`<div class="badgecard ${earned[b.id]?"":"locked"}"><span class="bicon">${b.icon}</span><b>${b.name}</b><small>${b.desc}</small><small>${earned[b.id]?"Earned "+new Date(earned[b.id]).toLocaleDateString():"Locked"}</small></div>`).join("")}</div>
+  <h3>My collection (${coll.length})</h3>
+  <input id="collSearch" placeholder="Search collected players, nations, clubs...">
+  <div class="collgrid" id="collGrid"></div>`;
+  const draw=q=>{
+   const rows=coll.filter(({p})=>(p.name+" "+p.nation+" "+p.club+" "+p.pos).toLowerCase().includes(q.toLowerCase()));
+   $("collGrid").innerHTML=rows.length?rows.map(({p,v})=>`<div class="colltile"><b>${p.rating} ${p.pos} · ${p.name}</b><small>${FLAGS[p.nation]||""} ${p.nation} · ${p.club} · ${p.eraLabel}</small><small>★ Picked x${v.count}</small></div>`).join("")
+    :`<p>No collected players match. Pick five and kick off to add stickers.</p>`;
+  };
+  draw("");$("collSearch").addEventListener("input",e=>draw(e.target.value));
+ }
+ $("profileOverlay").classList.add("show");
+}
+
 /* Leaderboard: stored on this device (localStorage). No backend on a static page, so global
    boards cannot be honest yet; runs are saved locally and shareable by copy. */
 const LB_KEY="fsg_runs_v1";
 function loadRuns(){try{return JSON.parse(localStorage.getItem(LB_KEY))||[]}catch(e){return[]}}
 function saveRun(){
  if(runSaved)return;runSaved=true;
- const name=($("playerName").value||"").trim()||"Anonymous";
+ const c=curAcct();const name=c?c.data.name:(($("playerName").value||"").trim()||"Anonymous");
  const runs=loadRuns();
- runs.push({name,wins,mode,date:new Date().toISOString()});
+ runs.push({name,wins,mode,date:new Date().toISOString(),acct:c?c.key:null});
  try{localStorage.setItem(LB_KEY,JSON.stringify(runs.slice(-500)))}catch(e){}
 }
 function boardHTML(){
@@ -3940,7 +4440,7 @@ function boardHTML(){
  const rows=loadRuns().filter(r=>new Date(r.date)>=cut).sort((a,b)=>b.wins-a.wins||new Date(b.date)-new Date(a.date)).slice(0,10);
  const tabs=[["today","Today"],["week","This week"],["month","This month"],["all","All time"]]
   .map(([k,l])=>`<button class="lbtab ${k===lbTab?"on":""}" data-lb="${k}">${l}</button>`).join("");
- const body=rows.length?rows.map((r,i)=>`<div class="lbrow"><span><b>#${i+1}</b> ${r.name.replace(/[<>&"]/g,"")} <small>(${MODES[r.mode]?MODES[r.mode].label:r.mode})</small></span><span>survived <b>${r.wins}</b> round${r.wins===1?"":"s"}</span></div>`).join("")
+ const body=rows.length?rows.map((r,i)=>`<div class="lbrow ${curAcct()&&r.acct===curAcct().key?"me":""}"><span><b>#${i+1}</b> ${r.name.replace(/[<>&"]/g,"")} <small>(${MODES[r.mode]?MODES[r.mode].label:r.mode})</small></span><span>survived <b>${r.wins}</b> round${r.wins===1?"":"s"}</span></div>`).join("")
   :`<div class="lbempty">No runs yet in this window. Play one and set the bar.</div>`;
  return `<h3>Leaderboard</h3><p>Best runs on this device. A static page has no server, so there is no honest global board yet. Copy your result to challenge friends.</p>
  <div class="lbtabs">${tabs}</div>${body}`;
@@ -4079,6 +4579,7 @@ function kickOff(){
  sfx("kick");
  const r=simulate(you,opp),boss=isBoss(round);
  if(r.won){wins++;const mine=you.map(p=>r.stats.get(p)).sort((a,b)=>b.rating-a.rating)[0];mvpCounts[mine.p.name]=(mvpCounts[mine.p.name]||0)+1}
+ recordKickoff(you,r,boss);
  if(!r.won)saveRun();
  lastResult=`Five-a-Side Gauntlet (${MODES[mode].label}): ${r.won?`beat ${oppNameFor(round)} ${r.goalsYou}-${r.goalsOpp} in round ${round+1}`:`survived ${wins} round${wins===1?"":"s"}, out ${r.goalsYou}-${r.goalsOpp} to ${oppNameFor(round)} in round ${round+1}`}. Match MVP: ${r.mvp.p.name}.`;
  $("modalKicker").textContent=r.won?(boss?"Boss beaten":"Round "+(round+1)+" won"):"Run over";
@@ -4121,7 +4622,13 @@ $("kickBtn").addEventListener("click",kickOff);
 $("shareBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastResult+" "+location.href);$("shareBtn").textContent="Copied"}catch(e){$("shareBtn").textContent="Copy failed"}setTimeout(()=>$("shareBtn").textContent="Copy result",1600)});
 $("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"Sound on":"Sound off";$("soundBtn").setAttribute("aria-pressed",soundOn);if(soundOn)sfx("pick")});
 try{$("playerName").value=localStorage.getItem("fsg_name")||"";$("playerName").addEventListener("change",e=>localStorage.setItem("fsg_name",e.target.value))}catch(e){}
-renderModes();renderBoards();
+renderModes();renderBoards();renderAcctPanel();
+$("acctCreate").onclick=acctCreate;$("acctLogin").onclick=acctLogin;
+$("acctGuest").onclick=()=>{setSess(null);closeAcct();syncAcctUI()};
+$("acctClose").onclick=closeAcct;
+$("profileClose").onclick=()=>$("profileOverlay").classList.remove("show");
+$("menuProfileBtn").onclick=()=>{$("menuOverlay").classList.remove("show");openProfile()};
+$("acctPin").addEventListener("keydown",e=>{if(e.key==="Enter")acctLogin()});
 document.body.classList.add("album-home");
 (function(){const want=["Vietnam","India","Nigeria","Iceland","Jordan","Panama","Fiji","Albania","Japan","Brazil"];const picks=want.map(n=>DB.alltime.filter(p=>p.nation===n).sort((a,b)=>b.rating-a.rating)[0]).filter(Boolean);const el=document.getElementById("featuredStickers");if(el&&typeof futCard==="function")el.innerHTML=picks.map(p=>`<div class="minicard futwrap">${futCard(p)}</div>`).join("");})();
 try{document.getElementById("playerName").addEventListener("input",e=>{document.getElementById("albumOwner").textContent=e.target.value||"you"})}catch(e){}
