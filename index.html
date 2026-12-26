@@ -189,6 +189,23 @@ tr.mvp td{background:#ffe9a8;font-weight:900}
 footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
 .hidden{display:none!important}
 @media(max-width:760px){.cardrow .card{flex-basis:158px}.nextrow .ghostcard{flex-basis:104px}.pickedrow .minicard,.pickempty{width:84px}.fut .fstats{font-size:13px}.fut .ovr{font-size:27px}.match{grid-template-columns:1fr}.vs{margin:0 auto}.kick{width:100%}.rules{grid-template-columns:1fr}.nextcard{width:112px}.minicard{width:92px}th,td{padding:4px 3px;font-size:11.5px}}
+
+/* Sticker Album home */
+body.album-home{background:#e9dfc8;color:#191713}
+.album{position:relative;background:linear-gradient(rgba(25,23,19,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(25,23,19,.07) 1px,transparent 1px),#f4ecd7;background-size:28px 28px;border:3px solid #191713;box-shadow:10px 10px 0 #191713;padding:24px 22px 20px 58px;overflow:hidden}
+.album:before{content:"VIE · IND · NGA · JPN · BRA · ISL · JOR · PAN · FIJ · ALB · KEN · ARG";position:absolute;left:12px;top:18px;bottom:18px;writing-mode:vertical-rl;font-weight:950;letter-spacing:.22em;font-size:11px;border-right:2px solid #191713;padding-right:8px}
+.album .kicker{color:#c81e1e}.album h1{color:#191713}.album h1 .outline{-webkit-text-stroke:2px #191713}.album .sub{color:#3d382d;max-width:760px}
+.albumslots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 6px}
+.slot{aspect-ratio:5/7;border:2.5px dashed #191713;background:rgba(255,255,255,.45);display:grid;place-items:center;font-weight:950;letter-spacing:.12em;position:relative}
+.slot small{position:absolute;top:6px;left:8px}.slot:nth-child(odd){transform:rotate(-1deg)}.slot:nth-child(even){transform:rotate(1deg)}
+.featured .futback{display:none!important}.featured .futface:after{display:none!important}.featured .flipbtn{display:none}.featured{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 16px}.featured .minicard{flex:0 0 132px;width:132px}body.album-home .brand{color:#191713}body.album-home .brand b{color:#c81e1e}body.album-home .iconbtn{border-color:#191713;color:#191713}
+.album .modebtn{background:#fff8e7;color:#191713;border-color:#191713}.album .modebtn small{color:#5a5344}.album .modebtn.on{background:#191713;color:#f4ecd7}.album .modebtn.on small{color:#d8cfb6}
+.album .namein{background:#fff8e7;color:#191713;border-color:#191713}.album .namein::placeholder{color:#7a7260}
+.album .playbtn{transform:rotate(-2deg);box-shadow:6px 6px 0 #191713}
+.album-note{font-weight:850;margin-top:12px}.album-note span{border-bottom:2px solid #191713;padding:0 70px 2px 8px}
+.rules .rule{background:#f4ecd7;color:#191713;border:2px solid #191713;box-shadow:5px 5px 0 #191713}.rules .rule b{color:#c81e1e}
+#boardStart{background:#191713}
+@media(max-width:760px){.album{padding:20px 14px 18px 44px}.albumslots{grid-template-columns:repeat(5,minmax(52px,1fr));gap:6px}.featured .minicard{flex-basis:112px;width:112px}}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
@@ -196,20 +213,24 @@ footer{margin-top:26px;color:#8f8875;font-size:13px;line-height:1.6}
 <button class="menubtn hidden" id="menuOpen" aria-haspopup="dialog">☰ Menu</button>
 
 <div id="startScreen">
-<header class="hero">
-<div class="kicker">8 slots. Pick 5. Infinite rounds. Boss every 5.</div>
-<h1>Pick your<br><span class="outline">five.</span> Survive<br>the gauntlet.</h1>
-<p class="sub">FIFA 18-style cards, ratings on show. Every round deals 8 players from around the world and shows you who is coming next. Flip any card, yours or theirs, for playstyle, weak foot and skill moves. Pick 5 and keep surviving. Every 5th round is a boss fight.</p>
+<header class="album">
+<div class="kicker">Global sticker album · 190 nations · Boss every 5</div>
+<h1>Pick your<br><span class="outline">five.</span> Fill<br>the album.</h1>
+<p class="sub">8 cards. Pick 5. One loss ends the run. Players from 190 nations, from World Cup stars to tiny islands. Flip any card for playstyle, weak foot and skill moves. Goalkeepers wear proper keeper kits, never the outfield shirt.</p>
+<div class="albumslots"><div class="slot"><small>01</small>GK</div><div class="slot"><small>02</small>DF</div><div class="slot"><small>03</small>MF</div><div class="slot"><small>04</small>FW</div><div class="slot"><small>05</small>?</div></div>
+<div class="qlabel" style="color:#191713">Featured stickers from around the world</div>
+<div class="featured" id="featuredStickers"></div>
 <div class="modes" id="modes"></div>
 <div class="startrow">
-<input class="namein" id="playerName" maxlength="24" placeholder="Your name for the leaderboard" autocomplete="nickname">
+<input class="namein" id="playerName" maxlength="24" placeholder="This album belongs to..." autocomplete="nickname">
 <button class="playbtn" id="playBtn">Play</button>
 </div>
+<div class="album-note">This album belongs to <span id="albumOwner">you</span></div>
 </header>
 <section class="rules">
-<div class="rule"><b>Synergies are real</b>Brothers, iconic partnerships and same-club links lift a team. Feuds drag it down. Icardi next to Maxi Lopez? Bold. De Bruyne behind Courtois? Awkward.</div>
-<div class="rule"><b>No goalkeeper?</b>Your outfield keeper concedes far more, and with someone stuck back your attack scores less too. Shape matters: GK, DF, MF and FW covered.</div>
-<div class="rule"><b>Infinite, with bosses</b>One loss ends the run. Rounds 5, 10, 15 and on are boss fights against stacked fives. How deep can you go?</div>
+<div class="rule"><b>Synergies are real</b>Brothers, iconic partnerships and same-club links lift a team. Feuds drag it down.</div>
+<div class="rule"><b>No goalkeeper?</b>Your outfield keeper concedes far more, and your attack scores less too. Shape matters.</div>
+<div class="rule"><b>Infinite, with bosses</b>One loss ends the run. Rounds 5, 10, 15 and on are boss fights.</div>
 </section>
 <section class="board" id="boardStart"></section>
 </div>
@@ -919,7 +940,299 @@ Oscar Santis|FW|70|Guatemala|Antigua GFC
 Maung Maung Lwin|MF|69|Myanmar|Lamphun Warriors
 Lwin Moe Aung|MF|68|Myanmar|Rayong
 Chan Vathanaka|FW|69|Cambodia|Boeung Ket
-Sieng Chanthea|FW|68|Cambodia|Boeung Ket`;
+Sieng Chanthea|FW|68|Cambodia|Boeung Ket
+Berat Djimsiti|DF|79|Albania|Atalanta
+Kristjan Asllani|MF|76|Albania|Torino
+Armando Broja|FW|74|Albania|Burnley
+Iker Alvarez|GK|63|Andorra|Cordoba
+Marc Vales|DF|62|Andorra|UE Santa Coloma
+Albert Rosas|FW|60|Andorra|Atletico Paso
+Henrikh Mkhitaryan|MF|81|Armenia|Inter
+Eduard Spertsyan|MF|78|Armenia|Krasnodar
+Tigran Barseghyan|FW|73|Armenia|Slovan Bratislava
+David Alaba|DF|82|Austria|Real Madrid
+Marcel Sabitzer|MF|82|Austria|Borussia Dortmund
+Marko Arnautovic|FW|77|Austria|Red Star Belgrade
+Bahlul Mustafazade|DF|68|Azerbaijan|Qarabag
+Elvin Cafarquliyev|DF|67|Azerbaijan|Qarabag
+Mahir Emreli|FW|68|Azerbaijan|Kaiserslautern
+Max Ebong|MF|68|Belarus|CSKA Sofia
+Valery Gromyko|MF|67|Belarus|Kairat
+German Barkovsky|FW|66|Belarus|Piast Gliwice
+Anton Nedyalkov|DF|70|Bulgaria|Ludogorets
+Ilia Gruev|MF|75|Bulgaria|Leeds United
+Kiril Despodov|FW|76|Bulgaria|PAOK
+Grigoris Kastanos|MF|71|Cyprus|Salernitana
+Charalampos Charalampous|MF|68|Cyprus|Apollon Limassol
+Pieros Sotiriou|FW|69|Cyprus|APOEL
+Karol Mets|DF|70|Estonia|St Pauli
+Mattias Kait|MF|67|Estonia|Thun
+Rauno Sappinen|FW|66|Estonia|Flora Tallinn
+Odmar Faero|DF|63|Faroe Islands|KI Klaksvik
+Arni Frederiksberg|MF|65|Faroe Islands|KI Klaksvik
+Joan Edmundsson|FW|62|Faroe Islands|B36 Torshavn
+Hakon Valdimarsson|GK|74|Iceland|Brentford
+Albert Gudmundsson|FW|80|Iceland|Fiorentina
+Orri Oskarsson|FW|76|Iceland|Real Sociedad
+Daniel Peretz|GK|72|Israel|Hamburg
+Oscar Gloukh|MF|78|Israel|Ajax
+Manor Solomon|FW|77|Israel|Villarreal
+Nuraly Alip|DF|70|Kazakhstan|Zenit St Petersburg
+Bakhtiyar Zaynutdinov|MF|73|Kazakhstan|Dynamo Moscow
+Abat Aimbetov|FW|69|Kazakhstan|Adana Demirspor
+Amir Rrahmani|DF|81|Kosovo|Napoli
+Edon Zhegrova|FW|79|Kosovo|Juventus
+Vedat Muriqi|FW|78|Kosovo|Mallorca
+Antonijs Cernomordijs|DF|66|Latvia|Riga FC
+Janis Ikaunieks|MF|66|Latvia|Riga FC
+Roberts Uldrikis|FW|67|Latvia|Arminia Bielefeld
+Edgaras Utkus|DF|68|Lithuania|Cercle Brugge
+Gvidas Gineitis|MF|73|Lithuania|Torino
+Armandas Kucys|FW|68|Lithuania|Celje
+Leandro Barreiro|MF|77|Luxembourg|Benfica
+Christopher Martins|MF|72|Luxembourg|Spartak Moscow
+Danel Sinani|FW|72|Luxembourg|St Pauli
+Enrico Pepe|DF|64|Malta|Birkirkara
+Teddy Teuma|MF|69|Malta|Reims
+Joseph Mbong|FW|65|Malta|Hamrun Spartans
+Oleg Reabciuk|DF|68|Moldova|Spartak Moscow
+Vadim Rata|MF|66|Moldova|Arges Pitesti
+Ion Nicolaescu|FW|70|Moldova|Maccabi Tel Aviv
+Adam Marusic|DF|76|Montenegro|Lazio
+Stevan Jovetic|FW|73|Montenegro|Omonia
+Nikola Krstovic|FW|78|Montenegro|Atalanta
+Ezgjan Alioski|DF|72|North Macedonia|Lugano
+Elif Elmas|MF|77|North Macedonia|Napoli
+Bojan Miovski|FW|74|North Macedonia|Rangers
+Radu Dragusin|DF|78|Romania|Tottenham
+Razvan Marin|MF|76|Romania|AEK Athens
+Dennis Man|FW|77|Romania|PSV
+Dante Rossi|DF|59|San Marino|Virtus
+Alessandro Golinucci|MF|60|San Marino|Virtus
+Nicola Nanni|FW|60|San Marino|Torres
+Benjamin Buchel|GK|63|Liechtenstein|Vaduz
+Nicolas Hasler|MF|62|Liechtenstein|Vaduz
+Fabio Luque Notaro|FW|61|Liechtenstein|Vaduz
+Louie Annesley|DF|62|Gibraltar|Dundalk
+Liam Walker|MF|62|Gibraltar|Lincoln Red Imps
+Tjay De Barr|FW|63|Gibraltar|Lincoln Red Imps
+Mohamed Marhoon|MF|72|Bahrain|Al-Kuwait
+Ali Madan|MF|70|Bahrain|Al-Riffa
+Abdulla Yusuf Helal|FW|71|Bahrain|Bohemians 1905
+Chencho Gyeltshen|FW|64|Bhutan|Paro FC
+Tshering Dorji|DF|60|Bhutan|Paro FC
+Namgyel Tshering|MF|59|Bhutan|Transport United
+Faiq Bolkiah|MF|66|Brunei|Ratchaburi
+Hakeme Yazid Said|FW|61|Brunei|DPMM FC
+Nur Ikhwan Othman|DF|58|Brunei|DPMM FC
+Chen Ting-yang|DF|64|Chinese Taipei|Taichung Futuro
+Wu Chun-ching|MF|65|Chinese Taipei|Taipower
+Yu Yao-hsing|GK|62|Chinese Taipei|Taichung Futuro
+Matthew Orr|FW|68|Hong Kong|Shenzhen Peng City
+Everton Camargo|FW|70|Hong Kong|Lee Man
+Yapp Hung Fai|GK|68|Hong Kong|Eastern
+Musa Al-Taamari|FW|78|Jordan|Rennes
+Yazan Al-Naimat|FW|74|Jordan|Al-Arabi
+Ali Olwan|FW|73|Jordan|Al-Karma
+Mohammad Daham|FW|70|Kuwait|Al-Kuwait
+Ahmad Al-Dhefiri|MF|68|Kuwait|Al-Arabi
+Bader Al-Mutawa|FW|66|Kuwait|Al-Qadsia
+Joel Kojo|FW|71|Kyrgyzstan|Neftchi Fergana
+Valery Kichin|DF|69|Kyrgyzstan|Bars Issyk-Kul
+Kimi Merk|MF|68|Kyrgyzstan|Pakhtakor Tashkent
+Bounphachan Bounkong|FW|65|Laos|Young Elephants
+Soukaphone Vongchiengkham|MF|64|Laos|Young Elephants
+Chanthaphone Waenvongsoth|DF|60|Laos|Ezra FC
+Hassan Maatouk|FW|72|Lebanon|Nejmeh
+Mohamad Haidar|MF|68|Lebanon|Nejmeh
+Daniel Lajud|FW|67|Lebanon|Atlante
+Ali Ashfaq|FW|68|Maldives|Super United
+Hamza Mohamed|MF|64|Maldives|Maziya
+Mohamed Irufaan|DF|61|Maldives|Maziya
+Norjmoogiin Tsedenbal|MF|63|Mongolia|Ulaanbaatar FC
+Ganbayar Ganbold|FW|62|Mongolia|Ulaanbaatar FC
+Enkhbileg Purevdorj|GK|60|Mongolia|Khovd FC
+Kiran Chemjong|GK|66|Nepal|Paro FC
+Anjan Bista|FW|65|Nepal|Church Boys United
+Rohit Chand|DF|64|Nepal|Persik Kediri
+Han Kwang-song|FW|70|North Korea|April 25
+Choe Ju-song|MF|68|North Korea|April 25
+Pak Kwang-ryong|FW|67|North Korea|April 25
+Issam Al-Sabhi|FW|72|Oman|Al-Nahda
+Salah Al-Yahyaei|MF|73|Oman|Al-Seeb
+Ibrahim Al-Mukhaini|GK|70|Oman|Al-Nahda
+Oday Dabbagh|FW|74|Palestine|Zamalek
+Wessam Abou Ali|FW|76|Palestine|Columbus Crew
+Tamer Seyam|MF|71|Palestine|Al-Rayyan
+Ikhsan Fandi|FW|69|Singapore|BG Pathum United
+Safuwan Baharudin|DF|68|Singapore|Selangor
+Song Ui-yong|MF|70|Singapore|Persebaya Surabaya
+Dillon De Silva|MF|64|Sri Lanka|Wealdstone
+Sam Durrant|FW|62|Sri Lanka|Dundalk
+Asikur Rahuman|DF|60|Sri Lanka|Colombo FC
+Omar Khribin|FW|76|Syria|Al-Wahda
+Pablo Sabbag|FW|73|Syria|Suwon FC
+Aiham Ousou|DF|71|Syria|Charleroi
+Parvizdzhon Umarbayev|MF|71|Tajikistan|CSKA Sofia
+Amadoni Kamolov|MF|69|Tajikistan|Gol Gohar
+Rustam Yatimov|GK|70|Tajikistan|Rostov
+Gali Freitas|FW|66|Timor-Leste|Persebaya Surabaya
+Jhon Frith|DF|62|Timor-Leste|ISI Dangkor Senchey
+Mouzinho Barreto|FW|61|Timor-Leste|Angkor Tiger
+Arslanmyrat Amanov|MF|66|Turkmenistan|Arkadag
+Altymyrat Annadurdyyev|FW|67|Turkmenistan|Arkadag
+Didar Durdyyev|FW|65|Turkmenistan|Arkadag
+Fabio Lima|FW|78|UAE|Al Wasl
+Caio Canedo|FW|75|UAE|Al Wasl
+Yahya Al-Ghassani|MF|74|UAE|Shabab Al Ahli
+Abdulwasea Al-Matari|MF|68|Yemen|Al-Nahda
+Ahmed Al-Sarori|MF|66|Yemen|Al-Shorta
+Omar Al-Dahi|MF|65|Yemen|Al-Nahda
+Zohib Islam Amiri|DF|65|Afghanistan|Mumbai City
+Faysal Shayesteh|MF|66|Afghanistan|Persikabo 1973
+Omid Popalzay|MF|67|Afghanistan|Bodrumspor
+Jason Cunliffe|MF|63|Guam|Rovers FC
+Alexander Lee|MF|62|Guam|Guam Shipyard
+Shane Malcolm|FW|64|Guam|Colorado Springs Switchbacks
+Leong Ka Hang|MF|62|Macau|Chao Pak Kei
+Chan Man|FW|60|Macau|Chao Pak Kei
+Filipe Duarte|DF|61|Macau|Benfica Macau
+Steve Mounie|FW|76|Benin|Augsburg
+Olivier Verdon|DF|74|Benin|Ludogorets Razgrad
+Junior Olaitan|MF|71|Benin|Troyes
+Tumisang Orebonye|FW|68|Botswana|Wydad Casablanca
+Kabelo Seakanyeng|FW|67|Botswana|Maghreb Fes
+Thatayaone Ditlhokwe|DF|68|Botswana|Al-Ittihad Tripoli
+Logan Costa|DF|78|Cape Verde|Villarreal
+Ryan Mendes|FW|74|Cape Verde|Kocaelispor
+Jovane Cabral|FW|73|Cape Verde|Estrela Amadora
+Geoffrey Kondogbia|MF|78|Central African Republic|Marseille
+Louis Mafouta|FW|72|Central African Republic|Guingamp
+Hugo Gambor|DF|70|Central African Republic|Gent
+Marius Mouandilmadji|FW|74|Chad|Samsunspor
+Mahamat Thiam|DF|66|Chad|Yverdon Sport
+Djawal Kaiba|MF|65|Chad|FC Wil
+Myziane Maolida|FW|76|Comoros|Al-Kholood
+Faiz Selemani|FW|74|Comoros|Qatar SC
+Youssouf M'Changama|MF|71|Comoros|Al-Batin
+Antoine Makoumbou|MF|74|Congo|Cagliari
+Silvere Ganvoula|FW|72|Congo|Al-Fayha
+Dylan Bahamboula|MF|70|Congo|Livingston
+Gabriel Dadzie|FW|62|Djibouti|Al-Tersana
+Warsama Hassan|MF|61|Djibouti|Akademija Pandev
+Mouad Hassan|FW|60|Djibouti|Kozakken Boys
+Emilio Nsue|FW|72|Equatorial Guinea|Intercity
+Iban Salvador|FW|71|Equatorial Guinea|Wisla Plock
+Carlos Akapo|DF|70|Equatorial Guinea|San Jose Earthquakes
+Ali Sulieman|FW|68|Eritrea|Al-Masry
+Tesfaldet Tekie|MF|69|Eritrea|Hammarby
+Nahom Netabay|MF|65|Eritrea|Degerfors
+Justice Figuareido|FW|66|Eswatini|Chippa United
+Philani Mkhontfo|MF|62|Eswatini|Manzini Sea Birds
+Sabelo Ndzinisa|FW|63|Eswatini|Green Mamba
+Yankuba Minteh|FW|80|Gambia|Brighton
+Musa Barrow|FW|77|Gambia|Al-Taawoun
+Ebrima Darboe|MF|71|Gambia|Frosinone
+Beto|FW|78|Guinea-Bissau|Everton
+Mama Balde|FW|74|Guinea-Bissau|Brest
+Alfa Semedo|MF|71|Guinea-Bissau|Neftchi Baku
+Sekhoane Moerane|GK|66|Lesotho|Orbit College
+Thabo Makhele|DF|65|Lesotho|Siwelele
+Lehlohonolo Fothoane|MF|64|Lesotho|Township Rollers
+Moatasem Al-Musrati|MF|76|Libya|Besiktas
+Hamdou Elhouni|MF|73|Libya|Wydad Casablanca
+Ahmed Ekrawa|FW|68|Libya|Al-Ahli Tripoli
+Rayan Raveloson|MF|74|Madagascar|Auxerre
+Loic Lapoussin|MF|72|Madagascar|Union Saint-Gilloise
+Carolus Andriamatsinoro|FW|68|Madagascar|Al-Adalah
+Gabadinho Mhango|FW|68|Malawi|Marumo Gallants
+Richard Mbulu|FW|65|Malawi|Baroka
+Lloyd Aaron|MF|64|Malawi|Mafra
+Aboubakar Kamara|FW|73|Mauritania|Al-Jazira
+Abdallahi Mahmoud|MF|70|Mauritania|Bellinzona
+Hemeya Tanjy|FW|68|Mauritania|Al-Ittihad Tripoli
+Lindsay Rose|DF|70|Mauritius|Aris Thessaloniki
+Dylan Collard|DF|66|Mauritius|Lusitania Lourosa
+Gabriel Caliste|MF|63|Mauritius|West Ham United U21
+Peter Shalulile|FW|74|Namibia|Mamelodi Sundowns
+Deon Hotto|MF|72|Namibia|Orlando Pirates
+Ryan Nyambe|DF|70|Namibia|Derby County
+Daniel Sosah|FW|70|Niger|Kryvbas Kryvyi Rih
+Youssouf Oumarou|MF|68|Niger|Rodez
+Ousseini Badamassi|MF|67|Niger|TP Mazembe
+Hakim Sahabo|MF|69|Rwanda|Beerschot
+Jojea Kwizera|MF|67|Rwanda|Rhode Island FC
+Innocent Nshuti|FW|65|Rwanda|Sabail
+Ronaldo Lumungo|FW|67|Sao Tome and Principe|Pacos Ferreira
+Luis Leal|FW|65|Sao Tome and Principe|Tacna Heroica
+Pedro Mateus|GK|64|Sao Tome and Principe|Feirense
+Augustus Kargbo|FW|72|Sierra Leone|Blackburn Rovers
+Mustapha Bundu|FW|72|Sierra Leone|Hannover 96
+Juma Bah|DF|71|Sierra Leone|Nice
+Mohamed Omar|MF|66|Somalia|Indy Eleven
+Abdi Sharif|MF|63|Somalia|Connah's Quay Nomads
+Zakaria Hassan|FW|62|Somalia|Dove Athletic
+Tito Okello|FW|66|South Sudan|Al-Sadaqa
+Majak Mawith|GK|62|South Sudan|Jamus
+Yuel Kuach|FW|63|South Sudan|Al-Morooj
+Mohamed Abdelrahman|FW|71|Sudan|Al-Hilal Omdurman
+Bakhit Khamis|DF|67|Sudan|Al-Ahli Tripoli
+Abo Eisa|FW|68|Sudan|Chonburi
+Thierry Gale|FW|70|Barbados|Bolton Wanderers
+Hallam Hope|FW|65|Barbados|Morecambe
+Ricardio Morris|DF|60|Barbados|Weymouth Wales
+Luis Paradela|FW|70|Cuba|Deportivo Saprissa
+Raiko Arozarena|GK|68|Cuba|Las Vegas Lights
+Karel Espino|MF|66|Cuba|Comunicaciones
+Armando Obispo|DF|78|Curacao|PSV Eindhoven
+Tahith Chong|MF|76|Curacao|Sheffield United
+Eloy Room|GK|74|Curacao|Cercle Brugge
+Junior Firpo|DF|78|Dominican Republic|Real Betis
+Pablo Rosario|MF|77|Dominican Republic|FC Porto
+Mariano Diaz|FW|76|Dominican Republic|Deportivo Alaves
+Nathan Ordaz|FW|71|El Salvador|Los Angeles FC
+Mario Gonzalez|GK|70|El Salvador|AD San Carlos
+Brayan Gil|FW|69|El Salvador|Baltika Kaliningrad
+Jean-Ricner Bellegarde|MF|79|Haiti|Wolverhampton Wanderers
+Frantzdy Pierrot|FW|76|Haiti|AEK Athens
+Danley Jean Jacques|MF|74|Haiti|Philadelphia Union
+Luis Palma|FW|76|Honduras|Lech Poznan
+Kervin Arriaga|MF|75|Honduras|Levante UD
+Andy Najar|DF|73|Honduras|Nashville SC
+Michael Murillo|DF|79|Panama|Besiktas
+Adalberto Carrasquilla|MF|78|Panama|Pumas UNAM
+Ismael Diaz|FW|76|Panama|Club Leon
+Harry Panayiotou|FW|64|Saint Kitts and Nevis|Aldershot Town
+Jordan Bowery|DF|63|Saint Kitts and Nevis|Mansfield Town
+Julani Archibald|GK|62|Saint Kitts and Nevis|Valletta FC
+Joel Piroe|FW|80|Suriname|Leeds United
+Sheraldo Becker|FW|77|Suriname|CA Osasuna
+Gyrano Kerk|FW|76|Suriname|Royal Antwerp
+Roy Krishna|FW|72|Fiji|Odisha FC
+Setareki Hughes|MF|63|Fiji|Rewa FC
+Scott Wara|DF|62|Fiji|Stalybridge Celtic
+Jaushua Sotirio|FW|68|New Caledonia|Sydney FC
+Lues Waya|FW|64|New Caledonia|AS Magenta
+Georges Gope-Fenepej|FW|63|New Caledonia|AS Magenta
+Tommy Semmy|FW|66|Papua New Guinea|Melbourne Knights
+Alwin Komolong|DF|62|Papua New Guinea|Lae City
+Raymond Gunemba|FW|61|Papua New Guinea|Lae City
+Michael Tumua Leo|FW|60|Samoa|Lupe o le Soaga
+Dilo Tumua|MF|56|Samoa|Vaipuna SC
+Va'a Taualai|DF|55|Samoa|Lupe o le Soaga
+Raphael Lea'i|FW|67|Solomon Islands|Wollongong Wolves
+Micah Lea'alafa|FW|64|Solomon Islands|Port Moresby Vipers
+Atkin Kaua|MF|61|Solomon Islands|Malaita Kingz
+Teaonui Tehau|FW|66|Tahiti|AS Venus
+Alvin Tehau|MF|63|Tahiti|AS Dragon
+Tauhiti Keck|FW|62|Tahiti|AS Pirae
+Hemaloto Polovili|MF|55|Tonga|Veitongo FC
+David Fifita|DF|54|Tonga|Veitongo FC
+Fineasi Palei|GK|53|Tonga|Veitongo FC
+Brian Kaltak|DF|70|Vanuatu|Perth Glory
+Bong Kalo|MF|62|Vanuatu|ABM Galaxy
+John Wohale|FW|60|Vanuatu|Ifira Black Bird
+`;
 const LEGENDS=`Lev Yashin|GK|96|Soviet Union|Dynamo Moscow
 Gordon Banks|GK|94|England|Leicester
 Dino Zoff|GK|94|Italy|Juventus
@@ -1642,6 +1955,7 @@ function attrs(p){
 }
 
 const FLAGS={"Algeria":"🇩🇿","Argentina":"🇦🇷","Australia":"🇦🇺","Belgium":"🇧🇪","Bolivia":"🇧🇴","Bosnia":"🇧🇦","Brazil":"🇧🇷","Burkina Faso":"🇧🇫","Cameroon":"🇨🇲","Canada":"🇨🇦","Chile":"🇨🇱","China":"🇨🇳","Colombia":"🇨🇴","Costa Rica":"🇨🇷","Croatia":"🇭🇷","Czechia":"🇨🇿","DR Congo":"🇨🇩","Denmark":"🇩🇰","Ecuador":"🇪🇨","Egypt":"🇪🇬","England":"🏴󠁧󠁢󠁥󠁮󠁧󠁿","Finland":"🇫🇮","France":"🇫🇷","Gabon":"🇬🇦","Georgia":"🇬🇪","Germany":"🇩🇪","Ghana":"🇬🇭","Greece":"🇬🇷","Guinea":"🇬🇳","Hungary":"🇭🇺","Iran":"🇮🇷","Iraq":"🇮🇶","Ireland":"🇮🇪","Italy":"🇮🇹","Ivory Coast":"🇨🇮","Jamaica":"🇯🇲","Japan":"🇯🇵","Kenya":"🇰🇪","Liberia":"🇱🇷","Mali":"🇲🇱","Mexico":"🇲🇽","Morocco":"🇲🇦","Netherlands":"🇳🇱","New Zealand":"🇳🇿","Nigeria":"🇳🇬","Northern Ireland":"🇬🇧","Norway":"🇳🇴","Paraguay":"🇵🇾","Peru":"🇵🇪","Poland":"🇵🇱","Portugal":"🇵🇹","Qatar":"🇶🇦","Russia":"🇷🇺","Saudi Arabia":"🇸🇦","Scotland":"🏴󠁧󠁢󠁳󠁣󠁴󠁿","Senegal":"🇸🇳","Serbia":"🇷🇸","Slovakia":"🇸🇰","Slovenia":"🇸🇮","South Africa":"🇿🇦","South Korea":"🇰🇷","Soviet Union":"☭","Spain":"🇪🇸","Sweden":"🇸🇪","Switzerland":"🇨🇭","Togo":"🇹🇬","Trinidad and Tobago":"🇹🇹","Tunisia":"🇹🇳","Turkey":"🇹🇷","USA":"🇺🇸","Ukraine":"🇺🇦","Uruguay":"🇺🇾","Venezuela":"🇻🇪","Wales":"🏴󠁧󠁢󠁷󠁬󠁳󠁿","Zambia":"🇿🇲","Zimbabwe":"🇿🇼","Vietnam":"🇻🇳","India":"🇮🇳","Indonesia":"🇮🇩","Philippines":"🇵🇭","Thailand":"🇹🇭","Malaysia":"🇲🇾","Pakistan":"🇵🇰","Bangladesh":"🇧🇩","Ethiopia":"🇪🇹","Tanzania":"🇹🇿","Uganda":"🇺🇬","Uzbekistan":"🇺🇿","Angola":"🇦🇴","Mozambique":"🇲🇿","Guatemala":"🇬🇹","Myanmar":"🇲🇲","Cambodia":"🇰🇭"};
+Object.assign(FLAGS,{"Albania": "🇦🇱", "Andorra": "🇦🇩", "Armenia": "🇦🇲", "Austria": "🇦🇹", "Azerbaijan": "🇦🇿", "Belarus": "🇧🇾", "Bulgaria": "🇧🇬", "Cyprus": "🇨🇾", "Estonia": "🇪🇪", "Faroe Islands": "🇫🇴", "Iceland": "🇮🇸", "Israel": "🇮🇱", "Kazakhstan": "🇰🇿", "Kosovo": "🇽🇰", "Latvia": "🇱🇻", "Lithuania": "🇱🇹", "Luxembourg": "🇱🇺", "Malta": "🇲🇹", "Moldova": "🇲🇩", "Montenegro": "🇲🇪", "North Macedonia": "🇲🇰", "Romania": "🇷🇴", "San Marino": "🇸🇲", "Liechtenstein": "🇱🇮", "Gibraltar": "🇬🇮", "Bahrain": "🇧🇭", "Bhutan": "🇧🇹", "Brunei": "🇧🇳", "Chinese Taipei": "🇹🇼", "Hong Kong": "🇭🇰", "Jordan": "🇯🇴", "Kuwait": "🇰🇼", "Kyrgyzstan": "🇰🇬", "Laos": "🇱🇦", "Lebanon": "🇱🇧", "Maldives": "🇲🇻", "Mongolia": "🇲🇳", "Nepal": "🇳🇵", "North Korea": "🇰🇵", "Oman": "🇴🇲", "Palestine": "🇵🇸", "Singapore": "🇸🇬", "Sri Lanka": "🇱🇰", "Syria": "🇸🇾", "Tajikistan": "🇹🇯", "Timor-Leste": "🇹🇱", "Turkmenistan": "🇹🇲", "UAE": "🇦🇪", "Yemen": "🇾🇪", "Afghanistan": "🇦🇫", "Guam": "🇬🇺", "Macau": "🇲🇴", "Benin": "🇧🇯", "Botswana": "🇧🇼", "Cape Verde": "🇨🇻", "Central African Republic": "🇨🇫", "Chad": "🇹🇩", "Comoros": "🇰🇲", "Congo": "🇨🇬", "Djibouti": "🇩🇯", "Equatorial Guinea": "🇬🇶", "Eritrea": "🇪🇷", "Eswatini": "🇸🇿", "Gambia": "🇬🇲", "Guinea-Bissau": "🇬🇼", "Lesotho": "🇱🇸", "Libya": "🇱🇾", "Madagascar": "🇲🇬", "Malawi": "🇲🇼", "Mauritania": "🇲🇷", "Mauritius": "🇲🇺", "Namibia": "🇳🇦", "Niger": "🇳🇪", "Rwanda": "🇷🇼", "Sao Tome and Principe": "🇸🇹", "Sierra Leone": "🇸🇱", "Somalia": "🇸🇴", "South Sudan": "🇸🇸", "Sudan": "🇸🇩", "Barbados": "🇧🇧", "Cuba": "🇨🇺", "Curacao": "🇨🇼", "Dominican Republic": "🇩🇴", "El Salvador": "🇸🇻", "Haiti": "🇭🇹", "Honduras": "🇭🇳", "Panama": "🇵🇦", "Saint Kitts and Nevis": "🇰🇳", "Suriname": "🇸🇷", "Fiji": "🇫🇯", "New Caledonia": "🇳🇨", "Papua New Guinea": "🇵🇬", "Samoa": "🇼🇸", "Solomon Islands": "🇸🇧", "Tahiti": "🇵🇫", "Tonga": "🇹🇴", "Vanuatu": "🇻🇺"});
 /* Recreated club crests: original simplified SVG drawings using each club's
    colours, shield shape, pattern, motif and abbreviation. No logo artwork,
    image files or traced paths are used. */
@@ -1653,6 +1967,7 @@ const CRESTS_SMALL={
 "1860 Munich":["#5b9bd5","#f7f3e8","round","1860","1860"],"AEL Limassol":["#004b9b","#ffcc00","round","monogram","AEL"],"AZ Alkmaar":["#e2001a","#f7f3e8","shield","monogram","AZ"],"Aberdeen":["#d21034","#f7f3e8","shield","goalpost","AFC"],"Auxerre":["#f7f3e8","#0055a4","shield","cross","AJA"],"Birmingham":["#0047bb","#f7f3e8","round","globe","BCFC"],"Blackpool":["#f68712","#f7f3e8","shield","tower","BFC"],"Boavista":["#111111","#f7f3e8","shield","checker","BFC"],"Bologna":["#a6192e","#002d62","shield","cross","BOL"],"Bolton":["#f7f3e8","#263c7e","round","monogram","BWFC"],"Casa Pia":["#111111","#e30613","shield","cross","CPAC"],"Catania":["#d21034","#6cabdd","shield","elephant","CAT"],"Charlton":["#d21034","#f7f3e8","round","sword","CAFC"],"Cologne":["#f7f3e8","#ed1c24","shield","cathedral","1FC"],"Como":["#0057a8","#f7f3e8","shield","wave","COMO"],"Deportivo":["#0057a8","#f7f3e8","shield","crown","RCD"],"Dynamo Moscow":["#f7f3e8","#0066cc","diamond","monogram","D"],"Espanyol":["#007fc8","#f7f3e8","shield","crown","RCDE"],"Freiburg":["#e30613","#f7f3e8","shield","griffin","SCF"],"Genoa":["#c8102e","#002d62","shield","griffin","CFC"],"Girona":["#cd2534","#f7f3e8","shield","crown","GFC"],"Hannover":["#009444","#111111","shield","96","H96"],"Hibernian":["#007749","#f7f3e8","shield","harp","HFC"],"Ipswich":["#0057b8","#f7f3e8","shield","horse","ITFC"],"Kaiserslautern":["#e30613","#f7f3e8","round","monogram","FCK"],"Kilmarnock":["#0057a8","#f7f3e8","shield","hand","KFC"],"Krasnodar":["#00703c","#111111","shield","bull","KRA"],"Lechia Gdansk":["#009444","#f7f3e8","shield","cross","LGD"],"Levante":["#0057a8","#a6192e","shield","bat","LUD"],"Lille":["#e01e13","#001c58","shield","dog","LOSC"],"Mallorca":["#e30613","#111111","shield","castle","RCDM"],"Malmo":["#6cabdd","#f7f3e8","shield","star","MFF"],"Mansfield":["#faac28","#004b9b","shield","stag","MFC"],"Millwall":["#001d5a","#f7f3e8","round","lion","MFC"],"Monchengladbach":["#f7f3e8","#009444","diamond","monogram","BMG"],"Motherwell":["#f5a800","#6f1226","shield","tree","MFC"],"Nantes":["#f7d117","#007749","shield","ship","FCN"],"Norwich":["#fff200","#00a650","shield","canary","NCFC"],"Osasuna":["#d21034","#0a1e46","shield","crown","CAO"],"Oxford":["#f7d117","#001c58","round","ox","OUFC"],"PAOK":["#111111","#f7f3e8","shield","eagle","PAOK"],"Padova":["#f7f3e8","#d21034","shield","cross","PAD"],"Perugia":["#d21034","#f7f3e8","shield","griffin","PER"],"Peterborough":["#0057a8","#f7f3e8","shield","lion","PUFC"],"Port Vale":["#111111","#c9a227","shield","knot","PVFC"],"Portsmouth":["#001489","#f7f3e8","shield","star","PFC"],"Preston":["#f7f3e8","#001c58","shield","lamb","PNE"],"Real Betis":["#00954c","#f7f3e8","shield","crown","BET"],"Reims":["#e30613","#f7f3e8","shield","crown","SDR"],"Rizespor":["#009444","#0057a8","shield","leaf","RIZ"],"Saint-Etienne":["#009444","#f7f3e8","shield","star","ASSE"],"Salernitana":["#6f1226","#f7f3e8","shield","seahorse","SAL"],"Sampdoria":["#0057a8","#f7f3e8","shield","sailor","SAMP"],"Sheffield United":["#ee2737","#111111","shield","swords","SUFC"],"Silkeborg":["#d21034","#6cabdd","round","castle","SIF"],"Spartak Moscow":["#e30613","#f7f3e8","diamond","ball","SPM"],"St Pauli":["#6b4423","#f7f3e8","round","skull","FCSP"],"Stoke":["#e03a3e","#f7f3e8","shield","knot","SCFC"],"Strasbourg":["#0057a8","#f7f3e8","shield","stork","RCSA"],"TSC Backa Topola":["#0057a8","#f7f3e8","shield","lion","TSC"],"Tours":["#6cabdd","#001c58","shield","salamander","TFC"],"Trabzonspor":["#6f1226","#6cabdd","shield","ball","TS"],"Tranmere":["#f7f3e8","#0057a8","shield","ship","TRFC"],"Twente":["#d21034","#f7f3e8","shield","horse","FCT"],"Udinese":["#111111","#f7f3e8","shield","eagle","UDI"],"Union SG":["#f7d117","#004b9b","round","crown","RUSG"],"Valladolid":["#6a2a91","#f7f3e8","shield","crown","RVCF"],"Viking":["#7a1220","#c9a227","flag","tree","VFK"],"Vitoria Setubal":["#007749","#f7f3e8","shield","stripes","VFC"],"Watford":["#fbee23","#111111","shield","stag","WFC"],"Werder Bremen":["#1d9053","#f7f3e8","diamond","monogram","SVW"],"West Brom":["#122f67","#f7f3e8","shield","bird","WBA"]
 };
 for(const [k,v] of Object.entries(CRESTS_SMALL))CRESTS[k]=[v[0],v[1],v[1],v[2],"plain",v[3],v[4]];
+for(const [k,v] of Object.entries({"ABM Galaxy": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "AG"], "AD San Carlos": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "ASC"], "AEK Athens": ["#e83a8a", "#111111", "#111111", "shield-round", "stripes", "tower", "AA"], "APOEL": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "APO"], "AS Dragon": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "DRA"], "AS Magenta": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "halves", "lion", "MAG"], "AS Pirae": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "PIR"], "AS Venus": ["#111111", "#f4c542", "#f4c542", "hexagon", "stripes", "crown", "VEN"], "Adana Demirspor": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "AD"], "Ajax": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "AJA"], "Akademija Pandev": ["#007a3d", "#ffffff", "#ffffff", "oval", "band", "shield", "AP"], "Al Wasl": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "hoops", "lion", "AW"], "Al-Adalah": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "AL-"], "Al-Ahli Tripoli": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "AT"], "Al-Arabi": ["#003399", "#ffcc00", "#ffcc00", "round", "halves", "star", "AL-"], "Al-Batin": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "AL-"], "Al-Fayha": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "AL-"], "Al-Hilal Omdurman": ["#003399", "#ffcc00", "#ffcc00", "round", "band", "star", "AO"], "Al-Ittihad Tripoli": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "AT"], "Al-Jazira": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "AL-"], "Al-Karma": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "AL-"], "Al-Kholood": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "stripes", "mountain", "AL-"], "Al-Kuwait": ["#c8102e", "#ffffff", "#ffffff", "shield", "band", "ball", "AL-"], "Al-Masry": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "AL-"], "Al-Morooj": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "AL-"], "Al-Nahda": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "halves", "lion", "AL-"], "Al-Qadsia": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "AL-"], "Al-Rayyan": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "AL-"], "Al-Riffa": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "AL-"], "Al-Sadaqa": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "AL-"], "Al-Seeb": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "stripes", "mountain", "AL-"], "Al-Shorta": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "AL-"], "Al-Taawoun": ["#003399", "#ffcc00", "#ffcc00", "round", "halves", "star", "AL-"], "Al-Tersana": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "AL-"], "Al-Wahda": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "AL-"], "Aldershot Town": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "AT"], "Angkor Tiger": ["#e83a8a", "#111111", "#111111", "shield-round", "hoops", "tower", "AT"], "Apollon Limassol": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "AL"], "April 25": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "A2"], "Arges Pitesti": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "AP"], "Aris Thessaloniki": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "AT"], "Arkadag": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "ARK"], "Arminia Bielefeld": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "AB"], "Atalanta": ["#007a3d", "#ffffff", "#ffffff", "oval", "halves", "shield", "ATA"], "Atlante": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "ATL"], "Atletico Paso": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "AP"], "Augsburg": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "hoops", "mountain", "AUG"], "Auxerre": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "AUX"], "B36 Torshavn": ["#c8102e", "#ffffff", "#ffffff", "shield", "stripes", "ball", "BT"], "BG Pathum United": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "BPU"], "Baltika Kaliningrad": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "BK"], "Baroka": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "hoops", "sun", "BAR"], "Bars Issyk-Kul": ["#c8102e", "#ffffff", "#ffffff", "shield", "band", "ball", "BI"], "Beerschot": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "hoops", "sun", "BEE"], "Bellinzona": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "BEL"], "Benfica": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "BEN"], "Benfica Macau": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "BM"], "Besiktas": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "BES"], "Birkirkara": ["#c8102e", "#ffffff", "#ffffff", "shield", "hoops", "ball", "BIR"], "Blackburn Rovers": ["#003399", "#ffcc00", "#ffcc00", "round", "band", "star", "BR"], "Bodrumspor": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "BOD"], "Bohemians 1905": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "B1"], "Bolton Wanderers": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "BW"], "Borussia Dortmund": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "BD"], "Brentford": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "BRE"], "Brest": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "BRE"], "Brighton": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "BRI"], "Burnley": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "BUR"], "CA Osasuna": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "CO"], "CSKA Sofia": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "CS"], "Cagliari": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "CAG"], "Celje": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "stripes", "mountain", "CEL"], "Cercle Brugge": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "halves", "mountain", "CB"], "Chao Pak Kei": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "CPK"], "Charleroi": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "CHA"], "Chippa United": ["#111111", "#f4c542", "#f4c542", "hexagon", "band", "crown", "CU"], "Chonburi": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "CHO"], "Church Boys United": ["#111111", "#f4c542", "#f4c542", "hexagon", "band", "crown", "CBU"], "Club Leon": ["#c8102e", "#ffffff", "#ffffff", "shield", "hoops", "ball", "CL"], "Colombo FC": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "hoops", "mountain", "COL"], "Colorado Springs Switchbacks": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "CSS"], "Columbus Crew": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "band", "lion", "CC"], "Comunicaciones": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "band", "lion", "COM"], "Connah's Quay Nomads": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "CQN"], "Cordoba": ["#003399", "#ffcc00", "#ffcc00", "round", "stripes", "star", "COR"], "DPMM FC": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "halves", "lion", "DPM"], "Degerfors": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "DEG"], "Deportivo Alaves": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "DA"], "Deportivo Saprissa": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "DS"], "Derby County": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "DC"], "Dove Athletic": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "DA"], "Dundalk": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "DUN"], "Dynamo Moscow": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "DM"], "Eastern": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "EAS"], "Estrela Amadora": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "EA"], "Everton": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "EVE"], "Ezra FC": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "band", "lion", "EZR"], "FC Porto": ["#00a6a6", "#ffffff", "#ffffff", "round", "halves", "wave", "POR"], "FC Wil": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "WIL"], "Feirense": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "FEI"], "Fiorentina": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "FIO"], "Flora Tallinn": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "FT"], "Frosinone": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "FRO"], "Gent": ["#111111", "#f4c542", "#f4c542", "hexagon", "band", "crown", "GEN"], "Gol Gohar": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "stripes", "sun", "GG"], "Green Mamba": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "stripes", "mountain", "GM"], "Guam Shipyard": ["#111111", "#f4c542", "#f4c542", "hexagon", "stripes", "crown", "GS"], "Guingamp": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "GUI"], "Hamburg": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "HAM"], "Hammarby": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "hoops", "lion", "HAM"], "Hamrun Spartans": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "HS"], "Hannover 96": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "H9"], "ISI Dangkor Senchey": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "IDS"], "Ifira Black Bird": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "IBB"], "Indy Eleven": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "IE"], "Inter": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "INT"], "Intercity": ["#007a3d", "#ffffff", "#ffffff", "oval", "stripes", "shield", "INT"], "Jamus": ["#e83a8a", "#111111", "#111111", "shield-round", "hoops", "tower", "JAM"], "Juventus": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "JUV"], "KI Klaksvik": ["#003399", "#ffcc00", "#ffcc00", "round", "halves", "star", "KK"], "Kairat": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "KAI"], "Kaiserslautern": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "KAI"], "Khovd FC": ["#007a3d", "#ffffff", "#ffffff", "oval", "stripes", "shield", "KHO"], "Kocaelispor": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "KOC"], "Kozakken Boys": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "hoops", "sun", "KB"], "Krasnodar": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "KRA"], "Kryvbas Kryvyi Rih": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "KKR"], "Lae City": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "LC"], "Las Vegas Lights": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "LVL"], "Lazio": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "LAZ"], "Lech Poznan": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "LP"], "Lee Man": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "LM"], "Leeds United": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "LU"], "Levante UD": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "LU"], "Lincoln Red Imps": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "LRI"], "Livingston": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "LIV"], "Los Angeles FC": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "LA"], "Ludogorets": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "LUD"], "Ludogorets Razgrad": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "LR"], "Lugano": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "LUG"], "Lupe o le Soaga": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "LOLS"], "Lusitania Lourosa": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "LL"], "Maccabi Tel Aviv": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "MTA"], "Mafra": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "stripes", "sun", "MAF"], "Maghreb Fes": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "MF"], "Malaita Kingz": ["#c8102e", "#ffffff", "#ffffff", "shield", "hoops", "ball", "MK"], "Mallorca": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "MAL"], "Mamelodi Sundowns": ["#ff6b00", "#111111", "#111111", "shield", "halves", "eagle", "MS"], "Mansfield Town": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "MT"], "Manzini Sea Birds": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "MSB"], "Marseille": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "MAR"], "Marumo Gallants": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "MG"], "Maziya": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "MAZ"], "Melbourne Knights": ["#003399", "#ffcc00", "#ffcc00", "round", "band", "star", "MK"], "Morecambe": ["#111111", "#f4c542", "#f4c542", "hexagon", "stripes", "crown", "MOR"], "Mumbai City": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "MC"], "Napoli": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "NAP"], "Nashville SC": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "NAS"], "Neftchi Baku": ["#007a3d", "#ffffff", "#ffffff", "oval", "stripes", "shield", "NB"], "Neftchi Fergana": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "NF"], "Nejmeh": ["#003399", "#ffcc00", "#ffcc00", "round", "band", "star", "NEJ"], "Nice": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "NIC"], "Odisha FC": ["#c8102e", "#ffffff", "#ffffff", "shield", "stripes", "ball", "ODI"], "Omonia": ["#00a6a6", "#ffffff", "#ffffff", "round", "plain", "wave", "OMO"], "Orbit College": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "halves", "lion", "OC"], "Orlando Pirates": ["#00a6a6", "#ffffff", "#ffffff", "round", "halves", "wave", "OP"], "PAOK": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "PAO"], "PSV": ["#c8102e", "#ffffff", "#ffffff", "shield", "band", "ball", "PSV"], "PSV Eindhoven": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "PE"], "Pacos Ferreira": ["#00a6a6", "#ffffff", "#ffffff", "round", "hoops", "wave", "PF"], "Pakhtakor Tashkent": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "PT"], "Paro FC": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "PAR"], "Persebaya Surabaya": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "PS"], "Persik Kediri": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "PK"], "Persikabo 1973": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "P1"], "Perth Glory": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "PG"], "Philadelphia Union": ["#111111", "#f4c542", "#f4c542", "hexagon", "band", "crown", "PU"], "Piast Gliwice": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "PG"], "Port Moresby Vipers": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "band", "lion", "PMV"], "Pumas UNAM": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "PU"], "Qarabag": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "QAR"], "Qatar SC": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "band", "sun", "QAT"], "Rangers": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "RAN"], "Ratchaburi": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "RAT"], "Real Betis": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "RB"], "Real Madrid": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "RM"], "Real Sociedad": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "RS"], "Red Star Belgrade": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "RSB"], "Reims": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "REI"], "Rennes": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "REN"], "Rewa FC": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "REW"], "Rhode Island FC": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "RI"], "Riga FC": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "RIG"], "Rodez": ["#e83a8a", "#111111", "#111111", "shield-round", "stripes", "tower", "ROD"], "Rostov": ["#c8102e", "#ffffff", "#ffffff", "shield", "hoops", "ball", "ROS"], "Rovers FC": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "ROV"], "Royal Antwerp": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "RA"], "Sabail": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "SAB"], "Salernitana": ["#007a3d", "#ffffff", "#ffffff", "oval", "halves", "shield", "SAL"], "Samsunspor": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "SAM"], "San Jose Earthquakes": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "SJE"], "Selangor": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "SEL"], "Shabab Al Ahli": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "band", "sun", "SAA"], "Sheffield United": ["#c8102e", "#ffffff", "#ffffff", "shield", "plain", "ball", "SU"], "Shenzhen Peng City": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "hoops", "lion", "SPC"], "Siwelele": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "SIW"], "Slovan Bratislava": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "SB"], "Spartak Moscow": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "SM"], "St Pauli": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "band", "lion", "SP"], "Stalybridge Celtic": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "SC"], "Super United": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "SU"], "Suwon FC": ["#c8102e", "#ffffff", "#ffffff", "shield", "hoops", "ball", "SUW"], "Sydney FC": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "SYD"], "TP Mazembe": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "TM"], "Tacna Heroica": ["#007a3d", "#ffffff", "#ffffff", "oval", "band", "shield", "TH"], "Taichung Futuro": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "TF"], "Taipower": ["#111111", "#f4c542", "#f4c542", "hexagon", "band", "crown", "TAI"], "Thun": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "THU"], "Torino": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "TOR"], "Torres": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "TOR"], "Tottenham": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "TOT"], "Township Rollers": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "TR"], "Transport United": ["#e83a8a", "#111111", "#111111", "shield-round", "band", "tower", "TU"], "Troyes": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "band", "lion", "TRO"], "UE Santa Coloma": ["#003399", "#ffcc00", "#ffcc00", "round", "halves", "star", "USC"], "Ulaanbaatar FC": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "ULA"], "Union Saint-Gilloise": ["#e83a8a", "#111111", "#111111", "shield-round", "plain", "tower", "US"], "Vaduz": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "stripes", "sun", "VAD"], "Vaipuna SC": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "VAI"], "Valletta FC": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "VAL"], "Veitongo FC": ["#ff6b00", "#111111", "#111111", "shield", "hoops", "eagle", "VEI"], "Villarreal": ["#e83a8a", "#111111", "#111111", "shield-round", "stripes", "tower", "VIL"], "Virtus": ["#003399", "#ffcc00", "#ffcc00", "round", "halves", "star", "VIR"], "Wealdstone": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "halves", "lion", "WEA"], "West Ham United U21": ["#6a1b9a", "#ffffff", "#ffffff", "shield-round", "plain", "lion", "WHUU"], "Weymouth Wales": ["#111111", "#f4c542", "#f4c542", "hexagon", "halves", "crown", "WW"], "Wisla Plock": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "WP"], "Wollongong Wolves": ["#7a1f1f", "#f2ead8", "#f2ead8", "oval", "plain", "mountain", "WW"], "Wolverhampton Wanderers": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "WW"], "Wydad Casablanca": ["#ff6b00", "#111111", "#111111", "shield", "plain", "eagle", "WC"], "Young Elephants": ["#007a3d", "#ffffff", "#ffffff", "oval", "plain", "shield", "YE"], "Yverdon Sport": ["#003399", "#ffcc00", "#ffcc00", "round", "plain", "star", "YS"], "Zamalek": ["#111111", "#f4c542", "#f4c542", "hexagon", "plain", "crown", "ZAM"], "Zenit St Petersburg": ["#1f3a7a", "#ffffff", "#ffffff", "hexagon", "plain", "sun", "ZSP"]}))if(!CRESTS[k])CRESTS[k]=v;
 const CREST_EXTRA={
  // club:[year, stars, topBand]  topBand: "" | "crown" | "stars" | colour hex
  "Silkeborg":[1917,0,""], "Viking":[1899,0,""], "TSC Backa Topola":[1913,0,""],
@@ -2497,6 +2812,7 @@ Object.assign(JERSEYS,{"1 de Agosto":["#c8102e", "#111111", "plain"],
 "Fasil Kenema":["#f26522", "#ffffff", "plain"],
 "Mechal":["#d21034", "#ffffff", "stripes"],
 "Coastal Union":["#d21034", "#ffffff", "plain"]});
+for(const [k,v] of Object.entries({"ABM Galaxy": ["#e83a8a", "#111111", "band"], "AD San Carlos": ["#7a1f1f", "#f2ead8", "chevron"], "AEK Athens": ["#e83a8a", "#111111", "stripes"], "APOEL": ["#00a6a6", "#ffffff", "plain"], "AS Dragon": ["#003399", "#ffcc00", "sash"], "AS Magenta": ["#6a1b9a", "#ffffff", "halves"], "AS Pirae": ["#ff6b00", "#111111", "hoops"], "AS Venus": ["#111111", "#f4c542", "stripes"], "Adana Demirspor": ["#c8102e", "#ffffff", "sash"], "Ajax": ["#6a1b9a", "#ffffff", "sleeves"], "Akademija Pandev": ["#007a3d", "#ffffff", "band"], "Al Wasl": ["#6a1b9a", "#ffffff", "hoops"], "Al-Adalah": ["#c8102e", "#ffffff", "sleeves"], "Al-Ahli Tripoli": ["#003399", "#ffcc00", "plain"], "Al-Arabi": ["#003399", "#ffcc00", "halves"], "Al-Batin": ["#ff6b00", "#111111", "hoops"], "Al-Fayha": ["#7a1f1f", "#f2ead8", "center"], "Al-Hilal Omdurman": ["#003399", "#ffcc00", "band"], "Al-Ittihad Tripoli": ["#e83a8a", "#111111", "sash"], "Al-Jazira": ["#00a6a6", "#ffffff", "sash"], "Al-Karma": ["#00a6a6", "#ffffff", "checker"], "Al-Kholood": ["#7a1f1f", "#f2ead8", "stripes"], "Al-Kuwait": ["#c8102e", "#ffffff", "band"], "Al-Masry": ["#c8102e", "#ffffff", "checker"], "Al-Morooj": ["#007a3d", "#ffffff", "sleeves"], "Al-Nahda": ["#6a1b9a", "#ffffff", "halves"], "Al-Qadsia": ["#6a1b9a", "#ffffff", "sleeves"], "Al-Rayyan": ["#7a1f1f", "#f2ead8", "sash"], "Al-Riffa": ["#7a1f1f", "#f2ead8", "center"], "Al-Sadaqa": ["#003399", "#ffcc00", "plain"], "Al-Seeb": ["#7a1f1f", "#f2ead8", "stripes"], "Al-Shorta": ["#00a6a6", "#ffffff", "sash"], "Al-Taawoun": ["#003399", "#ffcc00", "halves"], "Al-Tersana": ["#1f3a7a", "#ffffff", "sash"], "Al-Wahda": ["#c8102e", "#ffffff", "sash"], "Aldershot Town": ["#ff6b00", "#111111", "plain"], "Angkor Tiger": ["#e83a8a", "#111111", "hoops"], "Apollon Limassol": ["#111111", "#f4c542", "chevron"], "April 25": ["#007a3d", "#ffffff", "sleeves"], "Arges Pitesti": ["#111111", "#f4c542", "halves"], "Aris Thessaloniki": ["#c8102e", "#ffffff", "checker"], "Arkadag": ["#003399", "#ffcc00", "sleeves"], "Arminia Bielefeld": ["#003399", "#ffcc00", "checker"], "Atalanta": ["#007a3d", "#ffffff", "halves"], "Atlante": ["#00a6a6", "#ffffff", "plain"], "Atletico Paso": ["#007a3d", "#ffffff", "plain"], "Augsburg": ["#7a1f1f", "#f2ead8", "hoops"], "Auxerre": ["#00a6a6", "#ffffff", "center"], "B36 Torshavn": ["#c8102e", "#ffffff", "stripes"], "BG Pathum United": ["#7a1f1f", "#f2ead8", "chevron"], "Baltika Kaliningrad": ["#c8102e", "#ffffff", "checker"], "Baroka": ["#1f3a7a", "#ffffff", "hoops"], "Bars Issyk-Kul": ["#c8102e", "#ffffff", "band"], "Beerschot": ["#1f3a7a", "#ffffff", "hoops"], "Bellinzona": ["#6a1b9a", "#ffffff", "center"], "Benfica": ["#c8102e", "#ffffff", "checker"], "Benfica Macau": ["#7a1f1f", "#f2ead8", "sash"], "Besiktas": ["#7a1f1f", "#f2ead8", "center"], "Birkirkara": ["#c8102e", "#ffffff", "hoops"], "Blackburn Rovers": ["#003399", "#ffcc00", "band"], "Bodrumspor": ["#ff6b00", "#111111", "hoops"], "Bohemians 1905": ["#ff6b00", "#111111", "chevron"], "Bolton Wanderers": ["#00a6a6", "#ffffff", "chevron"], "Borussia Dortmund": ["#007a3d", "#ffffff", "plain"], "Brentford": ["#7a1f1f", "#f2ead8", "sash"], "Brest": ["#ff6b00", "#111111", "plain"], "Brighton": ["#00a6a6", "#ffffff", "plain"], "Burnley": ["#e83a8a", "#111111", "sash"], "CA Osasuna": ["#1f3a7a", "#ffffff", "chevron"], "CSKA Sofia": ["#1f3a7a", "#ffffff", "center"], "Cagliari": ["#e83a8a", "#111111", "chevron"], "Celje": ["#7a1f1f", "#f2ead8", "stripes"], "Cercle Brugge": ["#7a1f1f", "#f2ead8", "halves"], "Chao Pak Kei": ["#00a6a6", "#ffffff", "chevron"], "Charleroi": ["#c8102e", "#ffffff", "sash"], "Chippa United": ["#111111", "#f4c542", "band"], "Chonburi": ["#003399", "#ffcc00", "plain"], "Church Boys United": ["#111111", "#f4c542", "band"], "Club Leon": ["#c8102e", "#ffffff", "hoops"], "Colombo FC": ["#7a1f1f", "#f2ead8", "hoops"], "Colorado Springs Switchbacks": ["#7a1f1f", "#f2ead8", "chevron"], "Columbus Crew": ["#6a1b9a", "#ffffff", "band"], "Comunicaciones": ["#6a1b9a", "#ffffff", "band"], "Connah's Quay Nomads": ["#6a1b9a", "#ffffff", "sleeves"], "Cordoba": ["#003399", "#ffcc00", "stripes"], "DPMM FC": ["#6a1b9a", "#ffffff", "halves"], "Degerfors": ["#e83a8a", "#111111", "band"], "Deportivo Alaves": ["#e83a8a", "#111111", "band"], "Deportivo Saprissa": ["#003399", "#ffcc00", "checker"], "Derby County": ["#ff6b00", "#111111", "hoops"], "Dove Athletic": ["#003399", "#ffcc00", "sash"], "Dundalk": ["#1f3a7a", "#ffffff", "chevron"], "Dynamo Moscow": ["#6a1b9a", "#ffffff", "chevron"], "Eastern": ["#111111", "#f4c542", "center"], "Estrela Amadora": ["#6a1b9a", "#ffffff", "center"], "Everton": ["#ff6b00", "#111111", "sash"], "Ezra FC": ["#6a1b9a", "#ffffff", "band"], "FC Porto": ["#00a6a6", "#ffffff", "halves"], "FC Wil": ["#7a1f1f", "#f2ead8", "checker"], "Feirense": ["#7a1f1f", "#f2ead8", "chevron"], "Fiorentina": ["#7a1f1f", "#f2ead8", "sash"], "Flora Tallinn": ["#111111", "#f4c542", "plain"], "Frosinone": ["#ff6b00", "#111111", "sash"], "Gent": ["#111111", "#f4c542", "band"], "Gol Gohar": ["#1f3a7a", "#ffffff", "stripes"], "Green Mamba": ["#7a1f1f", "#f2ead8", "stripes"], "Guam Shipyard": ["#111111", "#f4c542", "stripes"], "Guingamp": ["#7a1f1f", "#f2ead8", "checker"], "Hamburg": ["#00a6a6", "#ffffff", "sash"], "Hammarby": ["#6a1b9a", "#ffffff", "hoops"], "Hamrun Spartans": ["#003399", "#ffcc00", "sleeves"], "Hannover 96": ["#111111", "#f4c542", "halves"], "ISI Dangkor Senchey": ["#c8102e", "#ffffff", "plain"], "Ifira Black Bird": ["#ff6b00", "#111111", "center"], "Indy Eleven": ["#00a6a6", "#ffffff", "chevron"], "Inter": ["#1f3a7a", "#ffffff", "checker"], "Intercity": ["#007a3d", "#ffffff", "stripes"], "Jamus": ["#e83a8a", "#111111", "hoops"], "Juventus": ["#e83a8a", "#111111", "band"], "KI Klaksvik": ["#003399", "#ffcc00", "halves"], "Kairat": ["#111111", "#f4c542", "plain"], "Kaiserslautern": ["#003399", "#ffcc00", "sleeves"], "Khovd FC": ["#007a3d", "#ffffff", "stripes"], "Kocaelispor": ["#003399", "#ffcc00", "checker"], "Kozakken Boys": ["#1f3a7a", "#ffffff", "hoops"], "Krasnodar": ["#1f3a7a", "#ffffff", "center"], "Kryvbas Kryvyi Rih": ["#00a6a6", "#ffffff", "center"], "Lae City": ["#7a1f1f", "#f2ead8", "checker"], "Las Vegas Lights": ["#111111", "#f4c542", "halves"], "Lazio": ["#003399", "#ffcc00", "checker"], "Lech Poznan": ["#6a1b9a", "#ffffff", "chevron"], "Lee Man": ["#003399", "#ffcc00", "checker"], "Leeds United": ["#003399", "#ffcc00", "plain"], "Levante UD": ["#7a1f1f", "#f2ead8", "center"], "Lincoln Red Imps": ["#6a1b9a", "#ffffff", "plain"], "Livingston": ["#111111", "#f4c542", "halves"], "Los Angeles FC": ["#111111", "#f4c542", "sleeves"], "Ludogorets": ["#111111", "#f4c542", "halves"], "Ludogorets Razgrad": ["#ff6b00", "#111111", "plain"], "Lugano": ["#ff6b00", "#111111", "hoops"], "Lupe o le Soaga": ["#c8102e", "#ffffff", "plain"], "Lusitania Lourosa": ["#111111", "#f4c542", "chevron"], "Maccabi Tel Aviv": ["#111111", "#f4c542", "halves"], "Mafra": ["#1f3a7a", "#ffffff", "stripes"], "Maghreb Fes": ["#6a1b9a", "#ffffff", "center"], "Malaita Kingz": ["#c8102e", "#ffffff", "hoops"], "Mallorca": ["#6a1b9a", "#ffffff", "plain"], "Mamelodi Sundowns": ["#ff6b00", "#111111", "halves"], "Mansfield Town": ["#c8102e", "#ffffff", "sash"], "Manzini Sea Birds": ["#ff6b00", "#111111", "plain"], "Marseille": ["#7a1f1f", "#f2ead8", "center"], "Marumo Gallants": ["#6a1b9a", "#ffffff", "plain"], "Maziya": ["#c8102e", "#ffffff", "plain"], "Melbourne Knights": ["#003399", "#ffcc00", "band"], "Morecambe": ["#111111", "#f4c542", "stripes"], "Mumbai City": ["#1f3a7a", "#ffffff", "center"], "Napoli": ["#e83a8a", "#111111", "sleeves"], "Nashville SC": ["#007a3d", "#ffffff", "sleeves"], "Neftchi Baku": ["#007a3d", "#ffffff", "stripes"], "Neftchi Fergana": ["#111111", "#f4c542", "plain"], "Nejmeh": ["#003399", "#ffcc00", "band"], "Nice": ["#c8102e", "#ffffff", "checker"], "Odisha FC": ["#c8102e", "#ffffff", "stripes"], "Omonia": ["#00a6a6", "#ffffff", "sash"], "Orbit College": ["#6a1b9a", "#ffffff", "halves"], "Orlando Pirates": ["#00a6a6", "#ffffff", "halves"], "PAOK": ["#007a3d", "#ffffff", "sleeves"], "PSV": ["#c8102e", "#ffffff", "band"], "PSV Eindhoven": ["#007a3d", "#ffffff", "sleeves"], "Pacos Ferreira": ["#00a6a6", "#ffffff", "hoops"], "Pakhtakor Tashkent": ["#111111", "#f4c542", "center"], "Paro FC": ["#007a3d", "#ffffff", "checker"], "Persebaya Surabaya": ["#003399", "#ffcc00", "plain"], "Persik Kediri": ["#6a1b9a", "#ffffff", "chevron"], "Persikabo 1973": ["#e83a8a", "#111111", "chevron"], "Perth Glory": ["#e83a8a", "#111111", "band"], "Philadelphia Union": ["#111111", "#f4c542", "band"], "Piast Gliwice": ["#6a1b9a", "#ffffff", "center"], "Port Moresby Vipers": ["#6a1b9a", "#ffffff", "band"], "Pumas UNAM": ["#003399", "#ffcc00", "plain"], "Qarabag": ["#e83a8a", "#111111", "band"], "Qatar SC": ["#1f3a7a", "#ffffff", "band"], "Rangers": ["#7a1f1f", "#f2ead8", "center"], "Ratchaburi": ["#c8102e", "#ffffff", "sleeves"], "Real Betis": ["#007a3d", "#ffffff", "plain"], "Real Madrid": ["#e83a8a", "#111111", "band"], "Real Sociedad": ["#1f3a7a", "#ffffff", "checker"], "Red Star Belgrade": ["#6a1b9a", "#ffffff", "chevron"], "Reims": ["#6a1b9a", "#ffffff", "chevron"], "Rennes": ["#111111", "#f4c542", "sleeves"], "Rewa FC": ["#1f3a7a", "#ffffff", "sash"], "Rhode Island FC": ["#c8102e", "#ffffff", "plain"], "Riga FC": ["#e83a8a", "#111111", "sash"], "Rodez": ["#e83a8a", "#111111", "stripes"], "Rostov": ["#c8102e", "#ffffff", "hoops"], "Rovers FC": ["#ff6b00", "#111111", "center"], "Royal Antwerp": ["#007a3d", "#ffffff", "center"], "Sabail": ["#111111", "#f4c542", "plain"], "Salernitana": ["#007a3d", "#ffffff", "halves"], "Samsunspor": ["#e83a8a", "#111111", "chevron"], "San Jose Earthquakes": ["#7a1f1f", "#f2ead8", "checker"], "Selangor": ["#1f3a7a", "#ffffff", "sash"], "Shabab Al Ahli": ["#1f3a7a", "#ffffff", "band"], "Sheffield United": ["#c8102e", "#ffffff", "checker"], "Shenzhen Peng City": ["#6a1b9a", "#ffffff", "hoops"], "Siwelele": ["#ff6b00", "#111111", "plain"], "Slovan Bratislava": ["#111111", "#f4c542", "center"], "Spartak Moscow": ["#ff6b00", "#111111", "center"], "St Pauli": ["#6a1b9a", "#ffffff", "band"], "Stalybridge Celtic": ["#1f3a7a", "#ffffff", "chevron"], "Super United": ["#7a1f1f", "#f2ead8", "checker"], "Suwon FC": ["#c8102e", "#ffffff", "hoops"], "Sydney FC": ["#111111", "#f4c542", "chevron"], "TP Mazembe": ["#e83a8a", "#111111", "band"], "Tacna Heroica": ["#007a3d", "#ffffff", "band"], "Taichung Futuro": ["#003399", "#ffcc00", "sash"], "Taipower": ["#111111", "#f4c542", "band"], "Thun": ["#ff6b00", "#111111", "hoops"], "Torino": ["#6a1b9a", "#ffffff", "plain"], "Torres": ["#ff6b00", "#111111", "sleeves"], "Tottenham": ["#003399", "#ffcc00", "sash"], "Township Rollers": ["#1f3a7a", "#ffffff", "sash"], "Transport United": ["#e83a8a", "#111111", "band"], "Troyes": ["#6a1b9a", "#ffffff", "band"], "UE Santa Coloma": ["#003399", "#ffcc00", "halves"], "Ulaanbaatar FC": ["#1f3a7a", "#ffffff", "chevron"], "Union Saint-Gilloise": ["#e83a8a", "#111111", "sleeves"], "Vaduz": ["#1f3a7a", "#ffffff", "stripes"], "Vaipuna SC": ["#111111", "#f4c542", "sleeves"], "Valletta FC": ["#6a1b9a", "#ffffff", "plain"], "Veitongo FC": ["#ff6b00", "#111111", "hoops"], "Villarreal": ["#e83a8a", "#111111", "stripes"], "Virtus": ["#003399", "#ffcc00", "halves"], "Wealdstone": ["#6a1b9a", "#ffffff", "halves"], "West Ham United U21": ["#6a1b9a", "#ffffff", "plain"], "Weymouth Wales": ["#111111", "#f4c542", "halves"], "Wisla Plock": ["#1f3a7a", "#ffffff", "sash"], "Wollongong Wolves": ["#7a1f1f", "#f2ead8", "chevron"], "Wolverhampton Wanderers": ["#1f3a7a", "#ffffff", "checker"], "Wydad Casablanca": ["#ff6b00", "#111111", "plain"], "Young Elephants": ["#007a3d", "#ffffff", "checker"], "Yverdon Sport": ["#003399", "#ffcc00", "checker"], "Zamalek": ["#111111", "#f4c542", "sleeves"], "Zenit St Petersburg": ["#1f3a7a", "#ffffff", "center"]}))if(!JERSEYS[k])JERSEYS[k]=v;
 const SKIN=["#f2c79b","#e8b088","#d69a6b","#b97a4e","#8d5a33","#6b4126","#4e2e1a","#f6d7b8","#eec39a","#dfae7e","#c98d5f","#b57a4a","#9c653c","#7d4c2a","#5d3620","#3f2415","#2f1a0f","#cfa06f","#a9714b"];
 const SKIN_DEPTH=[0,1,2,3,4,5,6,-0.5,0.4,1.4,2.6,3.2,3.8,4.6,5.5,6.5,7.2,1.9,3.5];
 const skinDepth=i=>SKIN_DEPTH[i]??i;
@@ -2887,6 +3203,7 @@ Brazil:"I",Colombia:"I",Argentina:"R",Uruguay:"R",Jamaica:"J","Trinidad and Toba
 Vietnam:"SE",Thailand:"SE",Indonesia:"SE",Malaysia:"SE",Philippines:"SE",Singapore:"SE",Myanmar:"SE",Cambodia:"SE",
 India:"IN",Pakistan:"IN",Bangladesh:"IN","Sri Lanka":"IN",Nepal:"IN",
 Ethiopia:"S",Tanzania:"S",Uganda:"S",Angola:"S",Mozambique:"S",Uzbekistan:"E",Guatemala:"H"};
+Object.assign(NATION_POOL,{"Afghanistan": "E", "Albania": "B", "Andorra": "A", "Armenia": "B", "Austria": "B", "Azerbaijan": "B", "Bahrain": "E", "Barbados": "J", "Belarus": "A", "Benin": "S", "Bhutan": "G", "Botswana": "S", "Brunei": "SE", "Bulgaria": "B", "Cape Verde": "S", "Central African Republic": "S", "Chad": "S", "Chinese Taipei": "G", "Comoros": "E", "Congo": "S", "Cuba": "H", "Curacao": "H", "Cyprus": "C", "Djibouti": "E", "Dominican Republic": "H", "El Salvador": "H", "Equatorial Guinea": "S", "Eritrea": "S", "Estonia": "A", "Eswatini": "S", "Faroe Islands": "A", "Fiji": "J", "Gambia": "S", "Gibraltar": "A", "Guam": "J", "Guinea-Bissau": "S", "Haiti": "J", "Honduras": "H", "Hong Kong": "G", "Iceland": "A", "Israel": "C", "Jordan": "E", "Kazakhstan": "B", "Kosovo": "B", "Kuwait": "E", "Kyrgyzstan": "E", "Laos": "SE", "Latvia": "A", "Lebanon": "E", "Lesotho": "S", "Libya": "E", "Liechtenstein": "A", "Lithuania": "A", "Luxembourg": "A", "Macau": "G", "Madagascar": "S", "Malawi": "S", "Maldives": "IN", "Malta": "A", "Mauritania": "E", "Mauritius": "S", "Moldova": "B", "Mongolia": "G", "Montenegro": "B", "Namibia": "S", "Nepal": "IN", "New Caledonia": "J", "Niger": "S", "North Korea": "G", "North Macedonia": "B", "Oman": "E", "Palestine": "E", "Panama": "H", "Papua New Guinea": "J", "Romania": "B", "Rwanda": "S", "Saint Kitts and Nevis": "J", "Samoa": "J", "San Marino": "A", "Sao Tome and Principe": "S", "Sierra Leone": "S", "Singapore": "SE", "Solomon Islands": "J", "Somalia": "E", "South Sudan": "S", "Sri Lanka": "IN", "Sudan": "E", "Suriname": "J", "Syria": "E", "Tahiti": "J", "Tajikistan": "E", "Timor-Leste": "SE", "Tonga": "J", "Turkmenistan": "E", "UAE": "E", "Vanuatu": "J", "Yemen": "E"});
 const SKIN_VARIANTS={
  0:[[50,0],[20,7],[30,8]],1:[[50,1],[25,8],[25,9]],2:[[45,2],[25,9],[30,17]],
  3:[[40,3],[30,10],[30,11]],4:[[40,4],[30,12],[30,18]],5:[[45,5],[30,13],[25,14]],
@@ -3008,7 +3325,8 @@ function portrait(p){
  const h=hash(p.name),F=FEATURES[p.name]||avatarFallback(p);
  const FC=FACE_OVERRIDES[p.name]||faceFallback(p,F);
  const skin=SKIN[F[0]];let hair=F[1];
- const cc=JERSEYS[clubKey(p.club)]||[["#175c35","#f2ead8"],["#7a1f1f","#f2ead8"],["#1f3a7a","#f2ead8"],["#5a2d81","#f2ead8"],["#b85c14","#14100c"],["#0e6b6b","#f2ead8"]][h%6].concat(["plain"]);
+ let cc=JERSEYS[clubKey(p.club)]||[["#175c35","#f2ead8"],["#7a1f1f","#f2ead8"],["#1f3a7a","#f2ead8"],["#5a2d81","#f2ead8"],["#b85c14","#14100c"],["#0e6b6b","#f2ead8"]][h%6].concat(["plain"]);
+ if(p.pos==="GK"){const gk=[["#d7ff2e","#10130d","diagonal"],["#ff7a00","#10130d","band"],["#ff4fa3","#ffffff","chevron"],["#00c2c7","#062a33","sash"],["#7b2ff7","#ffe600","center"],["#111111","#d7ff2e","hoops"],["#00a651","#ffff00","diagonal-halves"],["#e83a2e","#10130d","checker"]];cc=gk[h%gk.length];}
  const [c1,c2,pat,c3]=cc;const cThird=c3||c2;
  let style=remapStyleForEra(p,FC[8]>=0?FC[8]:F[2],!!FACE_OVERRIDES[p.name]);
  const num=NUMBERS[p.name]||((h%30)+1),gid="g"+(h%100000);
@@ -3039,6 +3357,7 @@ function portrait(p){
  <path d="M30 92 q3 18 0 40 M90 92 q-3 18 0 40" stroke="rgba(0,0,0,.18)" stroke-width="3" fill="none"/>
  <polygon points="82,92 94,95 94,104 88,109 82,104" fill="${c2}" stroke="rgba(0,0,0,.3)"/>
  <path d="M24 100 q6-3 10 0 q-5 2-10 1Z" fill="${c2}" opacity=".9"/>`;
+ if(p.pos==="GK")jersey+=`<g fill="#f7f3e8" stroke="#10130d" stroke-width="1.6"><path d="M8 112 q-4-12 4-14 q7-1 7 8 l-1 14 q-7 2-10-8Z"/><path d="M112 112 q4-12-4-14 q-7-1-7 8 l1 14 q7 2 10-8Z"/></g><rect x="44" y="104" width="32" height="9" fill="${c2}"/><text x="60" y="111.5" text-anchor="middle" font-size="7" font-weight="900" fill="${c1}">GK</text>`;
  const hairAll=[
   `<path d="M38 46 Q39 17 60 16 Q81 17 82 46 L75 33 Q60 25 45 33 Z" fill="${hair}"/><path d="M45 33 Q60 25 75 33" stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"/>`,
   `<path d="M40 43 Q38 18 60 16 Q82 18 80 43 L73 34 Q60 27 47 34Z" fill="${hair}"/>`+[45,53,61,69,76].map(x=>`<circle cx="${x}" cy="${24+Math.abs(60-x)/4}" r="6.5" fill="${hair}"/>`).join(""),
@@ -3393,7 +3712,7 @@ function render(){
  document.querySelectorAll("#pickedRow .minicard").forEach(c=>c.addEventListener("click",()=>{c.querySelector(".fut").classList.toggle("flipped");sfx("pick")}));
  bindFlips($("pickedRow"));
  $("kickBtn").disabled=picked.size!==5;
- $("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from around the world.`;
+ $("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from ${new Set(DB.alltime.map(p=>p.nation)).size} nations.`;
 }
 function showNext(){
  const boss=isBoss(round);
@@ -3467,5 +3786,8 @@ $("shareBtn").addEventListener("click",async()=>{try{await navigator.clipboard.w
 $("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"Sound on":"Sound off";$("soundBtn").setAttribute("aria-pressed",soundOn);if(soundOn)sfx("pick")});
 try{$("playerName").value=localStorage.getItem("fsg_name")||"";$("playerName").addEventListener("change",e=>localStorage.setItem("fsg_name",e.target.value))}catch(e){}
 renderModes();renderBoards();
-$("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from around the world.`;
+document.body.classList.add("album-home");
+(function(){const want=["Vietnam","India","Nigeria","Iceland","Jordan","Panama","Fiji","Albania","Japan","Brazil"];const picks=want.map(n=>DB.alltime.filter(p=>p.nation===n).sort((a,b)=>b.rating-a.rating)[0]).filter(Boolean);const el=document.getElementById("featuredStickers");if(el&&typeof futCard==="function")el.innerHTML=picks.map(p=>`<div class="minicard futwrap">${futCard(p)}</div>`).join("");})();
+try{document.getElementById("playerName").addEventListener("input",e=>{document.getElementById("albumOwner").textContent=e.target.value||"you"})}catch(e){}
+$("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from ${new Set(DB.alltime.map(p=>p.nation)).size} nations.`;
 </script></body></html>
