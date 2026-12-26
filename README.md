@@ -24,7 +24,7 @@ Play: https://tutuleman.github.io/five-a-side-gauntlet/
 - Infinite ladder, one loss ends the run. Rounds 5, 10, 15 and on are boss fights against stacked fives, and every round gets harder.
 - Menu button (top right, in game): resume, retry the run, leaderboard, or exit to start. No leaderboard clutter at the bottom while playing.
 - Leaderboard: today, this week, this month, all time. Stored on your device (localStorage); a static page has no server, so there is no global board yet. Copy your result to challenge friends.
-- Sound and haptics included, mutable: card flicks, flips, synergy chimes, feud stings, kickoff, goal, win/lose and boss sounds.
+- Sound and haptics included, mutable: ElevenLabs-generated SFX embedded in the page (card flick, drop, flip, synergy chime, feud sting, kickoff whistle, goal roar, win/lose crowd, boss sting), with WebAudio tone fallback. Regenerate with `elevenlabs-sfx-gen.py` (reads the API key from Max's private key file, never committed).
 - Type: Archivo Black display + Inter body, embedded latin subsets (OFL), so the single file works offline.
 
 Single static `index.html`, no build step. Open it in a browser or serve the folder.
