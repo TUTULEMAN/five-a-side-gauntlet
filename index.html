@@ -404,8 +404,9 @@ h1{letter-spacing:-.01em}
 .uprow .qlabel{margin:6px 0 2px}
 footer{margin-top:16px;font-size:12px}
 @media(max-width:760px){.match{grid-template-columns:1fr}.pickedstage,.oppnames{margin-top:22px}.side{padding:10px}
-.pickedrow .fstats,.oppnames .fstats,.pickedrow .flipbtn,.oppnames .flipbtn{display:none}
+.pickedrow .flipbtn,.oppnames .flipbtn{display:none}
 .pickedrow .fname,.oppnames .fname{top:64%}}
+.pickedrow .flab,.oppnames .flab{display:none}.pickedrow .fstats span,.oppnames .fstats span{justify-content:center}.pickedrow .fstats,.oppnames .fstats{column-gap:4cqw}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
@@ -3024,7 +3025,7 @@ function futCard(p){
  const m=cardMeta(p),tier=(p.era==="Legend"?"icon ":"")+(p.rating<65?"bronze":p.rating<75?"silver":p.rating<84?"gold":p.rating<88?"shiny":p.rating<92?"elite":"ultimate")+(p.rating>=95?" apex":"");
  const sn=surname(p.name),snCls=sn.length<=9?"":sn.length<=12?" fname-m":sn.length<=15?" fname-l":" fname-xl";
  const cel=CELEBRATIONS[p.name]||(p.pos==="GK"?"GLOVES UP":p.rating>=88?"SUPERSTAR":"CELEBRATE");
- const stats=futStats(p).map(([k,v])=>`<span><b>${v}</b>${k}</span>`).join("");
+ const stats=futStats(p).map(([k,v])=>`<span><b>${v}</b><i class="flab">${k}</i></span>`).join("");
  return `<div class="fut ${tier}">
   <div class="futface futfront">
    <div class="topleft"><div class="ovr">${p.rating}</div><div class="fpos">${p.pos}</div>
