@@ -389,6 +389,26 @@ h1{letter-spacing:-.01em}
 .lbrow.me{background:#fef08a}
 .badgepop{background:#191713;color:#ffd23f;border:2px solid #ffd23f;padding:12px 16px;font-weight:900;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
 @media(max-width:760px){.badgegrid,.collgrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.colline{font-size:10px;padding:3px}}
+
+/* --- Simplify: picked five lives in left box, less clutter --- */
+.hero{padding:14px 18px 12px}.hero h1{font-size:clamp(28px,5vw,44px)!important;margin:2px 0 0}
+.match{grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;align-items:start}
+.side{padding:14px}.side .name{font-size:clamp(20px,3vw,30px)}
+.pickedstage{margin-top:30px}
+#synLinks{inset:0;height:100%}
+.pickedrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pickedrow .minicard,.pickedrow .pickempty{width:auto;min-width:0;flex:none}
+.oppnames{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:30px}
+.oppnames .minicard{width:auto;min-width:0;flex:none}
+.kick{width:100%;margin-top:12px;padding:13px 18px}
+.pickhead{margin:14px 0 2px}.pickhead h3{font-size:clamp(20px,3vw,26px)}
+.breakdown:empty{display:none}.syn{box-shadow:none;padding:4px 8px;font-size:12px}
+.card:nth-child(odd),.card:nth-child(even){transform:none}
+.uprow .qlabel{margin:6px 0 2px}
+footer{margin-top:16px;font-size:12px}
+@media(max-width:760px){.match{grid-template-columns:1fr}.pickedstage,.oppnames{margin-top:22px}.side{padding:10px}
+.pickedrow .fstats,.oppnames .fstats,.pickedrow .flipbtn,.oppnames .flipbtn{display:none}
+.pickedrow .fname,.oppnames .fname{top:64%}}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
@@ -399,7 +419,7 @@ h1{letter-spacing:-.01em}
 <header class="album">
 <div class="kicker">Global sticker album · 190 nations · Boss every 5</div>
 <h1>Pick your<br><span class="outline">five.</span> Fill<br>the album.</h1>
-<p class="sub">8 cards. Pick 5. One loss ends the run. Players from 190 nations, from World Cup stars to tiny islands. Flip any card for playstyle, weak foot and skill moves. Goalkeepers wear proper keeper kits, never the outfield shirt.</p>
+<p class="sub">8 cards. Pick 5. One loss ends the run.</p>
 <div class="albumslots"><div class="slot"><small>01</small>GK</div><div class="slot"><small>02</small>DF</div><div class="slot"><small>03</small>MF</div><div class="slot"><small>04</small>FW</div><div class="slot"><small>05</small>?</div></div>
 <div class="qlabel" style="color:#191713">Featured stickers from around the world</div>
 <div class="featured" id="featuredStickers"></div>
@@ -411,11 +431,6 @@ h1{letter-spacing:-.01em}
 <section class="acctpanel" id="acctPanel"></section>
 <div class="album-note">This album belongs to <span id="albumOwner">you</span></div>
 </header>
-<section class="rules">
-<div class="rule"><b>Synergies are real</b>Brothers, iconic partnerships and same-club links lift a team. Feuds drag it down.</div>
-<div class="rule"><b>No goalkeeper?</b>Your outfield keeper concedes far more, and your attack scores less too. Shape matters.</div>
-<div class="rule"><b>Infinite, with bosses</b>One loss ends the run. Rounds 5, 10, 15 and on are boss fights.</div>
-</section>
 <section class="board" id="boardStart"></section>
 </div>
 
@@ -423,30 +438,25 @@ h1{letter-spacing:-.01em}
 <header class="hero">
 <div class="kicker" id="gameKicker"></div>
 <h1 style="font-size:clamp(30px,6vw,58px)">Round <span id="roundBig">1</span></h1>
-<div class="ladder" id="ladder"></div>
 </header>
 <section class="match" aria-live="polite">
 <div class="side"><h2>Your five</h2><div class="name" id="yourName">Unpicked FC</div>
 <div class="meta" id="yourMeta"></div>
-<div class="breakdown" id="breakdown"></div></div>
-<div class="vs">VS</div>
+<div class="pickedstage" id="pickedStage"><svg id="synLinks" aria-hidden="true"></svg><div class="pickedrow" id="pickedRow"></div></div>
+<div class="breakdown" id="breakdown"></div>
+<button class="kick" id="kickBtn" disabled>Kick off</button></div>
 <div class="side opp"><h2 id="roundLabel"></h2><div class="name" id="oppName"></div>
 <div class="meta" id="oppMeta"></div>
 <div class="oppnames" id="oppNames"></div></div>
 </section>
-<div class="pickhead"><div><h3>Tap 5 players</h3>
-<p>Tap a card to pick it. Tap Flip on any card, yours or the opponent five above, to see playstyle, weak foot and skill moves. All three feed the match sim.</p></div>
+<div class="pickhead"><div><h3>Tap 5 players</h3></div>
 <div class="count"><b id="pickCount">0</b> / 5 picked</div></div>
 <div class="queue" id="queue">
 <div class="upcoming" id="upcoming" aria-hidden="true"></div>
-<div class="qlabel">Your 8 slots · tap 5</div>
 <section class="cardrow" id="slots"></section>
 </div>
-<div class="qlabel">Your five, in a row</div>
-<div class="pickedwrap"><div class="pickedstage" id="pickedStage"><svg id="synLinks" aria-hidden="true"></svg><div class="pickedrow" id="pickedRow"></div></div>
-<button class="kick" id="kickBtn" disabled>Kick off</button></div>
 </div>
-<footer>Portraits and club crests are original stylised recreations. Ratings, playstyles, weak foot and skill moves feed the sim. <span id="dbCount"></span></footer>
+<footer>Original stylised portraits and crests.</footer>
 </div>
 
 
@@ -4030,7 +4040,7 @@ function synPopup(link,broken){
 function synParticles(x,y,positive){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const colors=positive?["#c8f169","#f4c542","#ffffff","#7ee787"]:["#ff4a3d","#ff8a7a","#e83a2e","#2a2e24"];
- for(let i=0;i<22;i++){
+ for(let i=0;i<12;i++){
   const p=document.createElement("span");p.className="synparticle";
   const ang=Math.random()*Math.PI*2,dist=55+Math.random()*115;
   p.style.left=x+"px";p.style.top=y+"px";p.style.background=colors[i%colors.length];
@@ -4049,25 +4059,25 @@ function drawSynLinks(list){
  const centers={};
  stage.querySelectorAll("#pickedRow .minicard[data-name]").forEach(c=>{
   const r=c.getBoundingClientRect();
-  centers[c.dataset.name]={x:r.left-sr.left+r.width/2,y:r.top-sr.top+46+r.height*.30};
+  centers[c.dataset.name]={x:r.left-sr.left+r.width/2,y:r.top-sr.top+r.height*.30};
  });
  let html="";
  links.forEach(l=>{
   const A=centers[l.a],B=centers[l.b];if(!A||!B)return;
   const w=l.kind==="pos"||l.kind==="neg"?Math.min(6,2.4+Math.abs(l.v)*.38):2;
   if(l.kind==="neg"){
-   const mx=(A.x+B.x)/2,my=Math.min(A.y,B.y)-86,pts=[];
+   const mx=(A.x+B.x)/2,my=Math.min(A.y,B.y)-44,pts=[];
    for(let t=0;t<=8;t++){const u=t/8,x=(1-u)*(1-u)*A.x+2*(1-u)*u*mx+u*u*B.x,
     y=(1-u)*(1-u)*A.y+2*(1-u)*u*my+u*u*B.y+(t%2?7:-7)*(t&&t<8?1:0);pts.push(x.toFixed(1)+","+y.toFixed(1))}
    html+=`<polyline class="synlink neg" stroke-width="${w}" points="${pts.join(" ")}"/>`;
   }else{
-   const my=Math.min(A.y,B.y)-(l.kind==="pos"?118:76);
+   const my=Math.min(A.y,B.y)-(l.kind==="pos"?56:38);
    html+=`<path class="synlink ${l.kind}" stroke-width="${w}" d="M ${A.x} ${A.y} Q ${(A.x+B.x)/2} ${my} ${B.x} ${B.y}"/>`;
   }
   if(l.kind==="pos"||l.kind==="neg")
    html+=`<circle class="synnode ${l.kind}" cx="${A.x}" cy="${A.y}" r="4.5"/><circle class="synnode ${l.kind}" cx="${B.x}" cy="${B.y}" r="4.5"/>`;
  });
- svg.setAttribute("viewBox",`0 0 ${sr.width} ${sr.height+46}`);
+ svg.setAttribute("viewBox",`0 0 ${sr.width} ${sr.height}`);
  svg.innerHTML=html;
 }
 let synResizeT=null;
@@ -4454,7 +4464,7 @@ function synBadges(list){
  const links=synLinks(list),specific=links.filter(l=>l.kind==="pos"||l.kind==="neg");
  const generic=links.filter(l=>l.kind==="club"||l.kind==="nation");
  let html=specific.map(s=>`<span class="syn ${s.v>0?"pos":"neg"}">${s.v>0?"Synergy +"+s.v:"Feud "+s.v} · ${s.label} · ${s.a} + ${s.b}</span>`).join("");
- if(generic.length)html+=`<span class="syn gen">${generic.length} club/nation link${generic.length===1?"":"s"} glowing under your five</span>`;
+ if(generic.length)html+=`<span class="syn gen">${generic.length} club/nation link${generic.length===1?"":"s"} links</span>`;
  return html;
 }
 function renderModes(){
@@ -4465,23 +4475,17 @@ function renderModes(){
 function render(){
  $("gameKicker").textContent=`${MODES[mode].label} mode · survived ${wins} round${wins===1?"":"s"}${isBoss(round)?" · BOSS FIGHT":""}`;
  $("roundBig").textContent=round+1;
- const start=Math.max(0,round-2);
- $("ladder").innerHTML=Array.from({length:7},(_,i)=>start+i).map(r=>
-  `<div class="rung ${r<round?"done":r===round?"now":""} ${isBoss(r)?"boss":""}">Round ${r+1}<small>${isBoss(r)?"BOSS":oppNameFor(r)}</small></div>`).join("");
  $("roundLabel").textContent=`Round ${round+1} · ${MODES[mode].label}${isBoss(round)?" · BOSS":""}`;
  $("oppName").textContent=oppNameFor(round);
- $("oppMeta").textContent=oppTagFor(round)+` Avg overall ${Math.round(opp.reduce((s,p)=>s+p.rating,0)/opp.length)}. Press any card to flip it.`;
+ $("oppMeta").textContent=`Avg overall ${Math.round(opp.reduce((s,p)=>s+p.rating,0)/opp.length)}`;
  $("oppNames").innerHTML=opp.map(p=>`<div class="minicard futwrap" title="Press to flip">${futCard(p)}</div>`).join("");
  document.querySelectorAll("#oppNames .minicard").forEach(c=>c.addEventListener("click",()=>{c.querySelector(".fut").classList.toggle("flipped");sfx("flip")}));
  bindFlips($("oppNames"));
  const list=[...picked].map(i=>pool[i]);
  $("pickCount").textContent=picked.size;
  $("yourName").textContent=list.length?list[0].name+" + Friends":"Unpicked FC";
- $("yourMeta").textContent=list.length===5
-   ?`Avg overall ${Math.round(list.reduce((s,p)=>s+p.rating,0)/5)}. Playstyles: ${list.map(p=>cardMeta(p).style).join(", ")}.${list.some(p=>p.pos==="GK")?"":" No goalkeeper: you will concede more and score less."}`
-   :`Tap ${5-list.length} more. Balance and chemistry matter.`;
- $("breakdown").innerHTML=list.length?synBadges(list)||"No famous links in this five yet. Same club and same nation still help."
-   :"Brothers and iconic duos lift a team. Feuds drag it down.";
+ $("yourMeta").textContent=list.length?`Avg overall ${Math.round(list.reduce((s,p)=>s+p.rating,0)/list.length)}${list.length===5&&!list.some(p=>p.pos==="GK")?" · No goalkeeper":""}`:"";
+ $("breakdown").innerHTML=synBadges(list);
  const pickedLinks=synLinks(list);
  const inPos=new Set(),inNeg=new Set();
  pickedLinks.forEach(l=>{if(l.kind==="pos"){inPos.add(l.a);inPos.add(l.b)}if(l.kind==="neg"){inNeg.add(l.a);inNeg.add(l.b)}});
@@ -4492,9 +4496,8 @@ function render(){
    return h};
  $("slots").innerHTML=pool.map((p,i)=>
   `<div class="card futwrap ${picked.has(i)?"picked":picked.size>=5?"dim":""} ${picked.has(i)?(inNeg.has(p.name)?"synneg":inPos.has(p.name)?"synpos":""):hintFor(p)}" data-i="${i}" role="button" tabindex="0" aria-pressed="${picked.has(i)}" aria-label="Pick ${p.name}, ${p.rating} ${p.pos}">
-   <span class="slotno">SLOT ${i+1}</span>
    ${futCard(p)}
-   <span class="check">PICKED</span></div>`).join("");
+   </div>`).join("");
  bindFlips($("slots"));
  document.querySelectorAll(".card").forEach(c=>{
   const toggle=()=>{const i=+c.dataset.i;
@@ -4517,7 +4520,7 @@ function render(){
  $("upcoming").innerHTML=[2,1,0].map(k=>{
    const d=upcoming[k];if(!d)return "";
    const r=round+k+1,boss=isBoss(r);
-   return `<div class="uprow d${k+1}"><div class="qlabel"><span class="upchip ${boss?"boss":""}">Coming · Round ${r+1}${boss?" · BOSS":""}</span><span>${k===0?"next up, translucent until this five is done":k===1?"layered behind, two rounds out":"furthest layer, three rounds out"}</span></div>
+   return `<div class="uprow d${k+1}"><div class="qlabel"><span class="upchip ${boss?"boss":""}">Coming · Round ${r+1}${boss?" · BOSS":""}</span></div>
    <div class="cardrow">${d.pool.map(p=>`<div class="ghostcard futwrap">${futCard(p)}</div>`).join("")}</div></div>`;
   }).join("");
  const order=["GK","DF","MF","MF","FW"];
@@ -4547,7 +4550,6 @@ function render(){
  });
  $("kickBtn").disabled=picked.size!==5;
  requestAnimationFrame(()=>drawSynLinks(list));
- $("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from ${new Set(DB.alltime.map(p=>p.nation)).size} nations.`;
 }
 function showNext(){
  const boss=isBoss(round);
@@ -4632,7 +4634,7 @@ $("acctPin").addEventListener("keydown",e=>{if(e.key==="Enter")acctLogin()});
 document.body.classList.add("album-home");
 (function(){const want=["Vietnam","India","Nigeria","Iceland","Jordan","Panama","Fiji","Albania","Japan","Brazil"];const picks=want.map(n=>DB.alltime.filter(p=>p.nation===n).sort((a,b)=>b.rating-a.rating)[0]).filter(Boolean);const el=document.getElementById("featuredStickers");if(el&&typeof futCard==="function")el.innerHTML=picks.map(p=>`<div class="minicard futwrap">${futCard(p)}</div>`).join("");})();
 try{document.getElementById("playerName").addEventListener("input",e=>{document.getElementById("albumOwner").textContent=e.target.value||"you"})}catch(e){}
-$("dbCount").textContent=`Database: ${DB.current.length} current + ${DB.legends.length} legends = ${DB.alltime.length} players from ${new Set(DB.alltime.map(p=>p.nation)).size} nations.`;
+
 </script><script>
 document.addEventListener("DOMContentLoaded",()=>{
  let timer=null,held=null;
