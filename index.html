@@ -407,6 +407,127 @@ footer{margin-top:16px;font-size:12px}
 .pickedrow .flipbtn,.oppnames .flipbtn{display:none}
 .pickedrow .fname,.oppnames .fname{top:64%}}
 .pickedrow .flab,.oppnames .flab{display:none}.pickedrow .fstats span,.oppnames .fstats span{justify-content:center}.pickedrow .fstats,.oppnames .fstats{column-gap:4cqw}
+
+/* --- Mobile compact: playable on phones, no giant stacked boxes --- */
+@media(max-width:760px){
+ html,body{overflow-x:hidden}
+ .wrap{padding:8px 8px 84px}
+ .topbar{padding:2px 0 8px;gap:6px;flex-wrap:nowrap}
+ .brand{font-size:10.5px;letter-spacing:.1em;white-space:nowrap}
+ .toggles{gap:6px}
+ .iconbtn{padding:7px 11px;font-size:12px;white-space:nowrap}
+ input{font-size:16px}
+ /* home: Play above the fold */
+ .album{padding:14px 10px 14px 36px;box-shadow:6px 6px 0 #191713}
+ .album:before{left:7px;top:12px;bottom:12px;font-size:9px;padding-right:5px}
+ .album .kicker{font-size:10px;letter-spacing:.14em}
+ .album h1{font-size:clamp(30px,9vw,38px);line-height:.94;margin:4px 0 0}
+ .album .sub{font-size:13.5px;margin:6px 0 0}
+ .albumslots{gap:4px;margin:10px 0 2px}
+ .slot{font-size:12px;border-width:2px}.slot small{font-size:9px;top:4px;left:5px}
+ .qlabel{font-size:9.5px;letter-spacing:.12em;margin:6px 0 2px}
+ .featured{gap:8px;padding:6px 2px 8px}
+ .featured .minicard{flex:0 0 86px;width:86px;min-width:0}
+ .featured .fdecade,.featured .fstats{display:none}
+ .featured .fname{top:60%}
+ .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}
+ .modebtn{padding:8px 6px;text-align:center}
+ .modebtn b{font-size:12.5px}
+ .modebtn small{font-size:10px;line-height:1.25}
+ .startrow{gap:8px;margin-top:10px;flex-wrap:nowrap}
+ .namein{flex:1 1 auto;min-width:0;padding:11px 12px}
+ .playbtn{padding:12px 22px;font-size:19px;box-shadow:4px 4px 0 #191713}
+ .acctpanel{margin:10px 0;padding:10px;box-shadow:4px 4px 0 #191713}
+ .acctpanel h3{font-size:16px}.acctpanel p{font-size:13px}
+ .acctbtns button,.acctchip{padding:8px 10px;font-size:13px}
+ .album-note{font-size:13px;margin-top:8px}
+ .album-note span{padding:0 30px 2px 6px}
+ .board{padding:12px;margin-top:12px}.board h3{font-size:18px}
+ .lbtab{padding:7px 10px;font-size:11px}
+ /* game: your five and opponent side by side, cards on first screen */
+ .hero{padding:7px 10px}
+ .hero h1{font-size:24px!important}
+ .match{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:6px 0}
+ .side{padding:7px;border-width:1.5px;min-width:0;overflow:hidden}
+ .pickedrow,.oppnames{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .side h2{font-size:9.5px;letter-spacing:.12em}
+ .side .name{font-size:15px;margin:3px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .side .meta{font-size:11px;line-height:1.3;min-height:14px}
+ .pickedstage,.oppnames{margin-top:7px}
+ .pickedrow,.oppnames{gap:2px}
+ .pickedrow .fname,.oppnames .fname,.pickedrow .fstats,.oppnames .fstats,.pickedrow .fdecade,.oppnames .fdecade{display:none}
+ .pickedrow .ovr,.oppnames .ovr{font-size:23cqw}
+ .pickedrow .fpos,.oppnames .fpos{font-size:12cqw}
+ .pickedrow .flag,.oppnames .flag{font-size:17cqw}
+ .pickedrow .crest,.oppnames .crest{width:22cqw}
+ .pickedrow .face,.oppnames .face{width:47%}
+ #slots .fdecade{display:none}
+ .pickempty{font-size:8px;letter-spacing:.06em}
+ .breakdown{font-size:11px;margin-top:6px;max-height:54px;overflow:auto}
+ .syn{padding:3px 6px;font-size:11px}
+ .kick{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;margin:0;padding:14px 18px;font-size:16px;z-index:15;box-shadow:0 4px 18px rgba(0,0,0,.55)}
+ .pickhead{margin:8px 0 0}
+ .pickhead h3{font-size:18px}
+ .count{font-size:13px}.count b{font-size:20px}
+ .uprow .qlabel{margin:4px 0 1px}
+ .uprow.d2 .qlabel,.uprow.d3 .qlabel{display:none}
+ .uprow.d3 .cardrow{height:20px}
+ .uprow.d2{margin-top:-12px}.uprow.d2 .cardrow{height:28px}
+ .uprow.d1{margin-top:-14px}.uprow.d1 .cardrow{height:38px}
+ #slots.cardrow{gap:5px;padding:8px 0 6px}
+ .flipbtn{min-height:24px;padding:3px 8px;font-size:9px}
+ #synPopups{top:48px}
+ .synpop{padding:8px 12px}.synpop b{font-size:18px}.synpop span{font-size:12px}
+ /* overlays and modals fit the phone */
+ .overlay{padding:8px}
+ .modal{padding:16px;box-shadow:4px 4px 0 var(--orange);max-height:96dvh}
+ .modal h2{font-size:30px}
+ .modal p{font-size:14px}
+ .nextfive{gap:6px;flex-wrap:nowrap;margin:12px 0}
+ .nextcard{flex:1 1 0;min-width:0;width:auto}
+ .nextcard .fdecade,.nextcard .fstats,.nextcard .flipbtn{display:none}
+ .nextcard .fname{top:60%}
+ .scoreline{font-size:34px;gap:10px}
+ .timeline{font-size:12.5px}
+ table{font-size:11px}th,td{padding:4px 3px}
+ .btn{padding:11px 12px;font-size:13px}
+ .btn.big{font-size:16px;padding:13px 20px}
+ .badgegrid,.collgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+ footer{margin-top:10px;font-size:11px}
+}
+@media(max-width:380px){
+ .album h1{font-size:29px}
+ .featured .minicard{flex-basis:80px;width:80px}
+ .modebtn b{font-size:11.5px}
+ .side .name{font-size:13.5px}
+}
+/* phones sideways: 8 across, short screen */
+@media(max-width:950px) and (orientation:landscape) and (max-height:500px){
+ .wrap{padding:6px 8px 70px}
+ .topbar{padding:0 0 5px}
+ .hero{padding:5px 10px}.hero h1{font-size:20px!important}
+ .match{grid-template-columns:1fr 1fr;gap:6px;margin:5px 0}
+ .side{padding:6px}.side .name{font-size:14px}
+ .pickedstage,.oppnames{margin-top:5px}
+ .pickhead{margin:5px 0 0}.pickhead h3{font-size:16px}
+ .uprow.d2,.uprow.d3{display:none}
+ .uprow.d1{margin-top:0}.uprow.d1 .cardrow{height:30px}
+ #slots.cardrow{grid-template-columns:repeat(8,1fr);gap:5px;padding:6px 0}
+ .album h1{font-size:30px}
+ .albumslots,.featured{display:none}
+ .side h2{font-size:9.5px;letter-spacing:.12em}.side .name{font-size:15px;margin:2px 0}.side .meta{font-size:11px;min-height:14px}
+ .pickedrow,.oppnames{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:320px}
+ .pickedrow .fname,.oppnames .fname,.pickedrow .fstats,.oppnames .fstats,.pickedrow .fdecade,.oppnames .fdecade,#slots .fdecade{display:none}
+ .pickedrow .ovr,.oppnames .ovr{font-size:23cqw}.pickedrow .face,.oppnames .face{width:47%}
+ .kick{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;margin:0;padding:12px 18px;font-size:15px;z-index:15}
+ .uprow .qlabel{display:none}
+ .album{padding:12px 14px 12px 40px}.album .sub{font-size:13px;margin:4px 0 0}
+ .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 0}
+ .modebtn{padding:7px 8px}.modebtn b{font-size:13px}.modebtn small{font-size:10.5px}
+ .startrow{flex-wrap:nowrap;margin-top:8px}.namein{padding:10px 12px}
+ .playbtn{padding:11px 24px;font-size:18px}
+ .acctpanel{margin:8px 0;padding:9px}
+}
 </style></head><body>
 <div class="wrap">
 <div class="topbar"><div class="brand">Five-a-Side <b>Gauntlet</b></div>
